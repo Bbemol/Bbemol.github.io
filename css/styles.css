@@ -21,6 +21,11 @@
   /* Couleur du texte de l'en-tête et de la navigation, pilotée par app.js */
   --l-fg: #fff;
   --r-fg: #fff;
+  --lb-fg: #fff;
+  --rb-fg: #fff;
+
+  --sky: #8CA2AF;
+  --frame: clamp(8px, 1.1vw, 16px);
 }
 
 * { box-sizing: border-box; }
@@ -80,21 +85,6 @@ select option { color: var(--ink); }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-accent { background: var(--accent); color: #fff; }
 .btn-outline { background: none; color: var(--ink); border: 1px solid var(--line-strong); }
-.btn-outline-light {
-  background: none;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, .55);
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  letter-spacing: .22em;
-}
-.hero-cta {
-  background: rgba(16, 20, 24, .28);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.btn-outline-light:hover { background: rgba(255, 255, 255, .12); }
 
 .placeholder { background: linear-gradient(150deg, #E2E4DF, #CDD0C9); }
 .placeholder-dark { background: linear-gradient(150deg, #2E3740, #232B33); }
@@ -124,44 +114,52 @@ select option { color: var(--ink); }
   transition: transform 1s var(--ease-track);
 }
 
-/* Accueil */
+/* Accueil : photo claire, texte foncé dans le ciel, cadre bleu-gris */
 .hero {
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   text-align: center;
+}
+.hero .panel-bg { object-position: 50% 0; }
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--frame) solid var(--sky);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+  pointer-events: none;
 }
 .hero-shade {
   position: absolute;
   inset: 0;
-  /* Halo sombre derrière le texte central, puis voile vertical pour l'en-tête et le bas */
+  /* Voile clair dans le ciel pour le texte, léger voile sombre en bas pour les chapitres et le compteur */
   background:
-    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(16, 20, 24, .55), rgba(16, 20, 24, 0) 100%),
-    linear-gradient(180deg, rgba(16, 20, 24, .6), rgba(16, 20, 24, .35) 42%, rgba(16, 20, 24, .75));
+    linear-gradient(180deg, rgba(251, 250, 248, .5), rgba(251, 250, 248, .18) 38%, rgba(251, 250, 248, 0) 55%),
+    linear-gradient(0deg, rgba(16, 20, 24, .42), rgba(16, 20, 24, 0) 22%);
 }
 .hero-content {
   position: relative;
-  color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
-  padding: 0 24px;
+  color: var(--ink);
+  text-shadow: 0 1px 22px rgba(251, 250, 248, .7);
+  padding: clamp(96px, 15vh, 160px) 24px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.hero-kicker { letter-spacing: .44em; text-transform: uppercase; font-size: 13px; opacity: .9; }
+.hero-kicker { letter-spacing: .44em; text-transform: uppercase; font-size: 13px; color: var(--ink-soft); }
 .hero-champagne {
   letter-spacing: .52em;
   text-transform: uppercase;
   font-size: 16px;
   margin-top: clamp(12px, 3vh, 26px);
   padding-left: .52em;
-  opacity: .95;
 }
 .hero-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(60px, min(12.5vw, 18vh), 176px);
+  font-size: clamp(60px, min(12.5vw, 16vh), 168px);
   line-height: .86;
   letter-spacing: .12em;
   margin: 6px 0 0;
@@ -172,14 +170,14 @@ select option { color: var(--ink); }
   font-style: italic;
   font-size: clamp(24px, min(3.4vw, 5vh), 44px);
   margin-top: 2px;
-  opacity: .95;
+  color: var(--accent);
 }
 .hero-since {
-  margin-top: clamp(14px, 3vh, 30px);
+  margin-top: clamp(14px, 2.6vh, 26px);
   background: none;
   border: none;
   cursor: pointer;
-  color: #fff;
+  color: var(--ink-soft);
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -187,10 +185,24 @@ select option { color: var(--ink); }
   letter-spacing: .3em;
   font-size: 13px;
   text-transform: uppercase;
-  opacity: .9;
 }
-.hero-since .rule { width: 40px; height: 1px; background: rgba(255, 255, 255, .6); }
-.hero-cta { margin-top: clamp(28px, 7vh, 64px); }
+.hero-since:hover { color: var(--ink); }
+.hero-since .rule { width: 40px; height: 1px; background: var(--sky); }
+.hero-cta {
+  margin-top: clamp(22px, 4.5vh, 44px);
+  background: rgba(251, 250, 248, .4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  border: 1px solid var(--sky);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: .22em;
+  text-shadow: none;
+  transition: background .3s ease, color .3s ease;
+}
+.hero-cta:hover { background: var(--sky); color: #fff; }
 .hint-arrow { display: inline-block; animation: cinHint 2.2s ease-in-out infinite; }
 
 /* Nos Cuvées */
@@ -753,7 +765,7 @@ textarea.field { resize: none; }
   display: flex;
   align-items: center;
   gap: 18px;
-  color: var(--l-fg);
+  color: var(--lb-fg);
   transition: color .6s ease;
 }
 .chapters-bars { display: flex; align-items: center; }
@@ -789,7 +801,7 @@ textarea.field { resize: none; }
   display: flex;
   align-items: center;
   gap: 18px;
-  color: var(--r-fg);
+  color: var(--rb-fg);
   transition: color .6s ease;
 }
 .round-btn {
@@ -1176,6 +1188,7 @@ textarea.field { resize: none; }
 
   /* Accueil */
   .hero { height: 100vh; height: 100svh; min-height: 560px; }
+  .hero-content { padding-top: clamp(96px, 14vh, 128px); }
   .hero-kicker { font-size: 12px; letter-spacing: .3em; }
   .hero-title { font-size: clamp(52px, 17vw, 110px); letter-spacing: .08em; text-indent: .08em; }
   .hero-since { font-size: 12px; letter-spacing: .2em; gap: 10px; }

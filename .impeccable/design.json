@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T12:01:00.294181+00:00",
+  "title": "Design System: Champagne Lejeune Père & Fils",
+  "extensions": {
+    "colorMeta": {
+      "or-paille": {
+        "role": "primary",
+        "displayName": "Or Paille",
+        "canonical": "#A6884F",
+        "tonalRamp": [
+          "#342A19",
+          "#564729",
+          "#7C663B",
+          "#A2854D",
+          "#BAA06E",
+          "#CEBB97",
+          "#E1D6C1",
+          "#F7F4EE"
+        ]
+      },
+      "ciel-de-marne": {
+        "role": "secondary",
+        "displayName": "Ciel de Marne",
+        "canonical": "#8CA2AF",
+        "tonalRamp": [
+          "#1F282D",
+          "#34434B",
+          "#4B606C",
+          "#627D8D",
+          "#8199A7",
+          "#A5B6C0",
+          "#C9D3D9",
+          "#F0F3F5"
+        ]
+      },
+      "ardoise-encre": {
+        "role": "neutral",
+        "displayName": "Ardoise Encre",
+        "canonical": "#2C353D",
+        "tonalRamp": [
+          "#20272C",
+          "#35404A",
+          "#4D5D6B",
+          "#64798B",
+          "#8395A5",
+          "#A6B3BF",
+          "#CAD2D9",
+          "#F0F2F4"
+        ]
+      },
+      "ardoise-douce": {
+        "role": "neutral",
+        "displayName": "Ardoise Douce",
+        "canonical": "#4A545C",
+        "tonalRamp": [
+          "#22272A",
+          "#394147",
+          "#525D66",
+          "#6B7985",
+          "#8895A0",
+          "#AAB3BB",
+          "#CCD2D6",
+          "#F1F2F4"
+        ]
+      },
+      "gris-schiste": {
+        "role": "neutral",
+        "displayName": "Gris Schiste",
+        "canonical": "#5A646C",
+        "tonalRamp": [
+          "#23272A",
+          "#3A4046",
+          "#535D64",
+          "#6D7983",
+          "#8A959E",
+          "#ACB3B9",
+          "#CDD2D5",
+          "#F1F2F3"
+        ]
+      },
+      "gris-pierre": {
+        "role": "neutral",
+        "displayName": "Gris Pierre",
+        "canonical": "#7E878E",
+        "tonalRamp": [
+          "#242729",
+          "#3C4044",
+          "#565D62",
+          "#707980",
+          "#8D959B",
+          "#ADB3B8",
+          "#CED1D4",
+          "#F1F2F3"
+        ]
+      },
+      "craie": {
+        "role": "neutral",
+        "displayName": "Craie",
+        "canonical": "#F3F4F1",
+        "tonalRamp": [
+          "#282B22",
+          "#424738",
+          "#5F6751",
+          "#7D8669",
+          "#98A187",
+          "#B6BCA9",
+          "#D3D7CC",
+          "#F3F4F1"
+        ]
+      },
+      "blanc-de-blancs": {
+        "role": "neutral",
+        "displayName": "Blanc de Blancs",
+        "canonical": "#FBFAF8",
+        "tonalRamp": [
+          "#312A1C",
+          "#51462E",
+          "#756443",
+          "#998357",
+          "#B19E77",
+          "#C7B99E",
+          "#DED5C5",
+          "#F6F3EF"
+        ]
+      },
+      "trait": {
+        "role": "neutral",
+        "displayName": "Trait",
+        "canonical": "#E2E4DF",
+        "tonalRamp": [
+          "#272923",
+          "#41453A",
+          "#5D6454",
+          "#7A826E",
+          "#969D8B",
+          "#B4B9AC",
+          "#D2D5CD",
+          "#F2F3F1"
+        ]
+      },
+      "trait-appuye": {
+        "role": "neutral",
+        "displayName": "Trait appuyé",
+        "canonical": "#C9CCC5",
+        "tonalRamp": [
+          "#272924",
+          "#40443C",
+          "#5D6256",
+          "#798070",
+          "#959B8D",
+          "#B3B7AE",
+          "#D2D4CE",
+          "#F2F3F1"
+        ]
+      },
+      "nuit-de-cave": {
+        "role": "neutral",
+        "displayName": "Nuit de Cave",
+        "canonical": "#10161A",
+        "tonalRamp": [
+          "#1D282F",
+          "#31434F",
+          "#466072",
+          "#5B7E94",
+          "#7A99AD",
+          "#A0B6C5",
+          "#C6D3DC",
+          "#EFF3F5"
+        ]
+      },
+      "ardoise": {
+        "role": "neutral",
+        "displayName": "Ardoise",
+        "canonical": "#1C232A",
+        "tonalRamp": [
+          "#1F262E",
+          "#33404C",
+          "#495C6E",
+          "#607890",
+          "#7E94A9",
+          "#A3B2C2",
+          "#C8D1DA",
+          "#F0F2F5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "« LEJEUNE » sur l'accueil uniquement."
+      },
+      "figure": {
+        "displayName": "Chiffre",
+        "purpose": "Chiffres de l'héritage."
+      },
+      "headline": {
+        "displayName": "Titre de plan",
+        "purpose": "Un titre par plan."
+      },
+      "title": {
+        "displayName": "Titre",
+        "purpose": "Noms de cuvées, titres d'actualités."
+      },
+      "lead": {
+        "displayName": "Chapeau italique",
+        "purpose": "Accroches, accords, « Père & Fils »."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Paragraphes, 450–500px de large max."
+      },
+      "label": {
+        "displayName": "Libellé",
+        "purpose": "Surtitres, intitulés, navigation."
+      },
+      "button": {
+        "displayName": "Bouton",
+        "purpose": "Texte des boutons."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast",
+        "value": "0 8px 30px rgba(0, 0, 0, .25)",
+        "purpose": "Seule ombre portée : message de langue."
+      },
+      {
+        "name": "halo-ciel",
+        "value": "text-shadow: 0 1px 22px rgba(251, 250, 248, .7)",
+        "purpose": "Détache le texte foncé du ciel de l'accueil."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-track",
+        "value": "cubic-bezier(.66, 0, .34, 1)",
+        "purpose": "Glissement des plans et de la barre de progression (1s)."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "Apparitions, zoom d'image, montée du titre."
+      },
+      {
+        "name": "ease-curtain",
+        "value": "cubic-bezier(.77, 0, .18, 1)",
+        "purpose": "Rideau de la fiche cuvée et filet or (1,1–1,2s)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton foncé",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Action principale sur fond clair.",
+      "html": "<button class=\"ds-btn ds-dark\">Notre histoire</button>",
+      "css": ".ds-btn{border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:16px 30px;border-radius:0;transition:background .3s ease,color .3s ease,opacity .3s ease}.ds-btn:focus-visible{outline:2px solid #A6884F;outline-offset:3px}.ds-dark{background:var(--ink,#2C353D);color:#fff}.ds-dark:hover{background:#1C232A}"
+    },
+    {
+      "name": "Bouton or",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Action principale sur fond sombre ou photo.",
+      "html": "<div style=\"background:#1C232A;padding:24px\"><button class=\"ds-btn ds-acc\">Envoyer</button></div>",
+      "css": ".ds-btn{border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:16px 30px;border-radius:0;transition:background .3s ease,color .3s ease,opacity .3s ease}.ds-btn:focus-visible{outline:2px solid #A6884F;outline-offset:3px}.ds-acc{background:var(--accent,#A6884F);color:#fff}.ds-acc:hover{opacity:.88}"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Action secondaire, à côté d'un bouton plein.",
+      "html": "<button class=\"ds-btn ds-out\">Nous rendre visite</button>",
+      "css": ".ds-btn{border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:16px 30px;border-radius:0;transition:background .3s ease,color .3s ease,opacity .3s ease}.ds-btn:focus-visible{outline:2px solid #A6884F;outline-offset:3px}.ds-out{background:none;color:var(--ink,#2C353D);border:1px solid var(--line-strong,#C9CCC5)}.ds-out:hover{border-color:#2C353D}"
+    },
+    {
+      "name": "Bouton d'accueil",
+      "kind": "button",
+      "refersTo": "button-hero",
+      "description": "Appel unique de l'accueil, posé sur la photo claire.",
+      "html": "<div style=\"background:linear-gradient(180deg,#dfe6ea,#b9c7cf);padding:32px\"><button class=\"ds-btn ds-hero\">Découvrir nos cuvées <span>→</span></button></div>",
+      "css": ".ds-btn{border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:16px 30px;border-radius:0;transition:background .3s ease,color .3s ease,opacity .3s ease}.ds-btn:focus-visible{outline:2px solid #A6884F;outline-offset:3px}.ds-hero{background:rgba(251,250,248,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#2C353D;border:1px solid #8CA2AF;letter-spacing:.22em;display:inline-flex;gap:14px;align-items:center}.ds-hero:hover{background:#8CA2AF;color:#fff}"
+    },
+    {
+      "name": "Puce d'objet",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Choix unique de l'objet dans le formulaire, sur fond sombre.",
+      "html": "<div style=\"background:#1C232A;padding:24px;display:flex;gap:8px;flex-wrap:wrap\"><button class=\"ds-chip is-active\">Commande</button><button class=\"ds-chip\">Visite &amp; dégustation</button><button class=\"ds-chip\">Vendanges</button></div>",
+      "css": ".ds-chip{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;font-family:'Jost',sans-serif;font-size:13.5px;letter-spacing:.04em;padding:9px 15px;border-radius:999px;transition:border-color .2s}.ds-chip:hover{border-color:rgba(255,255,255,.7)}.ds-chip.is-active{background:#A6884F;border-color:#A6884F}.ds-chip:focus-visible{outline:2px solid #A6884F;outline-offset:2px}"
+    },
+    {
+      "name": "Champ souligné",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Champ du formulaire de contact, souligné seulement.",
+      "html": "<div style=\"background:#1C232A;padding:24px\"><label class=\"ds-lab\">Nom</label><input class=\"ds-field\" placeholder=\"Votre nom\"></div>",
+      "css": ".ds-lab{display:block;margin-bottom:8px;font-family:'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.6)}.ds-field{width:100%;border:none;border-bottom:1px solid rgba(255,255,255,.32);background:transparent;padding:9px 2px;font-family:'Jost',sans-serif;font-size:16px;font-weight:300;color:#fff;outline:none;border-radius:0}.ds-field::placeholder{color:rgba(255,255,255,.4)}.ds-field:focus{border-bottom-color:#A6884F}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Rubriques de l'en-tête, filet or sous la rubrique active.",
+      "html": "<nav class=\"ds-nav\"><button class=\"is-active\">Nos Cuvées</button><button>De Père en Fils</button><button>Actualités</button><button>Contact</button><span class=\"ds-lang\"><b>FR</b> / EN</span></nav>",
+      "css": ".ds-nav{display:flex;gap:30px;align-items:center;color:#2C353D;font-family:'Jost',sans-serif}.ds-nav button{background:none;border:none;border-bottom:1px solid transparent;cursor:pointer;color:inherit;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;padding:4px 0;font-family:inherit}.ds-nav button:hover{color:#A6884F}.ds-nav button.is-active{border-bottom-color:#A6884F}.ds-nav button:focus-visible{outline:2px solid #A6884F;outline-offset:3px}.ds-lang{font-size:12.5px;letter-spacing:.12em;opacity:.8}.ds-lang b{font-weight:400;border-bottom:1px solid #A6884F}"
+    },
+    {
+      "name": "Carte cuvée",
+      "kind": "card",
+      "refersTo": "cuvee-card",
+      "description": "Une cuvée dans la grille : image, cru, nom, accroche.",
+      "html": "<button class=\"ds-cuvee\"><div class=\"ds-media\"><span class=\"ds-ph\">Photo bouteille<br><small>à venir</small></span><span class=\"ds-num\">01</span></div><span class=\"ds-cru\">Premier Cru</span><span class=\"ds-name\">Brut Réserve</span><span class=\"ds-short\">Vif et floral, la signature de la maison.</span></button>",
+      "css": ".ds-cuvee{background:none;border:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;color:#2C353D;width:220px;font-family:'Jost',sans-serif}.ds-media{position:relative;height:280px;background:linear-gradient(150deg,#E2E4DF,#CDD0C9);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}.ds-ph{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#6E756F}.ds-ph small{font-family:'Jost',sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}.ds-num{position:absolute;left:14px;bottom:12px;font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}.ds-cru{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#A6884F;margin-top:14px}.ds-name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;line-height:1.15;margin-top:6px}.ds-short{font-weight:300;font-size:14px;line-height:1.55;color:#5A646C;margin-top:6px}.ds-cuvee:hover{opacity:.92}.ds-cuvee:focus-visible{outline:2px solid #A6884F;outline-offset:4px}"
+    },
+    {
+      "name": "Commandes rondes",
+      "kind": "custom",
+      "refersTo": "round-button",
+      "description": "Compteur de plans et boutons précédent / suivant.",
+      "html": "<div class=\"ds-counter\"><button>←</button><span><b>01</b> / 03</span><button>→</button></div>",
+      "css": ".ds-counter{display:flex;align-items:center;gap:18px;color:#2C353D}.ds-counter button{background:none;border:1px solid currentColor;border-radius:50%;width:44px;height:44px;cursor:pointer;color:inherit;font-size:17px;transition:background .2s}.ds-counter button:hover{background:rgba(44,53,61,.08)}.ds-counter button:focus-visible{outline:2px solid #A6884F;outline-offset:2px}.ds-counter span{font-family:'Cormorant Garamond',serif;font-size:17px;opacity:.8}.ds-counter b{font-weight:400;font-size:30px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le domaine en plans-séquences",
+    "overview": "Le site se lit comme un film court sur la maison : chaque page est une bobine de plans plein écran (100vw × 100vh) qui glissent horizontalement, avec une barre de chapitres, un compteur « 01 / 03 » et un fil de progression doré. La photographie du domaine porte l'émotion ; la typographie la commente à voix basse. Un grand serif classique (Cormorant Garamond) pour ce qui se dit, un sans-serif fin et espacé (Jost) pour ce qui s'indique. Densité faible, beaucoup d'air, aucun ornement hormis un petit losange doré.\n\nLe registre est celui d'un récoltant, pas d'une grande maison : sobre, clair, sans or en relief ni noir de luxe. La palette mêle la craie et l'ardoise de la Montagne de Reims, un or paille employé avec parcimonie, et un bleu-gris (#8CA2AF) que la famille retient comme couleur de la maison.\n\n**Le système est en transition.** L'accueil est passé d'une photo assombrie à une photo claire, texte foncé dans le ciel, encadrée de bleu-gris. Les notes de la bibliothèque d'inspirations (`design-inspiration/data.js`) confirment ce cap : une maison de Champagne « claire et légère plutôt que noire et or », quitter les photos assombries en fond, préférer le motif propre à Lejeune (vigne, craie, pressoir) à l'ornement. Les plans « Le Vignoble » et « Contact » gardent encore le voile sombre ; les trois maquettes de `accueil/` sont des explorations, pas la référence.",
+    "keyCharacteristics": [
+      "Plans plein écran en piste horizontale sur bureau ; défilement vertical natif sous 900px.",
+      "Serif Cormorant en graisse 300 pour les titres, Jost 300 pour le texte courant.",
+      "Or paille rare : surtitres, filets actifs, barre de progression, un bouton par écran au plus.",
+      "Angles vifs partout ; le cercle est réservé aux commandes de navigation, la pilule aux choix du formulaire.",
+      "Mouvement lent et cinématographique : rideau en `clip-path`, apparitions échelonnées, courbes douces."
+    ],
+    "rules": [
+      {
+        "name": "La règle du verre à moitié vide",
+        "body": "L'or paille occupe moins de 10 % d'un écran : surtitre, filet, un bouton. Il ne sert jamais de fond de section ni de dégradé.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du contraste lisible",
+        "body": "L'or paille (#A6884F) et le Gris Pierre (#7E878E) sur Craie restent sous 4,5:1 : réservés aux libellés courts en capitales espacées, jamais au texte courant. Le texte blanc sur bouton or atteint environ 3,4:1, à surveiller.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des deux voix",
+        "body": "Le serif parle, le sans indique. Aucun titre en Jost, aucun libellé en Cormorant (exception : le menu mobile, où les rubriques passent en Cormorant 38px).",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la finesse lisible",
+        "body": "Garder la graisse 300 mais jamais sous 16px pour du texte courant ; les capitales espacées peuvent descendre à 11px parce qu'elles restent courtes.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de l'aplat",
+        "body": "Aucune carte ne flotte. Une surface se distingue par sa teinte (Craie / Blanc de Blancs) et un filet Trait de 1px, jamais par une ombre.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do garder l'Or Paille (#A6884F) sous 10 % de l'écran : surtitre, filet, un bouton.",
+      "Do utiliser Cormorant Garamond 300 pour les titres et Jost 300 à 16px minimum pour le texte courant.",
+      "Do faire porter le nom et l'émotion par de vraies photos du domaine, avec le voile le plus léger qui garantit la lecture.",
+      "Do aller vers le clair : fond Craie, ciel, Ciel de Marne (#8CA2AF) associé à l'or, comme sur le nouvel accueil.",
+      "Do passer toute nouvelle animation par les courbes `--ease-track`, `--ease-out`, `--ease-curtain` et la respecter sous `prefers-reduced-motion`.",
+      "Do chercher le motif propre à Lejeune (vigne, craie, pressoir de 1927, losange) plutôt qu'un ornement générique."
+    ],
+    "donts": [
+      "Don't utiliser d'or en relief, en dégradé ou en métallisé : pour une maison familiale, l'or reste un aplat.",
+      "Don't ajouter de nouvelles photos assombries en fond : c'est ce que la refonte cherche à quitter.",
+      "Don't arrondir les boutons, cartes ou champs ; le cercle et la pilule ont chacun leur seul usage.",
+      "Don't mettre d'ombre portée sur une carte ou une section.",
+      "Don't utiliser d'icônes décoratives (thermomètre, verre, poisson) dans les fiches : le texte suffit.",
+      "Don't emprunter l'esthétique start-up (sans géométrique en titre, avatars, statistiques de satisfaction) ni la mise en scène de grande maison (personnages, montages chargés).",
+      "Don't mettre de texte courant en Gris Pierre ou en Or Paille sur fond clair."
+    ]
+  }
+}

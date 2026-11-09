@@ -40,8 +40,9 @@
   ];
 
   // Chaque page : ses panneaux et la teinte [logo/chapitres, nav/compteur] de chacun.
+  // Deux valeurs de plus, facultatives, donnent une teinte propre aux chapitres et au compteur (en bas).
   const PAGES = {
-    cuvees: { labels: ['Accueil', 'Nos Cuvées', 'La Famille'], tones: [[W, W], [D, D], [D, D]] },
+    cuvees: { labels: ['Accueil', 'Nos Cuvées', 'La Famille'], tones: [[D, D, W, W], [D, D], [D, D]] },
     histoire: { labels: ['Notre histoire', 'En chiffres', 'Le Vignoble'], tones: [[D, D], [W, W], [W, W]] },
     news: { labels: ['Actualités'], tones: [[D, D]] },
     contact: { labels: ['Contact'], tones: [[W, W]] }
@@ -114,6 +115,8 @@
     for (const view of $$('.view')) view.hidden = view.dataset.page !== page;
     app.style.setProperty('--l-fg', tone[0]);
     app.style.setProperty('--r-fg', tone[1]);
+    app.style.setProperty('--lb-fg', tone[2] || tone[0]);
+    app.style.setProperty('--rb-fg', tone[3] || tone[1]);
 
     const view = $(`.view[data-page="${page}"]`);
     const track = $('.track', view);

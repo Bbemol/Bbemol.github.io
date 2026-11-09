@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champagne Lejeune · Père &amp; Fils</title>
+<meta name="description" content="Champagne Lejeune Père & Fils, propriétaires-récoltants à Villers-Marmery depuis 1684. Vente au domaine, visites et dégustations sur rendez-vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="tete">
+  <a href="#ouverture" class="tete-nom">Champagne Lejeune</a>
+  <a href="#ouverture" class="tete-mono" aria-label="Retour en haut"><span class="mono"></span></a>
+  <a href="#visite" class="tete-lien">Nous écrire</a>
+</header>
+
+<main class="recit" id="recit">
+  <!-- Le fil : un trait unique qui se dessine au fil de la lecture -->
+  <div class="fil" aria-hidden="true"><div class="fil-encre" id="fil"></div></div>
+
+  <section class="ouverture" id="ouverture">
+    <span class="trait-court" aria-hidden="true"></span>
+    <h1 class="titre-escalier">
+      <span>Champagne</span>
+      <span>Lejeune</span>
+      <span>Père &amp; Fils</span>
+    </h1>
+    <span class="croix" aria-hidden="true"></span>
+    <p class="ouverture-sous">Propriétaires-récoltants<br>Villers-Marmery · Verzy · Ambonnay</p>
+  </section>
+
+  <section class="etape" data-noeud>
+    <p class="etape-repere">1684</p>
+    <div class="etape-corps">
+      <h2 class="caps">Sébastien Lejeune</h2>
+      <p>Naissance du premier vigneron de la famille. Depuis, onze générations se sont transmis les traditions et le savoir-faire de la maison.</p>
+    </div>
+  </section>
+
+  <section class="etape" data-noeud>
+    <p class="etape-repere">1927</p>
+    <div class="etape-corps">
+      <h2 class="caps">Le pressoir</h2>
+      <figure class="petite-photo">
+        <img src="img/pressoir-1927.jpg" alt="Photographie d'archive : le pressoir Lejeune en 1927, pendant les vendanges" loading="lazy">
+        <figcaption>Pressoir Lejeune, 1927</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="etape" data-noeud>
+    <p class="etape-repere">Aujourd'hui</p>
+    <div class="etape-corps">
+      <h2 class="caps">Onze générations</h2>
+      <figure class="petite-photo large">
+        <img src="img/famille.jpg" alt="La famille Lejeune réunie" loading="lazy">
+        <figcaption>La famille Lejeune</figcaption>
+      </figure>
+      <p>Nous cultivons nos vignes, élaborons nos champagnes et les vendons nous-mêmes, au domaine.</p>
+    </div>
+  </section>
+
+  <!-- Le vignoble, en traits -->
+  <section class="etape vignoble" data-noeud id="vignoble">
+    <p class="etape-repere">Le vignoble</p>
+    <div class="etape-corps">
+      <h2 class="caps">Trente-cinq<br>parcelles</h2>
+      <svg class="rangs" viewBox="0 0 349 120" role="img" aria-label="Trente-cinq traits, un par parcelle">
+        <g id="rangs"></g>
+      </svg>
+      <dl class="mesure">
+        <div><dt>La plus petite</dt><dd><span class="barre" style="--l: calc(4 / 36)"></span>4 ares</dd></div>
+        <div><dt>La plus grande</dt><dd><span class="barre" style="--l: 1"></span>36 ares</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="etape" data-noeud>
+    <p class="etape-repere">Deux cépages</p>
+    <div class="etape-corps">
+      <svg class="fourche" viewBox="0 0 300 90" aria-hidden="true">
+        <path pathLength="1" d="M150 0V30C150 52 75 50 75 90"/>
+        <path pathLength="1" d="M150 30C150 52 225 50 225 90"/>
+      </svg>
+      <div class="deux">
+        <p class="caps">Chardonnay</p>
+        <p class="caps">Pinot Noir</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="etape" data-noeud>
+    <p class="etape-repere">Trois communes</p>
+    <div class="etape-corps">
+      <ul class="communes">
+        <li><span class="caps">Villers-Marmery</span><span>Premier Cru</span></li>
+        <li><span class="caps">Verzy</span><span>Grand Cru</span></li>
+        <li><span class="caps">Ambonnay</span><span>Grand Cru</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="phrase" data-noeud>
+    <p>Fruit de cet héritage familial, nos champagnes sont le reflet de notre passion pour la vigne et le vin.</p>
+  </section>
+
+  <!-- Les cuvées -->
+  <section class="cuvees" id="cuvees" data-noeud>
+    <h2 class="titre-escalier petit"><span>Les</span><span>cinq</span><span>cuvées</span></h2>
+    <span class="croix" aria-hidden="true"></span>
+    <div class="cuvees-scene">
+      <div class="cuvees-bouteille">
+        <img id="c-img" src="img/bouteille-brut-reserve.webp" alt="Brut Réserve">
+      </div>
+      <div class="cuvees-fiche">
+        <ul class="cuvees-liste" role="tablist" aria-label="Les cuvées">
+          <li><button role="tab" aria-selected="true" data-c="0">Brut Réserve</button></li>
+          <li><button role="tab" aria-selected="false" data-c="1">Demi-Sec Réserve</button></li>
+          <li><button role="tab" aria-selected="false" data-c="2">Brut Rosé</button></li>
+          <li><button role="tab" aria-selected="false" data-c="3">Brut Grande Réserve</button></li>
+          <li><button role="tab" aria-selected="false" data-c="4">Millésime 2019</button></li>
+        </ul>
+        <dl class="cuvees-details" id="c-details" role="tabpanel" aria-live="polite"></dl>
+        <a class="trait-lien" href="#visite" data-objet="Commande">Commander cette cuvée</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visite et contact -->
+  <section class="visite" id="visite" data-noeud>
+    <h2 class="titre-escalier petit"><span>Nous</span><span>rendre</span><span>visite</span></h2>
+    <span class="croix" aria-hidden="true"></span>
+    <p class="visite-texte">Lors de votre prochaine visite en Champagne, venez nous rencontrer à Villers-Marmery. C'est avec plaisir que nous vous recevrons. Merci de prévenir de votre passage, si possible quelques jours à l'avance.</p>
+
+    <div class="adresse">
+      <img src="img/maison.jpg" alt="La maison Lejeune et ses vignes, à Villers-Marmery" loading="lazy">
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=67+avenue+de+Champagne+51380+Villers-Marmery" target="_blank" rel="noopener">67, avenue de Champagne<br>51380 Villers-Marmery</a>
+        <span class="sep"></span>
+        <a href="tel:+33326979398">03 26 97 93 98</a>
+        <a href="tel:+33672425217">06 72 42 52 17</a>
+        <a href="mailto:champagne.lejeunepf@orange.fr">champagne.lejeunepf@orange.fr</a>
+      </address>
+    </div>
+
+    <form class="formulaire" id="formulaire" novalidate>
+      <fieldset class="objet">
+        <legend class="sr">Objet de votre message</legend>
+        <label><input type="radio" name="objet" value="Commande" checked><span>Commande</span></label>
+        <label><input type="radio" name="objet" value="Visite &amp; dégustation"><span>Visite &amp; dégustation</span></label>
+        <label><input type="radio" name="objet" value="Autre"><span>Autre</span></label>
+      </fieldset>
+      <label class="champ"><span>Nom</span><input name="nom" autocomplete="name"></label>
+      <label class="champ"><span>Courriel</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="champ"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+      <button type="submit" class="trait-lien envoyer">Envoyer</button>
+      <p class="note" id="note" role="status">Votre messagerie s'ouvre avec le message prêt à partir.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="pied">
+  <p><a href="https://www.instagram.com/champagnelejeune/" target="_blank" rel="noopener">Instagram</a> / <a href="https://www.facebook.com/Champagne-Lejeune-P%C3%A8re-Fils-247180685490670/" target="_blank" rel="noopener">Facebook</a></p>
+  <p>L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
+</footer>
+
+</body>
+</html>

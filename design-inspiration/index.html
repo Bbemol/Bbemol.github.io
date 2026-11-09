@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspirations · Champagne Lejeune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="library.css">
+<script src="data.js" defer></script>
+<script src="avis.js" defer></script>
+<script src="library.js" defer></script>
+</head>
+<body>
+
+<header class="head">
+  <h1 class="head-title">Inspirations</h1>
+  <p class="head-lead">Références visuelles pour la refonte du site de Champagne Lejeune. Chaque image est annotée : ce qu'on retient, comment l'appliquer, ce qu'il faut éviter. Ouvrez une image et donnez votre avis (cœurs, ce qui vous plaît, commentaire) : la synthèse classe ce qui compte le plus pour vous.</p>
+</header>
+
+<nav class="filters" aria-label="Filtres">
+  <div class="filter-row">
+    <span class="filter-label" id="lbl-cat">Catégorie</span>
+    <div class="filter-list" id="f-cat" role="group" aria-labelledby="lbl-cat"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label" id="lbl-theme">Thème</span>
+    <div class="filter-list" id="f-theme" role="group" aria-labelledby="lbl-theme"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label" id="lbl-style">Style</span>
+    <div class="filter-list" id="f-style" role="group" aria-labelledby="lbl-style"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label" id="lbl-avis">Mes avis</span>
+    <div class="filter-list" id="f-avis" role="group" aria-labelledby="lbl-avis"></div>
+  </div>
+  <div class="filter-foot">
+    <p class="filter-count" id="count" aria-live="polite"></p>
+    <button class="link" data-action="synth">Synthèse de mes avis</button>
+  </div>
+</nav>
+
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>Aucune image ne correspond à ces filtres. <button class="link" data-action="reset">Tout afficher</button></p>
+
+<dialog class="detail" id="detail" aria-labelledby="d-title">
+  <div class="detail-media" id="d-media"></div>
+  <div class="detail-body">
+    <div class="detail-bar">
+      <button class="icon-btn" data-action="prev" aria-label="Image précédente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="detail-pos" id="d-pos"></span>
+      <button class="icon-btn" data-action="next" aria-label="Image suivante">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="icon-btn detail-close" data-action="close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="detail-brand" id="d-brand"></p>
+    <h2 class="detail-title" id="d-title"></h2>
+    <p class="detail-tags" id="d-tags"></p>
+    <a class="link detail-site" id="d-site" target="_blank" rel="noopener" hidden>Voir le site</a>
+
+    <section class="detail-sec avis" aria-labelledby="avis-h">
+      <h3 id="avis-h">Mon avis</h3>
+      <div class="avis-note">
+        <div class="hearts" id="d-note" role="group" aria-label="Importance de cette référence"></div>
+        <span class="avis-note-label" id="d-note-label"></span>
+      </div>
+      <p class="avis-hint">Ce qui vous plaît : un clic = j'aime, deux = je n'aime pas, trois = neutre.</p>
+      <div class="aspects" id="d-aspects"></div>
+      <label class="avis-label" for="d-comment">Commentaire</label>
+      <textarea class="avis-comment" id="d-comment" rows="3" placeholder="Ex. : la police des titres est très intéressante, la grille des cuvées est bien faite…"></textarea>
+    </section>
+
+    <section class="detail-sec">
+      <h3>Palette</h3>
+      <div class="swatches" id="d-palette"></div>
+    </section>
+    <section class="detail-sec">
+      <h3>À retenir</h3>
+      <ul id="d-retenir"></ul>
+    </section>
+    <section class="detail-sec detail-lejeune">
+      <h3>Pour Lejeune</h3>
+      <p id="d-lejeune"></p>
+    </section>
+    <section class="detail-sec">
+      <h3>À éviter</h3>
+      <p id="d-eviter"></p>
+    </section>
+    <a class="link detail-open" id="d-open" target="_blank" rel="noopener">Ouvrir l'image en taille réelle</a>
+  </div>
+</dialog>
+
+<dialog class="synth" id="synth" aria-labelledby="s-title">
+  <div class="synth-head">
+    <h2 class="synth-title" id="s-title">Synthèse de mes avis</h2>
+    <button class="icon-btn" data-action="close-synth" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="synth-body" id="s-body"></div>
+  <div class="synth-foot">
+    <button class="btn" data-action="export">Exporter (avis.js)</button>
+    <button class="btn btn-ghost" data-action="import">Importer…</button>
+    <input type="file" id="s-file" accept=".js,.json" hidden>
+    <p class="synth-note">Les avis sont gardés dans ce navigateur. Exportez <code>avis.js</code> et déposez-le dans <code>design-inspiration/</code> pour les conserver et les partager.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

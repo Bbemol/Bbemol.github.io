@@ -17,16 +17,17 @@ python3 -m http.server 8000
 - `index.html` — tout le balisage : pages, en-tête, navigation, fiche cuvée, formulaire.
 - `css/styles.css` — styles ; couleurs, polices et courbes d'animation en variables sur `:root`.
 - `js/app.js` — données des cuvées (`CUVEES`), pages (`PAGES`), état et rendu.
-- `assets/` — photos utilisées par le site (`vineyard-aerial.png`, `brut-reserve.png`, `rose.png`).
-- Les PNG `Champagne-Lejeune-P&F---*.png` à la racine sont des détourages de bouteilles, pas encore utilisés.
-
-## WordPress
-
-`wordpress/` contient un WordPress local (Docker, `wordpress/setup.sh`, http://localhost:8080)
-et le thème `wordpress/wp-content/themes/champagne-lejeune/`, découpé depuis `index.html`.
-Le thème garde des copies de `css/`, `js/` et `assets/` : toute modification du site statique
-doit y être reportée (et inversement). Sous WordPress, `window.LEJEUNE_ASSETS` donne à `app.js`
-le dossier des images.
+- `assets/` — photos utilisées par le site (`background.jpg` pour l'accueil, `vineyard-aerial.png`, `brut-reserve.png`, `rose.png`).
+- `accueil/` — trois versions de page d'accueil (`grandes-photos/`, `maison-luxueuse-graphique/`,
+  `design-graphique/`), chacune autonome (HTML, CSS, JS, `img/`) ; `accueil/index.html` passe de l'une à l'autre.
+- `design-inspiration/` — bibliothèque d'inspirations (ouvrir `design-inspiration/index.html`) : images classées
+  dans `images/<catégorie>/`, annotations dans `data.js` (une entrée par image, `url` pour les sites capturés,
+  familles de style dans `STYLES`). Avis de l'utilisateur (cœurs, aspects aimés, commentaire) gardés dans le
+  navigateur ; exportés via « Synthèse de mes avis » dans `avis.js` (`window.AVIS`) — le lire pour connaître ses goûts.
+- Les PNG `assets/Champagne-Lejeune-P&F---*.png` sont des détourages de bouteilles, pas encore utilisés.
+- `assets/photos-site/` — photos de la famille (pas encore utilisées), renommées `<theme>-<sujet>-<detail>.jpg`
+  et retouchées (textes incrustés retirés, vignettage atténué) ; notes et usage conseillé dans `CATALOGUE.md`.
+  Originaux intacts dans `_originaux/`, doublons de fichiers de `assets/` dans `_doublons/`.
 
 ## Fonctionnement
 

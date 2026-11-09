@@ -1,0 +1,255 @@
+/* Version 2 · Maison luxueuse et graphique — photographie et dessin au trait mêlés, sur fond clair. */
+
+:root {
+  --ground: #f4f4f1;
+  --paper: #fbfbf9;
+  --blue: #1f3d5e;
+  --blue-deep: #142a42;
+  --blue-mist: #8ca2af;
+  --gold: #b0915a;
+  --gold-light: #d8c193;
+  --gold-text: #7f6331;
+  --ink: #1d2733;
+  --ink-soft: #4e5a66;
+  --serif: 'Sorts Mill Goudy', 'Goudy Old Style', Garamond, serif;
+  --sans: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--gold-light) var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--blue); color: var(--paper); }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(38px, 4.6vw, 68px); line-height: 1.04; color: var(--blue); }
+h2 em, h1 em { color: var(--gold-text); }
+em { font-family: var(--serif); font-style: italic; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono {
+  display: inline-block; width: 30px; height: 31px; background: currentColor;
+  -webkit-mask: url(img/monogramme.png) center / contain no-repeat; mask: url(img/monogramme.png) center / contain no-repeat;
+}
+
+/* Dessins au trait (symboles SVG) */
+.dessin { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.js .dessin { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3.2s cubic-bezier(.45, 0, .2, 1); }
+.js .dessin.drawn { stroke-dashoffset: 0; }
+
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- En-tête ---------- */
+
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; row-gap: 12px;
+  padding: 18px var(--gutter) 0; color: var(--blue);
+  background: linear-gradient(var(--ground) 70%, rgba(244, 244, 241, 0));
+  transition: transform .6s var(--ease);
+}
+.top.is-hidden { transform: translateY(-100%); }
+.top a { text-decoration: none; }
+.top-brand { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 12px; }
+.top-name { font: 400 25px/1 var(--serif); letter-spacing: .06em; display: grid; }
+.top-name small { font: 500 11px/1 var(--sans); letter-spacing: .42em; text-transform: uppercase; margin-bottom: 5px; color: var(--gold-text); }
+.top-name em { font-size: 17px; letter-spacing: 0; color: var(--gold-text); }
+.top-order { grid-column: 3; grid-row: 1; justify-self: end; font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 11px 18px; border: 1px solid var(--gold); transition: background .3s, color .3s; }
+.top-order:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.top-nav {
+  grid-column: 1 / -1; display: flex; justify-content: center; gap: 40px;
+  border-top: 1px solid rgba(176, 145, 90, .45); border-bottom: 1px solid rgba(176, 145, 90, .45);
+  padding: 11px 0; margin: 0 auto; width: min(100%, 860px);
+  font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+}
+.top-nav a { color: var(--ink-soft); transition: color .3s; }
+.top-nav a:hover { color: var(--gold-text); }
+
+/* ---------- L'affiche ---------- */
+
+.affiche {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
+  display: grid; place-items: center; padding: 150px var(--gutter) 60px;
+  background: radial-gradient(ellipse 60% 55% at 50% 52%, #ffffff 0%, var(--ground) 70%, #e7e8e4 100%);
+}
+.affiche-word {
+  position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap;
+  font: 400 clamp(130px, 27vw, 430px)/1 var(--serif); letter-spacing: .02em; text-transform: uppercase;
+  color: var(--blue); opacity: .92;
+  transform: translate(-50%, -46%) translateY(calc(var(--s, 0) * 18vh));
+}
+.affiche-bottle {
+  position: relative; z-index: 2; height: min(62vh, 600px); width: auto; margin-top: -4vh;
+  filter: drop-shadow(0 40px 34px rgba(20, 30, 45, .22));
+  transform: translateY(calc(var(--s, 0) * -6vh));
+}
+.js .affiche-bottle { animation: rise 1.6s var(--ease) both .2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+.dessin-g, .dessin-d { position: absolute; z-index: 1; width: min(34vw, 460px); height: auto; aspect-ratio: 520 / 620; top: 22%; }
+.dessin-g { right: 50%; margin-right: 2vw; }
+.dessin-d { left: 50%; margin-left: 2vw; transform: scaleX(-1); }
+.affiche-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5vh; text-align: center; }
+.affiche-foot h1 { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.15; color: var(--blue); font-style: italic; }
+.affiche-foot h1 br { display: none; }
+.affiche-foot p { margin: 8px 0 0; font: 500 11px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- La maison ---------- */
+
+.maison { padding: clamp(110px, 13vw, 190px) var(--gutter) clamp(80px, 10vw, 140px); max-width: 1440px; margin: 0 auto; }
+.maison-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 6vw; align-items: end; margin-bottom: clamp(40px, 5vw, 70px); }
+.maison-text p { margin: 0; color: var(--ink-soft); max-width: 36em; }
+.croquis { position: relative; margin: 0; background: #fff; overflow: hidden; cursor: crosshair; }
+.croquis img { width: 100%; aspect-ratio: 2048 / 1481; object-fit: cover; }
+.croquis-trait { mix-blend-mode: multiply; }
+.croquis-photo {
+  position: absolute; inset: 0; height: 100%;
+  --w: calc(var(--r, 0) * 130% - 15%);
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--w) - 14%), transparent calc(var(--w) + 14%)), radial-gradient(circle var(--lr, 0px) at var(--mx, 50%) var(--my, 50%), #000 40%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 calc(var(--w) - 14%), transparent calc(var(--w) + 14%)), radial-gradient(circle var(--lr, 0px) at var(--mx, 50%) var(--my, 50%), #000 40%, transparent 100%);
+}
+.croquis figcaption { position: absolute; right: 18px; bottom: 14px; font: italic 400 18px/1 var(--serif); color: var(--paper); text-shadow: 0 1px 10px rgba(0, 0, 0, .5); opacity: var(--r, 0); }
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); margin: clamp(50px, 6vw, 80px) 0 0; }
+.chiffres div { border-top: 1px solid var(--gold); padding-top: 22px; }
+.chiffres dt { font: 400 clamp(54px, 5.4vw, 80px)/1 var(--serif); color: var(--blue); }
+.chiffres dd { margin: 12px 0 0; color: var(--ink-soft); max-width: 22em; }
+.chiffres div:nth-child(2) { transition-delay: .12s; }
+.chiffres div:nth-child(3) { transition-delay: .24s; }
+
+/* ---------- La famille ---------- */
+
+.famille {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 100px); align-items: center;
+  padding: clamp(60px, 8vw, 120px) var(--gutter) clamp(110px, 12vw, 180px); max-width: 1440px; margin: 0 auto;
+}
+.famille-photo { position: relative; margin: 0; }
+.famille-photo img { width: 100%; filter: grayscale(1) sepia(.12) contrast(1.02); }
+.dessin-coin { position: absolute; width: 38%; aspect-ratio: 520 / 620; right: -9%; bottom: -16%; pointer-events: none; }
+.famille-text h2 { margin-bottom: 28px; }
+.lead { font: 400 clamp(21px, 1.8vw, 26px)/1.45 var(--serif); color: var(--ink); margin: 0 0 16px; }
+.famille-text > p:not(.lead) { color: var(--ink-soft); margin: 0; }
+.archive { margin: 44px 0 0; display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: end; }
+.archive img { width: 180px; box-shadow: 0 14px 30px -12px rgba(40, 30, 10, .4); transform: rotate(-2deg); }
+.archive figcaption { font: italic 400 19px/1.3 var(--serif); color: var(--gold-text); }
+
+/* ---------- La gamme ---------- */
+
+.champagnes { background: var(--paper); padding: clamp(100px, 11vw, 170px) var(--gutter) clamp(100px, 11vw, 160px); }
+.champagnes-head { text-align: center; margin-bottom: clamp(50px, 6vw, 90px); }
+.champagnes-head p { margin: 14px 0 0; font: italic 400 22px/1.3 var(--serif); color: var(--gold-text); }
+.gamme { list-style: none; margin: 0 auto; padding: 0; max-width: 1300px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); }
+.cuvee { text-align: center; }
+.cuvee:nth-child(2) { transition-delay: .1s; } .cuvee:nth-child(3) { transition-delay: .2s; }
+.cuvee:nth-child(4) { transition-delay: .3s; } .cuvee:nth-child(5) { transition-delay: .4s; }
+.cuvee-bottle { position: relative; height: clamp(280px, 28vw, 400px); display: flex; justify-content: center; align-items: flex-end; z-index: 1; }
+.cuvee-bottle img { height: 100%; width: auto; transition: transform 1s var(--ease); filter: drop-shadow(0 18px 18px rgba(20, 30, 45, .18)); }
+.cuvee:hover .cuvee-bottle img { transform: translateY(-10px); }
+.cuvee-band { height: clamp(150px, 14vw, 210px); overflow: hidden; margin-top: -14px; clip-path: inset(0 12% 0 12%); transition: clip-path 1s var(--ease); }
+.cuvee:hover .cuvee-band { clip-path: inset(0 0 0 0); }
+.cuvee-band img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.cuvee:hover .cuvee-band img { transform: scale(1.06); }
+.cuvee h3 { margin-top: 22px; font-size: 24px; line-height: 1.2; color: var(--blue); }
+.cuvee p { margin: 8px auto 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); max-width: 17em; }
+.medaille { position: absolute; width: clamp(64px, 6vw, 90px); left: 50%; top: 38%; margin-left: 4%; transform: rotate(-8deg); }
+.medaille circle { fill: #c9a74f; stroke: #fff6dc; stroke-width: 1; }
+.medaille circle + circle { fill: none; stroke: rgba(255, 246, 220, .85); }
+.medaille text { fill: #fffaf0; font: 500 10.4px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.medaille .m-big { font: italic 400 28px var(--serif); letter-spacing: 0; text-transform: none; }
+.medaille .m-year { font-size: 10px; letter-spacing: .16em; }
+.champagnes-cta { text-align: center; margin: clamp(60px, 6vw, 90px) 0 0; }
+.bouton {
+  display: inline-block; font: 500 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+  padding: 18px 32px; border: 1px solid var(--blue); color: var(--blue); background: transparent; text-decoration: none;
+  transition: background .35s var(--ease), color .35s var(--ease), border-color .35s;
+}
+.bouton:hover { background: var(--blue); color: var(--paper); }
+.bouton-or { border-color: var(--gold-light); background: var(--gold-light); color: var(--blue-deep); }
+.bouton-or:hover { background: var(--paper); border-color: var(--paper); color: var(--blue-deep); }
+
+/* ---------- Engagements ---------- */
+
+.labels { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 3vw, 44px); padding: 56px var(--gutter); border-top: 1px solid rgba(176, 145, 90, .35); background: var(--paper); flex-wrap: wrap; }
+.labels img { height: 72px; width: auto; mix-blend-mode: multiply; }
+.labels p { max-width: 34em; margin: 0; font-size: 15px; color: var(--ink-soft); }
+.labels em { color: var(--blue); }
+
+/* ---------- Visite ---------- */
+
+.visite { position: relative; overflow: hidden; background: var(--blue); color: var(--paper); padding: clamp(110px, 12vw, 180px) var(--gutter) clamp(90px, 10vw, 140px); }
+.dessin-visite { position: absolute; width: min(40vw, 520px); aspect-ratio: 520 / 620; right: -4vw; top: -6%; stroke: var(--gold-light); opacity: .55; }
+.visite-inner { position: relative; max-width: 900px; margin: 0 auto; }
+.visite h2 { color: var(--paper); margin-bottom: 28px; }
+.visite h2 em { color: var(--gold-light); }
+.visite-lead { font: 400 clamp(20px, 1.7vw, 24px)/1.5 var(--serif); margin: 0 0 clamp(50px, 6vw, 80px); max-width: 36em; color: rgba(251, 251, 249, .9); }
+
+.lettre { font: 400 clamp(22px, 2.2vw, 32px)/1.75 var(--serif); }
+.lettre p { margin: 0; }
+.lettre select, .lettre input {
+  font: italic 400 1em/1.2 var(--serif); color: var(--gold-light); caret-color: var(--gold-light);
+  background: transparent; border: 0; border-bottom: 1px solid rgba(216, 193, 147, .6); padding: 0 4px; margin: 0 4px; border-radius: 0;
+  max-width: 100%;
+}
+.lettre select { appearance: none; -webkit-appearance: none; padding-right: 26px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d8c193'/%3E%3C/svg%3E") right 4px center no-repeat; }
+.lettre select option { color: var(--ink); font-style: normal; }
+.lettre input::placeholder { color: rgba(216, 193, 147, .82); }
+.lettre input:focus, .lettre select:focus, .lettre textarea:focus { outline: none; border-bottom-color: var(--paper); }
+.lettre .is-error { border-bottom-color: #f2a98f; }
+.lettre-msg { display: grid; gap: 8px; margin-top: 30px; font: 500 12px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(251, 251, 249, .75); }
+.lettre textarea { font: 400 18px/1.6 var(--sans); color: var(--paper); background: rgba(255, 255, 255, .04); border: 0; border-bottom: 1px solid rgba(216, 193, 147, .6); padding: 12px 14px; resize: vertical; caret-color: var(--gold-light); }
+.lettre-end { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin-top: 34px; }
+.lettre-note { font: 400 15px/1.5 var(--sans); color: rgba(251, 251, 249, .72); }
+.lettre-note.is-error { color: #f6c2ae; }
+
+.carnet { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; margin-top: clamp(70px, 8vw, 110px); padding-top: 34px; border-top: 1px solid rgba(216, 193, 147, .4); }
+.carnet address, .carnet p { margin: 0; font: normal 400 20px/1.45 var(--serif); }
+.carnet a { text-decoration: none; }
+.carnet a:hover { color: var(--gold-light); }
+.relais { margin: 30px 0 0; font-size: 15px; color: rgba(251, 251, 249, .72); max-width: 44em; }
+
+/* ---------- Pied ---------- */
+
+.pied { background: var(--blue-deep); color: rgba(251, 251, 249, .75); text-align: center; padding: 46px var(--gutter) 40px; font-size: 14px; }
+.pied .mono { color: var(--gold-light); margin-bottom: 14px; }
+.pied p { margin: 0 0 8px; }
+.pied p:first-of-type { font: 400 19px/1.4 var(--serif); color: var(--paper); }
+.pied a { text-decoration: none; border-bottom: 1px solid rgba(216, 193, 147, .5); }
+.pied-legal { margin-top: 18px !important; font-size: 13px; }
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .top { grid-template-columns: 1fr auto; padding: 14px 20px 12px; }
+  .top-brand { grid-column: 1; }
+  .top-name { font-size: 21px; }
+  .top-order { grid-column: 2; padding: 10px 14px; }
+  .top-nav { display: none; }
+  .affiche { padding-top: 110px; }
+  .affiche-word { top: 40%; }
+  .affiche-bottle { height: 54vh; }
+  .dessin-g, .dessin-d { width: 46vw; top: 26%; }
+  .dessin-g { margin-right: 4vw; } .dessin-d { margin-left: 4vw; }
+  .affiche-foot { bottom: 4vh; padding: 0 20px; }
+  .affiche-foot h1 br { display: inline; }
+  .maison-text, .famille { grid-template-columns: 1fr; }
+  .maison-text { gap: 20px; }
+  .chiffres { grid-template-columns: 1fr; }
+  .dessin-coin { width: 46%; right: -6%; bottom: -12%; }
+  .archive { grid-template-columns: 130px 1fr; }
+  .archive img { width: 130px; }
+  .gamme { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 16px; scrollbar-width: none; }
+  .cuvee { scroll-snap-align: center; }
+  .cuvee-band { clip-path: none; }
+  .labels { flex-direction: column; text-align: center; }
+  .dessin-visite { width: 70vw; opacity: .3; }
+  .carnet { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .dessin { opacity: 1; transform: none; transition: none; stroke-dashoffset: 0; }
+  .js .affiche-bottle { animation: none; }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil · trois versions</title>
+<style>
+  :root {
+    --bg: #17181a; --bar: #202124; --line: #34363a; --text: #e9e7e2; --muted: #9a9890; --accent: #d6b77a;
+    --ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.4 var(--ui); display: flex; flex-direction: column; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  .bar { display: flex; align-items: center; gap: 18px; padding: 8px 14px; background: var(--bar); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .title { font-weight: 600; letter-spacing: .02em; margin-right: 6px; white-space: nowrap; }
+  .title small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+
+  .tabs { display: flex; gap: 4px; flex: 1; min-width: 0; }
+  .tab {
+    flex: 1; min-width: 0; text-align: left; cursor: pointer; font: inherit; color: var(--muted);
+    background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .tab:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
+  .tab[aria-selected="true"] { color: var(--text); border-color: var(--line); background: rgba(255, 255, 255, .06); }
+  .tab b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab b kbd { font: 500 11px var(--ui); color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  .tab span { font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .tools { display: flex; gap: 6px; align-items: center; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 0; padding: 7px 11px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
+  .open { font-size: 12px; color: var(--muted); text-decoration: none; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; }
+  .open:hover { color: var(--text); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .stage { flex: 1; display: flex; justify-content: center; min-height: 0; background: var(--bg); }
+  .stage iframe { border: 0; width: 100%; height: 100%; background: #fff; transition: width .35s cubic-bezier(.22, 1, .36, 1); }
+  .stage.mobile { padding: 18px 0; }
+  .stage.mobile iframe { width: 390px; border-radius: 22px; box-shadow: 0 0 0 10px #000, 0 20px 50px rgba(0, 0, 0, .5); }
+
+  @media (max-width: 760px) {
+    .title small, .tab span, .seg, .tools .open { display: none; }
+    .bar { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="title">Champagne Lejeune<small>Page d'accueil · 3 versions</small></div>
+  <div class="tabs" role="tablist" aria-label="Versions">
+    <button class="tab" role="tab" data-v="grandes-photos"><b><kbd>1</kbd>Grandes photos</b><span>Paysages, bulles, défilement animé</span></button>
+    <button class="tab" role="tab" data-v="maison-luxueuse-graphique"><b><kbd>2</kbd>Maison luxueuse et graphique</b><span>Photographie et dessin au trait</span></button>
+    <button class="tab" role="tab" data-v="design-graphique"><b><kbd>3</kbd>Design graphique</b><span>Minimalisme, un fil qui raconte</span></button>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Taille d'écran">
+      <button data-size="desktop" aria-pressed="true">Bureau</button>
+      <button data-size="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <a class="open" id="open" href="grandes-photos/" target="_blank" rel="noopener">Ouvrir seule ↗</a>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <iframe id="frame" title="Aperçu de la version" src="about:blank"></iframe>
+</main>
+
+<script>
+  'use strict';
+  const tabs = [...document.querySelectorAll('.tab')];
+  const frame = document.getElementById('frame');
+  const stage = document.getElementById('stage');
+  const open = document.getElementById('open');
+  const sizes = [...document.querySelectorAll('[data-size]')];
+
+  function show(i, push) {
+    const v = tabs[i].dataset.v;
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    frame.src = v + '/';
+    open.href = v + '/';
+    if (push) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function size(s) {
+    sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === s)));
+    stage.classList.toggle('mobile', s === 'mobile');
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i, true)));
+  sizes.forEach((b) => b.addEventListener('click', () => size(b.dataset.size)));
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select')) return;
+    const n = Number(e.key);
+    if (n >= 1 && n <= tabs.length) show(n - 1, true);
+    if (e.key === 'm') size(stage.classList.contains('mobile') ? 'desktop' : 'mobile');
+  });
+
+  const start = Math.min(tabs.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1;
+  show(start, false);
+</script>
+</body>
+</html>

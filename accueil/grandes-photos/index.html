@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champagne Lejeune · Père &amp; Fils</title>
+<meta name="description" content="Champagne Lejeune Père & Fils, propriétaires-récoltants à Villers-Marmery depuis 1684. Vente au domaine, visites et dégustations sur rendez-vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#maison">La maison</a>
+    <a href="#vignoble">Le vignoble</a>
+    <a href="#cuvees">Nos champagnes</a>
+  </nav>
+  <a class="bar-logo" href="#top" aria-label="Champagne Lejeune, retour en haut">
+    <span class="bar-mono" aria-hidden="true"></span>
+    <span class="bar-name">Lejeune</span>
+  </a>
+  <div class="bar-cta">
+    <a href="#venir">Visiter</a>
+    <a href="#venir" class="bar-order">Commander</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Ouverture : la maison au milieu des vignes -->
+  <section class="hero scene" data-scene>
+    <div class="hero-pin">
+      <img class="hero-img" src="img/maison-vignes.jpg" alt="La maison Lejeune au milieu des vignes, à Villers-Marmery, dans la lumière d'automne" fetchpriority="high">
+      <div class="hero-veil"></div>
+      <canvas class="bubbles" data-bubbles="hero" aria-hidden="true"></canvas>
+      <div class="hero-type">
+        <p class="hero-champagne">Champagne</p>
+        <h1 class="hero-title">Lejeune</h1>
+        <p class="hero-sub"><em>Père &amp; Fils</em> · Propriétaires-récoltants à Villers-Marmery depuis 1684</p>
+      </div>
+      <a class="hero-down" href="#maison" aria-label="Faire défiler vers la maison">
+        <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M12 2v42M4 36l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- La famille -->
+  <section class="maison" id="maison">
+    <div class="maison-text reveal">
+      <h2 class="display">Onze générations<br><em>de vignerons</em></h2>
+      <p class="lead">Depuis Sébastien Lejeune, né en 1684, onze générations de vignerons se sont transmis les traditions et le savoir-faire de la maison.</p>
+      <p>Fruit de cet héritage familial, nos champagnes sont le reflet de notre passion pour la vigne et le vin. Nous les vendons nous-mêmes, au domaine, et c'est avec plaisir que nous vous y recevons.</p>
+      <a class="link" href="#venir">Venir nous rencontrer</a>
+    </div>
+    <figure class="maison-photo reveal">
+      <div class="frame" data-drift><img src="img/famille.jpg" alt="La famille Lejeune réunie" loading="lazy"></div>
+      <figcaption>La famille Lejeune</figcaption>
+    </figure>
+  </section>
+
+  <!-- Le vignoble : trois saisons, trois chiffres -->
+  <section class="saisons scene" id="vignoble" data-scene>
+    <div class="saisons-pin">
+      <figure class="saison" style="--i:0">
+        <img src="img/fleur-vigne.jpg" alt="Fleurs de vigne au printemps" loading="lazy">
+      </figure>
+      <figure class="saison" style="--i:1">
+        <img src="img/rangs-automne.jpg" alt="Rangs de vigne dorés à l'automne" loading="lazy">
+      </figure>
+      <figure class="saison" style="--i:2">
+        <img src="img/vignes-neige.jpg" alt="Vieux ceps sous la neige en hiver" loading="lazy">
+      </figure>
+      <div class="saisons-veil"></div>
+      <div class="saisons-text">
+        <div class="fact" style="--i:0">
+          <p class="fact-n">35</p>
+          <p class="fact-t">parcelles, de 4 à 36 ares,<br>classées Premier et Grand Cru</p>
+        </div>
+        <div class="fact" style="--i:1">
+          <p class="fact-n">2</p>
+          <p class="fact-t">cépages :<br>le Chardonnay et le Pinot Noir</p>
+        </div>
+        <div class="fact" style="--i:2">
+          <p class="fact-n">3</p>
+          <p class="fact-t">communes :<br>Villers-Marmery, Verzy et Ambonnay</p>
+        </div>
+      </div>
+      <ol class="saisons-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+    </div>
+  </section>
+
+  <!-- Transition vers la gamme : la bouteille déborde du paysage -->
+  <section class="seuil">
+    <div class="seuil-photo">
+      <img src="img/vue-aerienne.jpg" alt="Le domaine et ses parcelles vus du ciel" loading="lazy" data-drift>
+      <canvas class="bubbles" data-bubbles="seuil" aria-hidden="true"></canvas>
+      <p class="seuil-words">Une famille,<br>un vignoble,<br><em>ses champagnes</em></p>
+    </div>
+    <div class="seuil-low">
+      <div class="seuil-head reveal">
+        <h2 class="display">Nos champagnes</h2>
+        <p class="intro">Cinq cuvées, élaborées de la vigne à la bouteille par notre famille, et vendues au domaine.</p>
+      </div>
+      <img class="seuil-bottle" src="img/bouteille-brut-reserve.webp" alt="Bouteille de Champagne Lejeune Brut Réserve, Premier Cru" loading="lazy">
+    </div>
+  </section>
+
+  <!-- La gamme -->
+  <section class="cuvees" id="cuvees">
+    <ul class="range">
+      <li class="cuvee reveal">
+        <img src="img/bouteille-brut-reserve.webp" alt="Brut Réserve" loading="lazy">
+        <h3>Brut Réserve</h3>
+        <p>85 % Chardonnay, 15 % Pinot Noir. Un assemblage de plusieurs années, vieilli deux à trois ans en cave.</p>
+      </li>
+      <li class="cuvee reveal">
+        <img src="img/bouteille-demi-sec.webp" alt="Demi-Sec Réserve" loading="lazy">
+        <h3>Demi-Sec Réserve</h3>
+        <p>Le même vin de base que le Brut, davantage dosé. Il accompagne volontiers les desserts.</p>
+      </li>
+      <li class="cuvee reveal">
+        <img src="img/bouteille-rose.webp" alt="Brut Rosé" loading="lazy">
+        <h3>Brut Rosé</h3>
+        <p>55 % Pinot Noir, 35 % Chardonnay, teinté par 10 % de vin rouge d'Ambonnay.</p>
+      </li>
+      <li class="cuvee reveal">
+        <img src="img/bouteille-grande-reserve.webp" alt="Brut Grande Réserve, Blanc de Blancs" loading="lazy">
+        <h3>Brut Grande Réserve</h3>
+        <p>100 % Chardonnay, vinifié en fûts de chêne et vieilli quatre ans en cave.</p>
+      </li>
+      <li class="cuvee reveal">
+        <img src="img/bouteille-millesime.webp" alt="Millésime, Blanc de Blancs" loading="lazy">
+        <h3>Millésime 2019</h3>
+        <p>Les meilleures grappes de l'année 2019, vinifiées en cuve et en fût de chêne.</p>
+      </li>
+    </ul>
+    <p class="center reveal"><a class="btn" href="#venir" data-objet="Commande">Commander nos champagnes</a></p>
+  </section>
+
+  <!-- Distinction -->
+  <section class="medaille scene" data-scene>
+    <img class="medaille-img" src="img/bouchons.jpg" alt="Bouchons de champagne Lejeune Père et Fils, sous leur muselet" loading="lazy">
+    <canvas class="bubbles" data-bubbles="medaille" aria-hidden="true"></canvas>
+    <div class="medaille-text reveal">
+      <p class="medaille-kind">Médaille d'Or</p>
+      <p class="medaille-what">Brut Grande Réserve</p>
+      <p class="medaille-where">Concours Général Agricole de Paris, mars 2026</p>
+    </div>
+  </section>
+
+  <!-- Venir au domaine -->
+  <section class="venir" id="venir">
+    <img class="venir-bg" src="img/chemin-vignes.jpg" alt="" loading="lazy" data-drift>
+    <div class="venir-veil"></div>
+    <div class="venir-inner">
+      <h2 class="display light reveal">À bientôt<br><em>en Champagne</em></h2>
+      <div class="venir-cols">
+        <article class="offre reveal">
+          <img src="img/cave.jpg" alt="Bouteilles en cave au domaine" loading="lazy">
+          <h3>Visite &amp; dégustation</h3>
+          <p>Lors de votre prochain passage en Champagne, venez nous rencontrer à Villers-Marmery. Merci de nous prévenir, si possible quelques jours à l'avance.</p>
+          <button class="btn btn-light" data-objet="Visite &amp; dégustation">Réserver une visite</button>
+        </article>
+        <article class="offre reveal">
+          <img src="img/rose-table.jpg" alt="Le Brut Rosé Lejeune servi à table" loading="lazy">
+          <h3>Commande</h3>
+          <p>Vente directe au domaine. Dites-nous les cuvées et quantités souhaitées : nous vous répondons pour convenir de l'enlèvement ou de l'expédition.</p>
+          <button class="btn btn-light" data-objet="Commande">Passer commande</button>
+        </article>
+      </div>
+
+      <form class="form reveal" id="form" novalidate>
+        <fieldset class="form-objet">
+          <legend>Votre demande</legend>
+          <label><input type="radio" name="objet" value="Commande" checked> Commande</label>
+          <label><input type="radio" name="objet" value="Visite &amp; dégustation"> Visite &amp; dégustation</label>
+          <label><input type="radio" name="objet" value="Autre"> Autre</label>
+        </fieldset>
+        <div class="form-row">
+          <label>Nom<input name="nom" autocomplete="name" required></label>
+          <label>Courriel<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Message<textarea name="message" rows="3" placeholder="Cuvées et quantités, ou dates de passage et nombre de personnes"></textarea></label>
+        <div class="form-end">
+          <button class="btn btn-gold" type="submit">Envoyer</button>
+          <p class="form-note" id="form-note">Votre messagerie s'ouvre avec le message prêt à partir.</p>
+        </div>
+      </form>
+
+      <address class="coords reveal">
+        <div><span>Le domaine</span><a href="https://www.google.com/maps/search/?api=1&amp;query=67+avenue+de+Champagne+51380+Villers-Marmery" target="_blank" rel="noopener">67, avenue de Champagne<br>51380 Villers-Marmery</a></div>
+        <div><span>Téléphone</span><a href="tel:+33326979398">03 26 97 93 98</a><a href="tel:+33672425217">06 72 42 52 17</a></div>
+        <div><span>Courriel</span><a href="mailto:champagne.lejeunepf@orange.fr">champagne.lejeunepf@orange.fr</a></div>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-name">Champagne Lejeune <em>Père &amp; Fils</em> · Propriétaires-récoltants</p>
+  <p class="foot-links"><a href="https://www.instagram.com/champagnelejeune/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/Champagne-Lejeune-P%C3%A8re-Fils-247180685490670/" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="foot-legal">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
+</footer>
+
+</body>
+</html>
