@@ -68,9 +68,9 @@ Repris du site actuel (https://champagnelejeunepereetfils.fr/), à faire confirm
 - Certifications et labels : HVE (Haute Valeur Environnementale), VDC (Viticulture Durable en Champagne), Vignerons Indépendants.
 - Archive : photo du pressoir Lejeune de 1927.
 
-Visuels : `assets/background.jpg` (la maison au milieu des vignes), `assets/vineyard-aerial.png`, photos de cuvées utilisées (`brut-reserve.png`, `rose.png`). `assets/millesime-2022.png` existe mais n'est pas utilisé (le millésime présenté est 2019). Détourages de bouteilles dans `assets/Champagne-Lejeune-P&F---*.png` (non utilisés) : brut réserve, demi-sec, rosé, blanc de blancs, millésime 2016 ; le blanc de blancs et le millésime 2016 ne correspondent à aucune cuvée nommée du projet, à faire préciser par la famille. Le logo `LOGO_LEJEUNE.png` du site actuel n'est pas dans le dépôt : le site utilise pour l'instant un logotype typographique.
+Visuels : `assets/photos-site` (la maison au milieu des vignes), photos de cuvées utilisées directement dans assets (`brut-reserve.png`, `rose.png`). `assets/millesime-2022.png` existe mais n'est pas utilisé (le millésime présenté est 2019). Détourages de bouteilles dans `assets/Champagne-Lejeune-P&F---*.png` (non utilisés) : brut réserve, demi-sec, rosé, blanc de blancs, millésime 2016 ; le blanc de blancs et le millésime 2016 ne correspondent à aucune cuvée nommée du projet, à faire préciser par la famille. Le logo `LOGO_LEJEUNE.png` du site actuel n'est pas dans le dépôt : le site utilise pour l'instant un logotype typographique.
 
-Absences à ne pas combler par de l'invention : portrait de famille (« Photo à venir »), photos de trois cuvées, témoignages clients, prix, horaires d'ouverture, surface du vignoble en hectares.
+Absences à ne pas combler par de l'invention : portrait de famille, photos de trois cuvées, témoignages clients, prix, horaires d'ouverture, surface du vignoble en hectares.
 
 ## Product Principles
 

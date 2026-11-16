@@ -9,14 +9,15 @@ Site vitrine de Champagne Lejeune Père & Fils, propriétaires-récoltants à Vi
 Site statique, sans installation ni build :
 
 ```sh
-python3 -m http.server 8000
+python3 serveur.py
 ```
 
-puis ouvrir http://localhost:8000.
+puis ouvrir http://localhost:8001 (serveur sans cache navigateur ; `python3 -m http.server` marche aussi).
 
 ## Contenu
 
-- `index.html` — pages et balisage
-- `css/styles.css` — styles
-- `js/app.js` — données des cuvées et navigation
-- `assets/` — photos
+- `index.html`, `style.css`, `app.js` — le site (« Le carnet de la maison » : une carte dessinée du domaine)
+- `essais.js`, `reglages.js` — réglages d'apparence et bandeau d'essai (masqué par défaut)
+- `shared/` — données (`data.js`), photos, bouteilles, illustrations, logos
+- `docs/` — retours client, configuration retenue, étude de cas
+- `archive-travail/` — ancien site, concepts explorés, sources photos et bibliothèque d'inspirations

@@ -1,54 +1,75 @@
 # Champagne Lejeune — site vitrine
 
 Site statique (HTML/CSS/JS sans framework ni build) pour Champagne Lejeune Père & Fils.
-Implémentation du design « Champagne Lejeune v3 - Cinema » (projet Claude Design
-`a951a967-0355-43c1-9d75-42f4f409f6de`).
+Le site à la racine est le concept 2, « Le carnet de la maison » (vue cavalière), retenu par le client le 14/11
+et enrichi des bouteilles du concept 4. Tout le travail préparatoire est dans `archive-travail/`.
 
 ## Lancer
 
-Ouvrir `index.html` dans un navigateur, ou servir le dossier :
-
 ```sh
-python3 -m http.server 8000
+python3 serveur.py        # http://localhost:8001, sans cache navigateur
 ```
+
+`python3 -m http.server` marche aussi, mais son cache heuristique peut resservir une ancienne page.
 
 ## Structure
 
-- `index.html` — tout le balisage : pages, en-tête, navigation, fiche cuvée, formulaire.
-- `css/styles.css` — styles ; couleurs, polices et courbes d'animation en variables sur `:root`.
-- `js/app.js` — données des cuvées (`CUVEES`), pages (`PAGES`), état et rendu.
-- `assets/` — photos utilisées par le site (`background.jpg` pour l'accueil, `vineyard-aerial.png`, `brut-reserve.png`, `rose.png`).
-- `accueil/` — trois versions de page d'accueil (`grandes-photos/`, `maison-luxueuse-graphique/`,
-  `design-graphique/`), chacune autonome (HTML, CSS, JS, `img/`) ; `accueil/index.html` passe de l'une à l'autre.
-- `design-inspiration/` — bibliothèque d'inspirations (ouvrir `design-inspiration/index.html`) : images classées
-  dans `images/<catégorie>/`, annotations dans `data.js` (une entrée par image, `url` pour les sites capturés,
-  familles de style dans `STYLES`). Avis de l'utilisateur (cœurs, aspects aimés, commentaire) gardés dans le
-  navigateur ; exportés via « Synthèse de mes avis » dans `avis.js` (`window.AVIS`) — le lire pour connaître ses goûts.
-- Les PNG `assets/Champagne-Lejeune-P&F---*.png` sont des détourages de bouteilles, pas encore utilisés.
-- `assets/photos-site/` — photos de la famille (pas encore utilisées), renommées `<theme>-<sujet>-<detail>.jpg`
-  et retouchées (textes incrustés retirés, vignettage atténué) ; notes et usage conseillé dans `CATALOGUE.md`.
-  Originaux intacts dans `_originaux/`, doublons de fichiers de `assets/` dans `_doublons/`.
+- `index.html`, `style.css`, `app.js` — le site. `favicon.svg` = monogramme L (proposition).
+- `carte-a-trait*.webp`, `carte-b-trait*.webp` — les deux illustrations de la carte (trait) ; `grain.png`,
+  `tache-1..3.png` — texture du papier et masques des taches.
+- `shared/` — `data.js` (`window.LEJEUNE` : cuvées, actualités, maison, contact ; chemins relatifs à la racine),
+  `declinaison.js` (`html[data-declinaison]`, `?d=`), `photos/` (photos notées ≥ 6, réduites à 1800px),
+  `bouteilles/` (détourages des 5 cuvées), `labels/` (logos HVE, VDC, Vignerons Indépendants ; voir `SOURCES.md`),
+  `illustrations/` (dessins générés d'après les photos, avec `SOURCES.md`).
+- `docs/` — `retours-client.md` (14/11), `retours-iteration-15-11.md` (15/11, avec audit accessibilité /
+  performances et « Points ouverts »), `configuration.md` (configuration par défaut), `ETUDE-DE-CAS.md` (résumé du
+  processus de création : besoin, brief, inspirations, concepts, retours client).
+- `PRODUCT.md` — contexte produit. Contrats de direction (Impeccable) dans `.impeccable/surfaces/`.
+- `wordpress/` — reste de l'essai WordPress (appartient à root, non déplacé ; à supprimer avec `sudo`).
 
 ## Fonctionnement
 
-- Quatre pages : `cuvees`, `histoire` (3 panneaux horizontaux chacune), `news`, `contact`.
-- Un seul objet `state` dans `app.js` ; tout changement passe par `setState()` puis `render()`,
-  qui met à jour le DOM existant (pas de re-création, pour garder les transitions CSS).
-- Les clics sont gérés par délégation via `data-action` → table `actions`.
-- Sous 900px (`isMobile()` / `@media (max-width: 900px)`) : défilement vertical natif, chaque
-  `.view` défile, menu burger (`state.menu`), en-tête plein au défilement (`.is-solid`),
-  carrousel horizontal pour les cuvées. Molette/flèches/glissés ne pilotent plus les panneaux.
-- Fiche cuvée : classes `is-open` / `is-shown` / `is-swapping` sur `#modal` ; les animations
-  sont entièrement en CSS (`.stg` + délai `--d`).
+Lieux : maison, pressoir, `cuvees`, parcelles, venir, `actualites` (les anciennes adresses `#cave` et `#kiosque`
+sont redirigées). Les états sont adressables par le hash (lieu ouvert, fiche…). La page des cuvées et ses fiches
+s'ouvrent en grand (`body.is-large`) ; liste ↔ fiche par View Transitions (`view-transition-name` bouteille et teinte).
+
+- `reglages.js` = bandeau de réglages d'essai (bouton « Réglages », masqué par défaut, ou `?reglages=ouvert` ;
+  chaque réglage s'ajoute par `REGLAGES.option({ groupe, id, titre, choix, defaut, appliquer })`,
+  `?<id>=<valeur>` dans l'adresse ; valeurs par défaut = `docs/configuration.md`).
+- `essais.js` = réglages d'apparence (polices, tailles, fond uni, titre, monogramme, bouteilles et fond de leur
+  liste, encadrés des lieux, indications Verzy / Ambonnay, menu mobile) posés en variables CSS / `data-*` sur `<html>`.
+- `app.js` garde ceux qui changent le comportement : la carte en deux illustrations (`CARTES.a` / `CARTES.b`,
+  positions de chaque lieu, directions, basculées en direct), l'unique actualité punaisée, le mode de la carte
+  (`data-carte-mode` : `couleur` = calque couleur + lieu ouvert intensifié par `accentuer()`, `devoiler` = taches
+  puis `reveler()`), et le sort des points quand une page est ouverte (`pointsMode`, dans `eviter()`).
+- Pages légales (`mentions`, `confidentialite`, `cookies`) dans `ANNEXES` : ouvertes comme les lieux, sans repère
+  sur la carte.
+
+## Archive de travail (`archive-travail/`)
+
+Instantané du travail préparatoire, structure d'origine conservée pour que les chemins relatifs marchent encore
+(servir le dossier `archive-travail/` ou la racine, puis ouvrir les pages) :
+
+- `index.html`, `css/`, `js/`, `DESIGN.md` — l'ancien site « Champagne Lejeune v3 - Cinema » (projet Claude Design
+  `a951a967-0355-43c1-9d75-42f4f409f6de`).
+- `accueil/` — premiers tests de génération (trois pages d'accueil ; `accueil/index.html` passe de l'une à l'autre).
+- `assets/` — photos sources : `photos-site/` (photos de la famille retouchées, notes dans `CATALOGUE.md`,
+  originaux dans `_originaux/`), détourages de bouteilles `Champagne-Lejeune-P&F---*.png`.
+- `design-inspiration/` — bibliothèque d'inspirations (`index.html`, `data.js`, `concepts.md`) ; avis de
+  l'utilisateur exportés dans `avis.js` (`window.AVIS`) — le lire pour connaître ses goûts.
+- `concepts/` — les cinq concepts (`<n>-<nom>/`), `comparer.html` (coquille : touches 1–5, `d`, `m`),
+  `pop/`, `shared/` (copie d'origine), `_outils/derives.py` (refait photos réduites, détourages, teintes ; écrit
+  dans `archive-travail/concepts/shared/` — recopier vers `shared/` à la racine si besoin). Le dossier garde son
+  propre dépôt git (`concepts/.git`, remote `champagne-lejeune-concepts`).
 
 ## Conventions
 
 - Textes du site en français.
-- Pas de dépendances externes hormis Google Fonts (Cormorant Garamond, Jost).
-- Reprendre les valeurs du design (tailles, espacements, couleurs) plutôt que d'en inventer.
-- Pour ajouter une cuvée : une entrée dans `CUVEES` suffit (grille, fiche, liste du formulaire).
+- Pas de dépendances externes hormis Google Fonts.
+- Reprendre les valeurs du design plutôt que d'en inventer.
 
 ## À faire
 
-- Brancher le formulaire de contact (aucun envoi pour l'instant, il affiche seulement « Merci »).
-- Remplacer le téléphone fictif et les emplacements « Photo à venir ».
+- Corrections d'accessibilité et optimisations de performances **pas encore faites** (audit et liste dans
+  `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
+- Remplacer les contenus marqués `aConfirmer: true` dans `shared/data.js`.

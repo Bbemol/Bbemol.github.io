@@ -1,0 +1,74 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "bricolage grotesque",
+        "createdAt": "2026-11-09T13:23:52.520Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-09T13:23:52.526Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "schibsted grotesk",
+        "createdAt": "2026-11-09T13:23:52.533Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "alegreya",
+        "createdAt": "2026-11-09T13:23:52.539Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "alegreya sans",
+        "createdAt": "2026-11-09T13:23:52.546Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "createdAt": "2026-11-09T13:23:52.552Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "figtree",
+        "createdAt": "2026-11-09T13:23:52.558Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gloock",
+        "createdAt": "2026-11-09T13:23:52.567Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "work sans",
+        "createdAt": "2026-11-09T13:23:52.574Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source serif 4",
+        "createdAt": "2026-11-09T13:23:52.582Z",
+        "reason": "brief: design-inspiration/concepts.md fixe les polices de chaque concept exploratoire (concepts/), hors DESIGN.md qui décrit le site actuel"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata repli",
+        "createdAt": "2026-11-10T07:57:02.950Z",
+        "reason": "repli métrique ajusté (size-adjust) de Literata, police imposée par design-inspiration/concepts.md pour le concept 3"
+      }
+    ]
+  }
+}
