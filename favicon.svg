@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Monogramme L : le repère rond de la carte, à double filet comme le titre, encre sépia sur papier. -->
-  <circle cx="16" cy="16" r="15" fill="#FAF6EC" stroke="#2E2620" stroke-width="1.6"/>
-  <circle cx="16" cy="16" r="12.2" fill="none" stroke="#2E2620" stroke-width=".7"/>
-  <path fill="#2E2620" transform="translate(.6 0)" d="M10.2 8.4h7.4v.9c-1.3.1-1.7.4-1.7 1.6v10.6c0 .9.4 1.2 1.3 1.2h1.9c1.9 0 2.9-.7 3.7-2.9h.9l-.6 4.3H10.2v-.9c1.2-.1 1.6-.4 1.6-1.6V10.9c0-1.2-.4-1.5-1.6-1.6z"/>
+  <!-- Proposition A : le L seul, plus grand, encre sépia sur un carré de papier aux coins adoucis. -->
+  <rect x="1" y="1" width="30" height="30" rx="6" fill="#FAF6EC" stroke="#2E2620" stroke-width="1.2"/>
+  <path fill="#2E2620" transform="translate(16 16.2) scale(1.38) translate(-16.25 -16.1)" d="M10.2 8.4h7.4v.9c-1.3.1-1.7.4-1.7 1.6v10.6c0 .9.4 1.2 1.3 1.2h1.9c1.9 0 2.9-.7 3.7-2.9h.9l-.6 4.3H10.2v-.9c1.2-.1 1.6-.4 1.6-1.6V10.9c0-1.2-.4-1.5-1.6-1.6z"/>
 </svg>

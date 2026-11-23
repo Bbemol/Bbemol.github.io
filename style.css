@@ -128,15 +128,21 @@ html[data-titre-lignes="2"] .titre-mono { width: 1.9em; height: 1.9em; }
   opacity: 0; transition: opacity 2.6s var(--ease-out);
 }
 html[data-carte-mode="couleur"] .carte-couleur { opacity: 1; filter: saturate(.86); transition-duration: .6s; }
-html[data-carte-mode="couleur"] .carte-trait { opacity: 0; }
 html[data-carte-mode="devoiler"] .carte.is-revelee .carte-couleur { opacity: 1; }
 .lavis { position: absolute; inset: 0; pointer-events: none; transition: opacity 2.6s var(--ease-out); }
 html[data-carte-mode="devoiler"] .carte.is-revelee .lavis { opacity: 0; }
 /* Les bords du dessin se fondent dans le papier, sur les quatre côtés. */
-.carte-trait, .carte-couleur, .lavis {
+.carte-trait, .lavis {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* La couleur s'arrête avant le trait, sur un bord de lavis irrégulier (retours du 16/11) : vers les bords, on passe
+   de la couleur au dessin au trait, puis au papier. Le trait reste donc dessous (masque : outils/bord-couleur.py). */
+/* En couleur, l'intensification du lieu ouvert (accentuer()) s'éteint sur le même bord. */
+.carte-couleur, html[data-carte-mode="couleur"] .lavis {
+  -webkit-mask: url(bord-couleur.png) center / 100% 100% no-repeat;
+          mask: url(bord-couleur.png) center / 100% 100% no-repeat;
 }
 
 /* Une tache : le trait se retrace, puis l'aquarelle se diffuse. */

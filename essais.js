@@ -78,6 +78,13 @@
     choix: [{ v: 'sans', label: 'Sans' }, { v: 'avec', label: 'Avec le L' }],
     appliquer: (v) => data('monogramme', v)
   });
+  // Favicon (retours du 16/11) : A est à la racine (favicon.svg), les trois propositions dans docs/favicon/.
+  const FAVICONS = { a: 'favicon.svg', b: 'docs/favicon/b-lavis.svg', c: 'docs/favicon/c-pinot.svg' };
+  R.option({
+    groupe: 'Titre et logo', id: 'favicon', titre: 'Favicon', defaut: 'a',
+    choix: [{ v: 'a', label: 'A. Le L seul' }, { v: 'b', label: 'B. Sur un lavis' }, { v: 'c', label: 'C. Sur rouge pinot' }],
+    appliquer: (v) => { const l = document.querySelector('link[rel="icon"]'); if (l && FAVICONS[v]) l.href = FAVICONS[v]; }
+  });
 
   /* ---------- Typographie ---------- */
   const TITRES = {

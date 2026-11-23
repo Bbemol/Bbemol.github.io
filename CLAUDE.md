@@ -14,15 +14,18 @@ python3 serveur.py        # http://localhost:8001, sans cache navigateur
 
 ## Structure
 
-- `index.html`, `style.css`, `app.js` — le site. `favicon.svg` = monogramme L (proposition).
+- `index.html`, `style.css`, `app.js` — le site. `favicon.svg` = monogramme L, proposition A du 16/11
+  (B et C dans `docs/favicon/`, réglage « Favicon »).
 - `carte-a-trait*.webp`, `carte-b-trait*.webp` — les deux illustrations de la carte (trait) ; `grain.png`,
-  `tache-1..3.png` — texture du papier et masques des taches.
+  `tache-1..3.png` — texture du papier et masques des taches ; `bord-couleur.png` — bord de lavis du calque couleur
+  (refait par `outils/bord-couleur.py`).
 - `shared/` — `data.js` (`window.LEJEUNE` : cuvées, actualités, maison, contact ; chemins relatifs à la racine),
   `declinaison.js` (`html[data-declinaison]`, `?d=`), `photos/` (photos notées ≥ 6, réduites à 1800px),
   `bouteilles/` (détourages des 5 cuvées), `labels/` (logos HVE, VDC, Vignerons Indépendants ; voir `SOURCES.md`),
   `illustrations/` (dessins générés d'après les photos, avec `SOURCES.md`).
 - `docs/` — `retours-client.md` (14/11), `retours-iteration-15-11.md` (15/11, avec audit accessibilité /
-  performances et « Points ouverts »), `configuration.md` (configuration par défaut), `ETUDE-DE-CAS.md` (résumé du
+  performances et « Points ouverts »), `retours-iteration-16-11.md` (16/11 : bords de la carte en couleur, favicon ; propositions de
+  favicon dans `docs/favicon/`, à comparer avec `comparer.html`), `configuration.md` (configuration par défaut), `ETUDE-DE-CAS.md` (résumé du
   processus de création : besoin, brief, inspirations, concepts, retours client).
 - `PRODUCT.md` — contexte produit. Contrats de direction (Impeccable) dans `.impeccable/surfaces/`.
 - `wordpress/` — reste de l'essai WordPress (appartient à root, non déplacé ; à supprimer avec `sudo`).
