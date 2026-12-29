@@ -293,15 +293,16 @@ Le bandeau de réglages et les variantes servent seulement à décider. Tout ce 
 - [x] Choisir la légende de la modale de la fenêtre. → « Les vignes, depuis la maison. »
 - [x] Confirmer la combinaison par défaut des cuvées. → grille plus grande + fond uni.
 - [ ] Tester puis choisir le mode de la carte : **en couleur** (proposé) ou **à dévoiler**. → réglage « La carte », en couleur par défaut.
-- [ ] Choisir le style des encadrés de lieux sur la carte (transparents, blancs, blancs avec ombre). → réglage « Encadrés des lieux », blancs par défaut.
-- [ ] Choisir l'actualité punaisée et l'illustration de la carte (A ou B) définitives.
+- [x] Choisir le style des encadrés de lieux sur la carte. → blancs avec ombre (décidé le 29/12), réglage retiré.
+- [x] Choisir l'actualité punaisée. → choix laissé au client dans l'interface WordPress (décidé le 29/12).
+- [ ] Choisir l'illustration de la carte (A ou B) définitive.
 - [ ] Valider les textes des trois labels (page « Les parcelles ») et les images choisies pour les actualités.
 - [ ] Compléter les pages légales (emplacements surlignés « à compléter »).
 - [ ] Reprendre les corrections d'accessibilité (audit ci-dessus) : non faites le 15/11.
 - [ ] Reprendre les optimisations de performances : non faites le 15/11.
-- [ ] Trancher le sort des points de la carte quand une page est ouverte : recouverts (A, recommandé), masqués en douceur (B) ou tous estompés (C). → réglage « Points de la carte… » (A par défaut, C et l'ancien masquage au choix ; B non construit).
+- [x] Trancher le sort des points de la carte quand une page est ouverte. → recouverts, option A (décidé le 29/12), réglage retiré.
 - [ ] Si le mode « à dévoiler » est gardé : choisir l'icône du bouton « révéler la carte » (proposition : un œil ou un petit soleil, au trait, comme le + et le −).
-- [ ] Garder ou non le lien « Préparer votre venue » sur l'accueil mobile, ou le remplacer lui aussi par le titre cliquable.
+- [x] Garder ou non le lien « Préparer votre venue » sur l'accueil mobile. → gardé (décidé le 29/12).
 - [ ] Fournir les images des actualités (facultatives).
 - [ ] Confirmer la liste des langues : français, anglais, chinois simplifié, japonais ; chinois traditionnel probablement inutile, à reconfirmer.
 - [x] Récupérer les logos des labels sur le site actuel. → `shared/labels/`.

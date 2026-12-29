@@ -7,14 +7,14 @@ Source entre crochets : [14/11] `retours-client.md`, [15/11] `retours-iteration-
 ## Choix du client (réglages)
 
 - [ ] Choisir l'illustration de la carte définitive (A ou B). [14/11, 15/11]
-- [ ] Choisir l'unique actualité punaisée sur la carte : Médaille d'Or (par défaut), Vendangeurs ou René Louis. [14/11, 15/11]
-- [ ] Choisir la couleur du fond uni : Ivoire (par défaut), Craie, Blanc cassé, Lin, Sauge. [14/11]
+- [x] Choisir l'unique actualité punaisée sur la carte : Médaille d'Or (par défaut), Vendangeurs ou René Louis. [14/11, 15/11] → choix laissé au client dans l'interface WordPress (décidé le 29/12).
+- [x] Choisir la couleur du fond uni. [14/11] → Ivoire (décidé le 29/12).
 - [ ] Tester puis choisir le mode de la carte : **en couleur** (proposé, par défaut) ou **à dévoiler**. [15/11]
 - [ ] Si le mode « à dévoiler » est gardé : choisir l'icône du bouton « révéler la carte » (œil ou petit soleil, au trait). [15/11]
-- [ ] Choisir le style des encadrés de lieux : transparents, blancs (par défaut), blancs avec ombre. [15/11]
-- [ ] Trancher le sort des points de la carte quand une page est ouverte : recouverts (A, recommandé, par défaut), masqués en douceur (B, non construit) ou tous estompés (C). [15/11]
-- [ ] Valider « Menu » ou « Explorer », et « Le domaine », pour la barre du bas sur mobile (« Menu · Le domaine · Venir » en place). [14/11]
-- [ ] Garder ou non le lien « Préparer votre venue » sur l'accueil mobile, ou le remplacer par le titre cliquable. [15/11]
+- [x] Choisir le style des encadrés de lieux. [15/11] → blancs avec ombre (décidé le 29/12).
+- [x] Trancher le sort des points de la carte quand une page est ouverte. [15/11] → recouverts par la page, option A (décidé le 29/12).
+- [x] Valider « Menu » ou « Explorer », et « Le domaine », sur mobile. [14/11] → « Menu » passe en haut à gauche, à côté du titre ; la barre du bas garde « Le domaine · Venir » (décidé le 29/12).
+- [x] Garder ou non le lien « Préparer votre venue » sur l'accueil mobile. [15/11] → gardé (décidé le 29/12).
 - [ ] Choisir le favicon définitif (A par défaut, B et C dans les réglages) ; demander à la maison si elle a un logo ou un monogramme existant. [16/11]
 
 ## Corrections proposées par le contrôle impeccable (à trancher) [16/11]

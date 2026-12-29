@@ -117,9 +117,9 @@ Un bouton « copier ma configuration » donnera la combinaison retenue, à fixer
 
 ## Points ouverts
 
-- [ ] Choisir l'unique actualité mise en avant sur la carte. → une seule affichette sur la carte (Médaille d'Or par défaut) ; Vendangeurs ou René Louis au choix dans le bandeau de réglages (« Actualité punaisée sur la carte »).
-- [ ] Choisir la couleur du fond uni. -> je choisirais dans le bandeau de réglages → cinq teintes proposées (Ivoire par défaut, Craie, Blanc cassé, Lin, Sauge).
-- [ ] Valider « Menu » ou « Explorer », et « Le domaine », pour la barre du bas sur mobile. → « Menu · Le domaine · Venir » en place ; « Explorer » au choix dans le bandeau (rubrique Mobile).
+- [x] Choisir l'unique actualité mise en avant sur la carte. → choix laissé au client dans l'interface WordPress (décidé le 29/12). En attendant : une seule affichette sur la carte (Médaille d'Or par défaut) ; Vendangeurs ou René Louis au choix dans le bandeau de réglages (« Actualité punaisée sur la carte »).
+- [x] Choisir la couleur du fond uni. → **Ivoire** (décidé le 29/12), réglage retiré. Avant : -> je choisirais dans le bandeau de réglages → cinq teintes proposées (Ivoire par défaut, Craie, Blanc cassé, Lin, Sauge).
+- [x] Valider « Menu » ou « Explorer », et « Le domaine », pour la barre du bas sur mobile. → « Menu » en haut à gauche, à côté du titre ; barre du bas « Le domaine · Venir » (décidé le 29/12), réglage retiré. Avant : « Menu · Le domaine · Venir » en place ; « Explorer » au choix dans le bandeau (rubrique Mobile).
 - [x] Indiquer sur une deux photos aériennes la direction de Verzy et d'Ambonnay.
 - [x] Retirer les repères « vers Verzy » et « vers Ambonnay » (liens vers les parcelles).
 - [x] Remettre la mention « Forêt de la Montagne de Reims » sur les deux versions de la carte. → sur la ligne de bois (A), sur l'horizon (B).

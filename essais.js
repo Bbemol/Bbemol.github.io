@@ -1,7 +1,6 @@
 'use strict';
-/* Réglages d'essai qui ne touchent qu'à l'apparence (retours client du 14/11) : polices, tailles, fond des pages,
-   titre et monogramme, bouteilles de la page des cuvées, libellé du menu mobile ; puis (15/11) encadrés des lieux,
-   indications Verzy / Ambonnay, fond de la liste des cuvées. Valeurs par défaut : docs/configuration.md.
+/* Réglages d'essai qui ne touchent qu'à l'apparence (retours client du 14/11) : polices, tailles,
+   titre et monogramme, bouteilles de la page des cuvées ; puis (15/11) indications Verzy / Ambonnay, fond de la liste des cuvées. Valeurs par défaut : docs/configuration.md.
    Chacun pose une variable CSS ou un attribut data-* sur <html> ; style.css fait le reste.
    Les réglages qui changent le contenu (illustration de la carte, actualité affichée) sont dans app.js. */
 (() => {
@@ -23,12 +22,7 @@
   }
   const SERIF = 'ital,wght@0,400;0,500;0,600;0,700;1,400;1,500';
 
-  /* ---------- Carte : encadrés des lieux, indications de direction ---------- */
-  R.option({
-    groupe: 'Carte', id: 'encadres', titre: 'Encadrés des lieux', defaut: 'blancs',
-    choix: [{ v: 'transparents', label: 'Transparents (avant)' }, { v: 'blancs', label: 'Blancs' }, { v: 'ombre', label: 'Blancs avec ombre' }],
-    appliquer: (v) => data('encadres', v)
-  });
+  /* ---------- Carte : indications de direction ---------- */
   R.option({
     groupe: 'Carte', id: 'directions', titre: '« vers Verzy », « vers Ambonnay »', defaut: 'affichees',
     choix: [{ v: 'affichees', label: 'Affichées' }, { v: 'masquees', label: 'Masquées' }],
@@ -124,20 +118,6 @@
     appliquer: (v) => css('--interligne', { s: 1.45, m: 1.6, l: 1.78 }[v])
   });
 
-  /* ---------- Pages : le fond uni ---------- */
-  const FONDS = {
-    ivoire: ['Ivoire', '#FAF6EC'],
-    craie: ['Craie', '#F3EEE3'],
-    blanc: ['Blanc cassé', '#FFFDF8'],
-    lin: ['Lin', '#EDE6D9'],
-    sauge: ['Sauge', '#E9ECDF']
-  };
-  R.option({
-    groupe: 'Pages', id: 'fond', titre: 'Couleur du fond', defaut: 'craie',
-    choix: Object.entries(FONDS).map(([v, [label, c]]) => ({ v, label, couleur: c })),
-    appliquer: (v) => css('--fond-page', FONDS[v][1])
-  });
-
   /* ---------- Les cuvées : bouteilles ---------- */
   R.option({
     groupe: 'Les cuvées', id: 'etagere', titre: 'Disposition des bouteilles', defaut: 'grille',
@@ -153,12 +133,5 @@
     groupe: 'Les cuvées', id: 'bouteilles', titre: 'Taille des bouteilles', defaut: 'm',
     choix: [{ v: 's', label: 'Moyennes' }, { v: 'm', label: 'Grandes' }, { v: 'l', label: 'Très grandes' }],
     appliquer: (v) => css('--k-bouteille', { s: .82, m: 1, l: 1.18 }[v])
-  });
-
-  /* ---------- Mobile : barre du bas ---------- */
-  R.option({
-    groupe: 'Mobile', id: 'menu', titre: 'Premier bouton de la barre du bas', defaut: 'menu',
-    choix: [{ v: 'menu', label: 'Menu' }, { v: 'explorer', label: 'Explorer' }],
-    appliquer: (v) => { const l = document.querySelector('.barre-menu-label'); if (l) l.textContent = v === 'menu' ? 'Menu' : 'Explorer'; }
   });
 })();

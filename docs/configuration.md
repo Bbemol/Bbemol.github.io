@@ -11,10 +11,8 @@ Police du texte : Alegreya Sans (police-texte=alegreya-sans)
 Taille des titres : Grand (taille-titres=l)
 Taille du texte : Moyen (taille-texte=m)
 Interlignage : Normal (interligne=m)
-Couleur du fond : Craie (fond=craie)
 Disposition des bouteilles : Grille, plus grandes (etagere=grille)
 Taille des bouteilles : Grandes (bouteilles=m)
-Premier bouton de la barre du bas : Menu (menu=menu)
 Illustration de la carte : A. Domaine et vignes (carte=a)
 Actualité punaisée sur la carte : Médaille d'Or (actu=medaille)
-Adresse : http://localhost:8001/2-vue-cavaliere/?nom=playfair&pf=alegreya-italique&titre-taille=m&titre-cadre=aucun&titre-lignes=1&monogramme=sans&favicon=a&police-titres=alegreya&police-texte=alegreya-sans&taille-titres=l&taille-texte=m&interligne=m&fond=craie&etagere=grille&bouteilles=m&menu=menu&carte=a&actu=medaille
+Adresse : http://localhost:8001/2-vue-cavaliere/?nom=playfair&pf=alegreya-italique&titre-taille=m&titre-cadre=aucun&titre-lignes=1&monogramme=sans&favicon=a&police-titres=alegreya&police-texte=alegreya-sans&taille-titres=l&taille-texte=m&interligne=m&etagere=grille&bouteilles=m&carte=a&actu=medaille

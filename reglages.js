@@ -7,7 +7,7 @@
 window.REGLAGES = (() => {
   const CLE = 'lejeune-vue-cavaliere-reglages';
   const options = [];
-  const GROUPES = ['Carte', 'Titre et logo', 'Typographie', 'Pages', 'Les cuvées', 'Mobile'];
+  const GROUPES = ['Carte', 'Titre et logo', 'Typographie', 'Les cuvées'];
   let valeurs = {};
   try { valeurs = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage indisponible */ }
   const params = new URLSearchParams(location.search);

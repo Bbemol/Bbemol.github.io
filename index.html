@@ -16,6 +16,10 @@
 <a class="evitement" href="#legende">Aller à la légende</a>
 
 <header class="entete">
+  <!-- Mobile seulement : ouvre la légende, qui sert de menu -->
+  <button class="menu-bouton" type="button" data-action="tiroir" aria-expanded="false" aria-controls="legende">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>Menu
+  </button>
   <button class="titre" type="button" data-action="accueil" aria-label="Lejeune Père &amp; Fils : revenir à la vue d'ensemble">
     <svg class="titre-mono" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path fill="currentColor" transform="translate(16 16.2) scale(1.38) translate(-16.25 -16.1)" d="M10.2 8.4h7.4v.9c-1.3.1-1.7.4-1.7 1.6v10.6c0 .9.4 1.2 1.3 1.2h1.9c1.9 0 2.9-.7 3.7-2.9h.9l-.6 4.3H10.2v-.9c1.2-.1 1.6-.4 1.6-1.6V10.9c0-1.2-.4-1.5-1.6-1.6z"/></svg>
     <span class="titre-texte"><span class="titre-nom">Lejeune</span> <span class="titre-sous">Père &amp; Fils</span></span>
@@ -97,9 +101,6 @@
 </div>
 
 <div class="barre-mobile" role="group" aria-label="Raccourcis">
-  <button type="button" class="barre-legende" data-action="tiroir" aria-expanded="false" aria-controls="legende">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg><span class="barre-menu-label">Menu</span>
-  </button>
   <button type="button" data-action="ouvrir-carte">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5 7.5 3.5l5 2 5-2v11l-5 2-5-2-5 2z M7.5 3.5v11 M12.5 5.5v11"/></svg>Le domaine
   </button>

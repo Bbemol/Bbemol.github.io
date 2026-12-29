@@ -17,7 +17,7 @@ OWN-WORLD: papier #F3EEE3, encre sépia #2E2620, lavis vert vigne #8A9A5B, lavis
 
 STORY: le visiteur se promène sur la carte, ouvre la maison (histoire), le pressoir, les cuvées (bouteilles au premier plan, à la manière du nuancier du concept 4), les parcelles, et trouve sans effort comment venir au domaine.
 
-FIRST VIEWPORT: la carte plein écran (maison au centre, « Forêt de la Montagne de Reims » en haut, vignes tout autour), titre droit « Lejeune Père & Fils » en haut à gauche ; une seule actualité punaisée ; cartouche « Légende » 1–5 en bas à gauche avec « Venir au domaine » et FR/EN ; point rouge pinot « Venir au domaine » au portail. Mobile : accueil centré sur la maison, barre « Menu · Le domaine · Venir ».
+FIRST VIEWPORT: la carte plein écran (maison au centre, « Forêt de la Montagne de Reims » en haut, vignes tout autour), titre droit « Lejeune Père & Fils » en haut à gauche ; une seule actualité punaisée ; cartouche « Légende » 1–5 en bas à gauche avec « Venir au domaine » et FR/EN ; point rouge pinot « Venir au domaine » au portail. Mobile : accueil centré sur la maison, « Menu » en haut à gauche à côté du titre, barre du bas « Le domaine · Venir ».
 
 FORM: direction imposée par le brief (concepts.md §2), pas de tirage. seed: none (pas de tirage : direction imposée par design-inspiration/concepts.md, sur décision de l’utilisateur). Signature : au clic, le trait se trace puis l'aquarelle se diffuse ; la carte garde la couleur des lieux visités.
 

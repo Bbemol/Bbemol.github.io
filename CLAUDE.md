@@ -7,6 +7,7 @@ et enrichi des bouteilles du concept 4. Tout le travail préparatoire est dans `
 ## Lancer
 
 ```sh
+make                      # lance serveur.py et ouvre le navigateur (PORT=8011 pour changer de port)
 python3 serveur.py        # http://localhost:8001, sans cache navigateur
 ```
 
@@ -39,12 +40,15 @@ s'ouvrent en grand (`body.is-large`) ; liste ↔ fiche par View Transitions (`vi
 - `reglages.js` = bandeau de réglages d'essai (bouton « Réglages », masqué par défaut, ou `?reglages=ouvert` ;
   chaque réglage s'ajoute par `REGLAGES.option({ groupe, id, titre, choix, defaut, appliquer })`,
   `?<id>=<valeur>` dans l'adresse ; valeurs par défaut = `docs/configuration.md`).
-- `essais.js` = réglages d'apparence (polices, tailles, fond uni, titre, monogramme, bouteilles et fond de leur
-  liste, encadrés des lieux, indications Verzy / Ambonnay, menu mobile) posés en variables CSS / `data-*` sur `<html>`.
+- `essais.js` = réglages d'apparence (polices, tailles, titre, monogramme, bouteilles et fond de leur
+  liste, indications Verzy / Ambonnay) posés en variables CSS / `data-*` sur `<html>`.
 - `app.js` garde ceux qui changent le comportement : la carte en deux illustrations (`CARTES.a` / `CARTES.b`,
   positions de chaque lieu, directions, basculées en direct), l'unique actualité punaisée, le mode de la carte
   (`data-carte-mode` : `couleur` = calque couleur + lieu ouvert intensifié par `accentuer()`, `devoiler` = taches
-  puis `reveler()`), et le sort des points quand une page est ouverte (`pointsMode`, dans `eviter()`).
+  puis `reveler()`).
+- Choix fixés le 29/12, sans réglage : fond des pages Ivoire (`--fond-page`), encadrés blancs avec ombre, points recouverts
+  par la page ouverte. Mobile : en-tête fixe avec « Menu » à gauche du titre (`.menu-bouton`, ouvre la légende), barre du
+  bas « Le domaine · Venir ».
 - Pages légales (`mentions`, `confidentialite`, `cookies`) dans `ANNEXES` : ouvertes comme les lieux, sans repère
   sur la carte.
 

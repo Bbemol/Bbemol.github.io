@@ -9,10 +9,11 @@ Site vitrine de Champagne Lejeune Père & Fils, propriétaires-récoltants à Vi
 Site statique, sans installation ni build :
 
 ```sh
-python3 serveur.py
+make              # lance le serveur et ouvre le navigateur
+make PORT=8011    # sur un autre port
 ```
 
-puis ouvrir http://localhost:8001 (serveur sans cache navigateur ; `python3 -m http.server` marche aussi).
+Sans `make` : `python3 serveur.py`, puis ouvrir http://localhost:8001 (serveur sans cache navigateur ; `python3 -m http.server` marche aussi).
 
 ## Contenu
 

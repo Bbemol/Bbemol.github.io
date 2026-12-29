@@ -234,9 +234,10 @@ Le client garde la carte comme porte d'entrée, mais veut un site plus sobre et 
 
 ### Prochaines étapes
 
-- [ ] Choisir l'illustration de carte (A ou B) et la couleur du fond uni, via le bandeau de réglages.
+- [ ] Choisir l'illustration de carte (A ou B), via le bandeau de réglages.
+- [x] Choisir la couleur du fond uni : Ivoire.
 - [ ] Refaire la page des cuvées, bouteilles au premier plan, et le retour fiche → liste.
-- [ ] Choisir l'actualité mise en avant ; valider « Menu » ou « Explorer », et « Le domaine ».
+- [x] Choisir l'actualité mise en avant (choix du client dans WordPress) ; « Menu » en haut à gauche, « Le domaine » gardé.
 - [ ] Dessiner le favicon ; compléter le bandeau (polices, tailles, bouteilles, logo).
 - [ ] Trouver une place pour les logos HVE et VDC ; récupérer la police Tiffany Std et les photos des nouvelles étiquettes.
 - [ ] Faire confirmer par la famille les faits repris du site de 2019, brancher le formulaire.

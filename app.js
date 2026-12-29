@@ -93,18 +93,11 @@
      - « devoiler » : la carte est blanche et se colore lieu par lieu ; tous les lieux vus (ou le bouton au-dessus du +),
        elle se révèle entièrement. */
   let carteMode = 'couleur';
-  // Points de la carte pendant qu'une page est ouverte : recouverts par la page, estompés, ou masqués (comportement d'avant).
-  let pointsMode = 'recouverts';
   if (window.REGLAGES) {
     REGLAGES.option({
       groupe: 'Carte', id: 'carte-mode', titre: 'La carte', defaut: 'couleur',
       choix: [{ v: 'couleur', label: 'En couleur' }, { v: 'devoiler', label: 'À dévoiler' }],
       appliquer: (v, auDemarrage) => { carteMode = v; document.documentElement.dataset.carteMode = v; if (!auDemarrage) changerMode(); }
-    });
-    REGLAGES.option({
-      groupe: 'Carte', id: 'points', titre: 'Points de la carte quand une page est ouverte', defaut: 'recouverts',
-      choix: [{ v: 'recouverts', label: 'Recouverts par la page' }, { v: 'estompes', label: 'Tous estompés' }, { v: 'masques', label: 'Masqués (avant)' }],
-      appliquer: (v, auDemarrage) => { pointsMode = v; if (!auDemarrage) eviter(); }
     });
   } else document.documentElement.dataset.carteMode = carteMode;
   const carteCourante = () => CARTES[carteId];
@@ -403,39 +396,23 @@
 
   // Ce qui passerait sous le titre, la légende, le zoom ou la page ouverte est masqué, pas recouvert.
   function eviter() {
-    const fixes = ['.titre', '#legende', '.carte-retour', '.barre-mobile', '.reglages-ouvrir']
-      .map((sel) => $(sel)).filter((el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none')
-      .map((el) => el.getBoundingClientRect());
+    // La page et la légende se posent sur la carte : les points dessous sont recouverts, on ne les retire pas.
+    // Seul un élément coupé par le bord de l'écran se retire : on ne lit pas une demi-affiche.
     const { w, h } = dims();
-    if (state.page && !estMobile()) {
-      const lc = largeurCarnet();
-      fixes.push({ left: w - 22 - lc, right: w - 22, top: 16, bottom: h - 16 });
-    }
-    const marge = 6;
-    if (!estMobile()) {
-      const droite = state.page ? largeurCarnet() + 44 : 20;
-      fixes.push({ left: w - droite - 44, right: w - droite, top: h - 20 - 148, bottom: h - 20 });
-    } else if (body.classList.contains('is-carte')) {
-      fixes.push({ left: w - 12 - 44, right: w - 12, top: h - 86 - 148, bottom: h - 86 });
-    }
-    const lecture = !!state.page && pointsMode === 'estompes';
+    const haut = estMobile() ? 60 : 0; // l'en-tête mobile
     $$('#reperes > *').forEach((el) => {
       if (el.hidden) return;
-      el.classList.toggle('is-estompe', lecture && !el.classList.contains('is-actif') && !el.classList.contains('repere-fenetre'));
-      if (el.classList.contains('is-actif')) { el.classList.remove('is-masque'); return; }
       el.classList.remove('is-masque');
+      if (el.classList.contains('is-actif')) return;
       const r = el.getBoundingClientRect();
-      // « Recouverts » ou « estompés » : la page et la légende se posent sur la carte, on ne retire rien.
-      const touche = pointsMode === 'masques' && fixes.some((f) => r.right > f.left - marge && r.left < f.right + marge && r.bottom > f.top - marge && r.top < f.bottom + marge);
-      // Une affichette coupée par le bord de l'écran se retire aussi : on ne lit pas une demi-affiche.
-      const coupee = (el.classList.contains('affichette') || estMobile()) && (r.left < 0 || r.top < 0 || r.right > w || r.bottom > h);
-      el.classList.toggle('is-masque', touche || coupee);
+      const coupee = (el.classList.contains('affichette') || estMobile()) && (r.left < 0 || r.top < haut || r.right > w || r.bottom > h);
+      el.classList.toggle('is-masque', coupee);
     });
   }
   function zoneLibre() {
     // Ce que l'interface fixe laisse voir : entre la légende et la page ouverte, sous le titre.
     const { w, h } = dims();
-    if (estMobile()) return { l: 0, r: w, t: 70, b: h - 80 };
+    if (estMobile()) return { l: 0, r: w, t: 120, b: h - 80 };
     const leg = $('#legende').getBoundingClientRect();
     const r = state.page ? w - largeurCarnet() - 22 - 24 : w - 80;
     return { l: leg.right + 24, r, t: 84, b: h - 20 };
@@ -911,7 +888,7 @@
       if (depuisClic) setTimeout(() => { const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }, 60);
     }, delai);
     if (state.sub === 'fenetre' && id === 'maison') ouvrirFenetre(); else fermerFenetre(true);
-    if (changePage && estMobile()) body.classList.remove('is-tiroir');
+    if (changePage && estMobile()) ouvrirTiroir(false);
     setTimeout(eviter, 60);
   }
 
@@ -985,7 +962,7 @@
       e.preventDefault();
       depuisClic = true;
       const cible = go.dataset.go;
-      if (estMobile() && go.closest('.cartouche')) body.classList.remove('is-tiroir');
+      if (estMobile() && go.closest('.cartouche')) ouvrirTiroir(false);
       if (location.hash === '#' + cible) route(); else location.hash = cible;
       return;
     }
@@ -996,10 +973,10 @@
       if (estMobile() && body.classList.contains('is-carte')) location.hash = 'carte';
       else aller('');
     }
-    if (a === 'accueil') { aller(''); accueil(true); if (estMobile()) { body.classList.remove('is-carte'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+    if (a === 'accueil') { ouvrirTiroir(false); aller(''); accueil(true); if (estMobile()) { body.classList.remove('is-carte'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
     if (a === 'fermer-fenetre') aller('maison');
     if (a === 'tiroir') { parClavier = e.detail === 0; ouvrirTiroir(!body.classList.contains('is-tiroir')); parClavier = false; }
-    if (a === 'ouvrir-carte') { body.classList.remove('is-tiroir'); location.hash = 'carte'; }
+    if (a === 'ouvrir-carte') { ouvrirTiroir(false); location.hash = 'carte'; }
     if (a === 'fermer-carte') { body.classList.remove('is-carte'); aller(''); }
   });
 
@@ -1014,7 +991,7 @@
   }
   function ouvrirTiroir(on, depuisAncre) {
     body.classList.toggle('is-tiroir', on);
-    $('.barre-legende').setAttribute('aria-expanded', String(on));
+    $('.menu-bouton').setAttribute('aria-expanded', String(on));
     const b = $('.cartouche-liste button');
     if (on && parClavier) setTimeout(() => b && b.focus({ preventScroll: true }), 80);
     else if (on && depuisAncre) setTimeout(() => focusDoux(b), 80);
@@ -1062,7 +1039,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!fenetre.hidden) { aller('maison'); return; }
-    if (body.classList.contains('is-tiroir')) { ouvrirTiroir(false); $('.barre-legende').focus(); return; }
+    if (body.classList.contains('is-tiroir')) { ouvrirTiroir(false); $('.menu-bouton').focus(); return; }
     if (state.page) {
       const retour = state.page === 'cuvees' && state.sub ? 'cuvees' : (estMobile() && body.classList.contains('is-carte') ? 'carte' : '');
       aller(retour);
