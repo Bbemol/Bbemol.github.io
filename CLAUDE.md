@@ -49,6 +49,8 @@ s'ouvrent en grand (`body.is-large`) ; liste ↔ fiche par View Transitions (`vi
 - Choix fixés le 29/12, sans réglage : fond des pages Ivoire (`--fond-page`), encadrés blancs avec ombre, points recouverts
   par la page ouverte. Mobile : en-tête fixe avec « Menu » à gauche du titre (`.menu-bouton`, ouvre la légende), barre du
   bas « Le domaine · Venir ».
+- Focus et accessibilité (`app.js`) : `rendreInerte()` met hors d'atteinte ce qui est recouvert (fenêtre, page mobile),
+  `rendreFocus()` revient à l'élément qui a ouvert la page ; tout nouvel élément plein écran doit y passer.
 - Pages légales (`mentions`, `confidentialite`, `cookies`) dans `ANNEXES` : ouvertes comme les lieux, sans repère
   sur la carte.
 
@@ -77,6 +79,6 @@ Instantané du travail préparatoire, structure d'origine conservée pour que le
 
 ## À faire
 
-- Corrections d'accessibilité et optimisations de performances **pas encore faites** (audit et liste dans
+- Optimisations de performances **pas encore faites** (accessibilité faite le 29/12 ; liste dans
   `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
 - Remplacer les contenus marqués `aConfirmer: true` dans `shared/data.js`.

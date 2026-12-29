@@ -323,8 +323,14 @@
     return neuf;
   }
   function renduVus() {
-    $$('.repere[data-go]').forEach((b) => b.classList.toggle('is-vu', vus.has(b.dataset.go)));
-    $$('[data-leg]').forEach((b) => b.classList.toggle('is-vu', vus.has(b.dataset.leg)));
+    $$('.repere[data-go], [data-leg]').forEach((b) => {
+      const vu = vus.has(b.dataset.go);
+      b.classList.toggle('is-vu', vu);
+      // La tache verte ne suffit pas : « visité » est aussi dit au lecteur d'écran.
+      let dit = $('.dit-vu', b);
+      if (vu && !dit) { dit = document.createElement('span'); dit.className = 'aide dit-vu'; dit.textContent = ', visité'; b.appendChild(dit); }
+      else if (!vu && dit) dit.remove();
+    });
   }
   vus.forEach((id) => colorier(id, false));
   renduVus();
@@ -394,17 +400,19 @@
     if (!vole) eviter();
   }
 
-  // Ce qui passerait sous le titre, la légende, le zoom ou la page ouverte est masqué, pas recouvert.
   function eviter() {
     // La page et la légende se posent sur la carte : les points dessous sont recouverts, on ne les retire pas.
     // Seul un élément coupé par le bord de l'écran se retire : on ne lit pas une demi-affiche.
     const { w, h } = dims();
     const haut = estMobile() ? 60 : 0; // l'en-tête mobile
+    const bordPage = state.page && !estMobile() ? w - 22 - largeurCarnet() : Infinity;
     $$('#reperes > *').forEach((el) => {
       if (el.hidden) return;
       el.classList.remove('is-masque');
-      if (el.classList.contains('is-actif')) return;
       const r = el.getBoundingClientRect();
+      // Entièrement recouvert par la page ouverte : le clavier ne doit pas s'y arrêter sans qu'on le voie.
+      el.inert = r.left >= bordPage;
+      if (el.classList.contains('is-actif')) return;
       const coupee = (el.classList.contains('affichette') || estMobile()) && (r.left < 0 || r.top < haut || r.right > w || r.bottom > h);
       el.classList.toggle('is-masque', coupee);
     });
@@ -508,6 +516,19 @@
     const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
     zoomer(Math.exp(-d * .0016), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
+  // Au clavier, un lieu hors de la vue ou sous la légende vient au centre de l'espace libre.
+  visionneuse.addEventListener('focusin', (e) => {
+    const el = e.target.closest('#reperes button');
+    if (!el || !el.matches(':focus-visible')) return;
+    const n = ($('.repere-n', el) || el).getBoundingClientRect();
+    const cx = (n.left + n.right) / 2, cy = (n.top + n.bottom) / 2;
+    const z = zoneLibre();
+    if (z.r <= z.l || (cx > z.l && cx < z.r && cy > z.t && cy < z.b)) return;
+    vue.x += (z.l + z.r) / 2 - cx; vue.y += (z.t + z.b) / 2 - cy;
+    borner(vue); appliquer(false);
+  });
+  // Le navigateur ferait défiler le cadre de la carte vers l'élément qui prend le focus : c'est la vue qui bouge, pas lui.
+  visionneuse.addEventListener('scroll', () => { visionneuse.scrollLeft = 0; visionneuse.scrollTop = 0; });
   visionneuse.addEventListener('keydown', (e) => {
     if (e.target !== visionneuse) return;
     const pas = 90;
@@ -588,7 +609,7 @@
           <button class="etagere-cuvee" type="button" data-go="cuvees/${c.id}" style="view-transition-name:teinte-${c.id}">
             <span class="etagere-scene"><img class="etagere-bouteille" src="${c.bouteille}" alt="" style="view-transition-name:bouteille-${c.id}"></span>
             <span class="etagere-texte"><span class="etagere-nom">${esc(c.name)}</span><span class="etagere-mots">${esc(c.mots)}</span><span class="etagere-cru">${esc(c.cru)}</span></span>
-            ${c.distinction ? `<span class="etagere-medaille" aria-label="${esc(c.distinction)}"><b>Médaille d'Or</b>Paris 2026</span>` : ''}
+            ${c.distinction ? `<span class="aide">${esc(c.distinction)}</span><span class="etagere-medaille" aria-hidden="true"><b>Médaille d'Or</b>Paris 2026</span>` : ''}
           </button></li>`).join('')}
       </ul>
       <p class="confirmer">Millésime 2019 : la bouteille montrée porte l'étiquette 2016, visuel provisoire.</p>
@@ -604,8 +625,8 @@
         <p class="chiffre"><b>3</b><span>communes</span></p>
       </div>
       <div class="cepages">
-        <div class="cepage" style="--lavis:#C9C46F"><h4>Chardonnay</h4><p>Lavis doré, pour le raisin blanc.</p></div>
-        <div class="cepage" style="--lavis:#8E5A78"><h4>Pinot Noir</h4><p>Lavis violine, pour le raisin noir.</p></div>
+        <div class="cepage" style="--lavis:#C9C46F"><h3>Chardonnay</h3><p>Lavis doré, pour le raisin blanc.</p></div>
+        <div class="cepage" style="--lavis:#8E5A78"><h3>Pinot Noir</h3><p>Lavis violine, pour le raisin noir.</p></div>
       </div>
       <p class="a-recueillir"><b>Plan des 35 parcelles à fournir par la famille.</b> Les vignes dessinées sur la carte sont un décor, pas un relevé : leurs emplacements réels y seront hachurés aux deux lavis.</p>
       <section class="p-bloc">
@@ -789,11 +810,15 @@
       <fieldset class="objets"><legend>Votre demande</legend>
         ${C.objets.map((o) => `<label class="objet"><input type="radio" name="objet" value="${esc(o)}"${o === state.objet ? ' checked' : ''}><span>${esc(o)}${cercle}</span></label>`).join('')}
       </fieldset>
-      <label class="champ" id="champ-cuvee"${state.objet === 'Commande' ? '' : ' hidden'}><span>Cuvée souhaitée</span>
-        <select name="cuvee">${L.CUVEES.map((c) => `<option value="${c.id}"${c.id === state.cuveeForm ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-      <label class="champ"><span>Nom</span><input name="nom" autocomplete="name" required></label>
-      <label class="champ"><span>Courriel</span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="champ"><span>Message</span><textarea name="message" placeholder="${esc(C.placeholders[state.objet])}"></textarea></label>
+      <p class="form-aide">Les champs marqués « obligatoire » sont nécessaires pour vous répondre.</p>
+      <div class="champ" id="champ-cuvee"${state.objet === 'Commande' ? '' : ' hidden'}><label for="f-cuvee">Cuvée souhaitée</label>
+        <select id="f-cuvee" name="cuvee">${L.CUVEES.map((c) => `<option value="${c.id}"${c.id === state.cuveeForm ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="champ"><label for="f-nom">Nom <i>(obligatoire)</i></label>
+        <input id="f-nom" name="nom" autocomplete="name" required aria-describedby="e-nom"><p class="champ-erreur" id="e-nom" hidden></p></div>
+      <div class="champ"><label for="f-email">Courriel <i>(obligatoire)</i></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="champ-erreur" id="e-email" hidden></p></div>
+      <div class="champ"><label for="f-message">Message</label>
+        <textarea id="f-message" name="message" placeholder="${esc(C.placeholders[state.objet])}"></textarea></div>
       <button class="bouton bouton-pinot" type="submit">Envoyer
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
       <p class="form-note">Vos coordonnées servent uniquement à vous répondre. <button type="button" class="lien-texte" data-go="confidentialite">Confidentialité</button></p>
@@ -807,12 +832,51 @@
       }
       if (e.target.name === 'cuvee') state.cuveeForm = e.target.value;
     });
+    // Une erreur s'affiche sous son champ, reliée à lui ; elle s'efface dès que la saisie est bonne.
+    const ERREURS = { nom: 'Indiquez votre nom.', email: 'Indiquez votre adresse de courriel.' };
+    const controler = (champ) => {
+      const vide = !champ.value.trim();
+      const texte = vide ? ERREURS[champ.name] : champ.validity.valid ? '' : 'Cette adresse semble incomplète. Exemple : nom@exemple.fr';
+      const p = $('#e-' + champ.name, form);
+      p.textContent = texte; p.hidden = !texte;
+      if (texte) champ.setAttribute('aria-invalid', 'true'); else champ.removeAttribute('aria-invalid');
+      return !texte;
+    };
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) controler(e.target); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const fautifs = $$('[required]', form).filter((c) => !controler(c));
+      if (fautifs.length) { fautifs[0].focus(); return; }
       state.envoye = true; // aucun envoi pour l'instant
       rendreFormulaire();
       $('.merci', zone).focus();
     });
+  }
+
+  /* ---------- Focus : ce qui est recouvert est hors d'atteinte, et on revient d'où l'on vient ---------- */
+  let fenetreOuverte = false;
+  // La fenêtre rend tout le reste inerte ; sur mobile, une page ouverte aussi, et la carte recouvre l'accueil.
+  function rendreInerte() {
+    const plein = fenetreOuverte ? fenetre : (estMobile() && state.page ? carnet : null);
+    const libres = ['toast', 'reglages'];
+    [...body.children].forEach((el) => {
+      if (el.tagName === 'SCRIPT' || libres.includes(el.id)) return;
+      el.inert = plein ? el !== plein : (el.id === 'itineraire' && body.classList.contains('is-carte'));
+    });
+  }
+  let origine = null; // l'élément qui a ouvert la page
+  function retenirOrigine(el) {
+    if (el.closest('#carnet') || el.classList.contains('repere-fenetre')) return;
+    // Une ligne du menu mobile disparaît avec lui : on reviendra au bouton « Menu ».
+    origine = estMobile() && el.closest('.cartouche') ? $('.menu-bouton') : el;
+  }
+  function rendreFocus(id) {
+    const a = document.activeElement;
+    if (a && a !== body && !carnet.contains(a) && !fenetre.contains(a)) return; // le visiteur est déjà ailleurs
+    const visible = (el) => el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+    const cible = [origine, $(`[data-leg="${id}"]`), $('.menu-bouton'), visionneuse].find(visible);
+    origine = null;
+    if (cible) cible.focus({ preventScroll: true });
   }
 
   /* ---------- Ouvrir / fermer ---------- */
@@ -839,6 +903,7 @@
     // La page des cuvées s'ouvre en grand, jusqu'à la légende : les bouteilles ont la place.
     body.classList.toggle('is-large', id === 'cuvees' && !estMobile());
 
+    let rendu = Promise.resolve(); // tenue quand le contenu de la page est en place
     if (cleRendue !== cle || prefill) {
       const rendre = () => {
         page.innerHTML = cle.indexOf('cuvees/') === 0 ? fiche(sub) : PAGES[id]();
@@ -847,7 +912,7 @@
         if (id === 'venir') rendreFormulaire();
       };
       if (entreCuvees && document.startViewTransition && !reduit.matches && !carnet.hidden) {
-        document.startViewTransition(rendre);
+        rendu = document.startViewTransition(rendre).updateCallbackDone;
       } else {
         rendre();
         page.classList.remove('is-change'); void page.offsetWidth; page.classList.add('is-change');
@@ -862,6 +927,7 @@
 
     body.classList.add('is-carnet');
     carnet.hidden = false;
+    rendreInerte();
     // Une page s'ouvre toujours en haut, même rouverte (le navigateur rendait la position gardée pendant qu'elle était masquée).
     if (changePage) page.scrollTop = 0;
     clearTimeout(poseTimer);
@@ -885,7 +951,7 @@
     const delai = (premier && !estMobile() && !reduit.matches) ? 380 : 0;
     poseTimer = setTimeout(() => {
       requestAnimationFrame(() => carnet.classList.add('is-pose'));
-      if (depuisClic) setTimeout(() => { const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }, 60);
+      if (depuisClic) rendu.then(() => setTimeout(() => { if (state.page !== id) return; const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }, 60));
     }, delai);
     if (state.sub === 'fenetre' && id === 'maison') ouvrirFenetre(); else fermerFenetre(true);
     if (changePage && estMobile()) ouvrirTiroir(false);
@@ -900,8 +966,8 @@
   }
 
   function fermer() {
+    const quittee = state.page;
     state.page = null; state.sub = null;
-    setTimeout(eviter, 60);
     carnet.classList.remove('is-pose');
     body.classList.remove('is-carnet', 'is-large');
     clearTimeout(poseTimer);
@@ -910,6 +976,8 @@
     $$('[data-leg]').forEach((b) => b.removeAttribute('aria-current'));
     $('.repere-fenetre').hidden = true;
     fermerFenetre(true);
+    rendreInerte();
+    setTimeout(() => { eviter(); if (quittee && !state.page) rendreFocus(quittee); }, 60);
     accentuer(null);
     // La carte revient doucement dans ses bornes habituelles (elle avait pu glisser sous la page).
     if (!estMobile()) { const avant = vue.x; borner(vue); if (vue.x !== avant) appliquer(true); }
@@ -919,11 +987,21 @@
   const fenetre = $('#fenetre');
   function ouvrirFenetre() {
     fenetre.hidden = false;
+    fenetreOuverte = true;
+    rendreInerte();
     requestAnimationFrame(() => requestAnimationFrame(() => fenetre.classList.add('is-ouverte')));
     setTimeout(() => $('.fenetre-fermer').focus({ preventScroll: true }), 50);
   }
   function fermerFenetre(silence) {
-    if (fenetre.hidden) return;
+    if (!fenetreOuverte) return;
+    fenetreOuverte = false;
+    rendreInerte();
+    // Retour au repère de la fenêtre, ou au titre de la page si le repère n'est pas atteignable.
+    if (state.page === 'maison') {
+      const r = $('.repere-fenetre');
+      r.focus({ preventScroll: true });
+      if (document.activeElement !== r) { const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }
+    }
     fenetre.classList.remove('is-ouverte');
     setTimeout(() => { if (!fenetre.classList.contains('is-ouverte')) fenetre.hidden = true; }, reduit.matches ? 0 : 400);
     if (!silence) aller('maison');
@@ -951,6 +1029,7 @@
     else if (id === 'legende') { fermer(); if (estMobile()) ouvrirTiroir(true, true); else focusDoux($('.cartouche-liste button')); }
     else if (lieu(id) || ANNEXES[id]) ouvrir(id, sub || null, depuisClic);
     else fermer();
+    rendreInerte();
     depuisClic = false;
   }
   window.addEventListener('hashchange', route);
@@ -961,6 +1040,7 @@
     if (go) {
       e.preventDefault();
       depuisClic = true;
+      retenirOrigine(go);
       const cible = go.dataset.go;
       if (estMobile() && go.closest('.cartouche')) ouvrirTiroir(false);
       if (location.hash === '#' + cible) route(); else location.hash = cible;
@@ -1017,7 +1097,7 @@
     if (!b) return;
     listeLangues(false);
     languesBouton.focus();
-    if (NOTES_LANGUE[b.dataset.lang]) toast(`${NOTES_LANGUE[b.dataset.lang]} La traduction est en préparation.`);
+    if (NOTES_LANGUE[b.dataset.lang]) toast('La traduction est en préparation.', NOTES_LANGUE[b.dataset.lang], b.dataset.lang);
   });
   document.addEventListener('click', (e) => { if (!languesListe.hidden && !e.target.closest('.langues')) listeLangues(false); });
   $('.langues').addEventListener('keydown', (e) => {
@@ -1028,9 +1108,10 @@
   $('#legende-legal').innerHTML = legal();
 
   let toastTimer = 0;
-  function toast(texte) {
+  function toast(texte, avant, langue) {
     const t = $('#toast');
     t.textContent = texte;
+    if (avant) { const s = document.createElement('span'); s.lang = langue; s.textContent = avant + ' '; t.prepend(s); }
     t.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('is-on'), 3600);
@@ -1042,6 +1123,7 @@
     if (body.classList.contains('is-tiroir')) { ouvrirTiroir(false); $('.menu-bouton').focus(); return; }
     if (state.page) {
       const retour = state.page === 'cuvees' && state.sub ? 'cuvees' : (estMobile() && body.classList.contains('is-carte') ? 'carte' : '');
+      depuisClic = !!retour && retour !== 'carte'; // de la fiche à la liste, le focus va au titre
       aller(retour);
       return;
     }
@@ -1071,7 +1153,7 @@
     const m = lieu('maison');
     it.innerHTML = `<section class="it-intro">
         <div class="it-vue" style="--forme:url(tache-1.png);${vignette(m.vue ? m.vue.x : m.x, m.y, .36)}" role="img" aria-label="La maison Lejeune, dessinée d'après une photo aérienne : longs toits de tuiles, lucarnes et cour fermée."></div>
-        <h1 class="p-titre">La maison, depuis 1684</h1>
+        <h2 class="p-titre">La maison, depuis 1684</h2>
         <p class="p-chapo">Champagne Lejeune Père &amp; Fils, ${esc(L.CONTACT.mention.toLowerCase())} au 67, avenue de Champagne, à Villers-Marmery. Onze générations de vignerons.</p>
         <div class="it-actions">
           <button class="bouton bouton-trait" type="button" data-go="maison">Entrer dans la maison${FLECHE}</button>
@@ -1102,7 +1184,7 @@
   mobileQ.addEventListener('change', () => {
     body.classList.remove('is-tiroir', 'is-carte');
     body.classList.toggle('is-large', state.page === 'cuvees' && !estMobile());
-    mesurer(); calquesSources();
+    rendreInerte(); mesurer(); calquesSources();
   });
 
   /* ---------- Bandeau de réglages : bascule entre les deux illustrations ---------- */

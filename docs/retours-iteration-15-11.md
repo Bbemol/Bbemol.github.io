@@ -25,7 +25,7 @@ Ajustements faits en cours de route :
 
 **Pas fait, à reprendre plus tard :**
 
-- **Accessibilité** : aucune correction de l'audit n'est appliquée (voir « Audit d'accessibilité »).
+- **Accessibilité** : corrections appliquées le 29/12 (voir « À corriger »).
 - **Performances** : aucune optimisation appliquée (voir « Performances » et « Nettoyage final »). Le mode « en couleur » charge en plus le calque couleur de la carte.
 
 **Points en suspens** : voir « Points ouverts » à la fin du document, à reprendre ensemble vers la fin du projet.
@@ -248,6 +248,13 @@ Relecture du code de `2-vue-cavaliere/` (HTML, CSS, JS) au 15/11, sur la base de
 
 ### À corriger
 
+**Fait le 29/12**, avec un contrôle automatique axe-core (WCAG 2.2 A et AA) sans erreur sur toutes les pages principales, au bureau et sur mobile. Précisions :
+
+- La brume et le point rouge bougent moins de 5 secondes à l'arrivée, puis se posent (critère 2.2.2) : pas besoin de bouton pause.
+- En plus de l'audit : un lieu recouvert par la page ouverte n'est plus atteignable au clavier, et un lieu hors de la vue vient à l'écran quand il prend le focus.
+- Le sélecteur de langues est gardé ; l'annonce « bientôt disponible » est lue dans la bonne langue.
+- Reste à faire : l'envoi réel du formulaire (WordPress) et un test avec un vrai lecteur d'écran.
+
 | Priorité | Constat | Correction proposée |
 | --- | --- | --- |
 | Haute | **Pas de titre principal (`h1`) sur bureau.** Le seul `h1` est celui de l'accueil mobile, masqué sur grand écran. Un lecteur d'écran ne trouve donc pas le titre de la page. | Faire du titre « Lejeune Père & Fils » le `h1`, ou ajouter un `h1` masqué visuellement. |
@@ -298,7 +305,7 @@ Le bandeau de réglages et les variantes servent seulement à décider. Tout ce 
 - [ ] Choisir l'illustration de la carte (A ou B) définitive.
 - [ ] Valider les textes des trois labels (page « Les parcelles ») et les images choisies pour les actualités.
 - [ ] Compléter les pages légales (emplacements surlignés « à compléter »).
-- [ ] Reprendre les corrections d'accessibilité (audit ci-dessus) : non faites le 15/11.
+- [x] Reprendre les corrections d'accessibilité (audit ci-dessus). → faites le 29/12.
 - [ ] Reprendre les optimisations de performances : non faites le 15/11.
 - [x] Trancher le sort des points de la carte quand une page est ouverte. → recouverts, option A (décidé le 29/12), réglage retiré.
 - [ ] Si le mode « à dévoiler » est gardé : choisir l'icône du bouton « révéler la carte » (proposition : un œil ou un petit soleil, au trait, comme le + et le −).

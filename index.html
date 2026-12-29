@@ -16,6 +16,7 @@
 <a class="evitement" href="#legende">Aller à la légende</a>
 
 <header class="entete">
+  <h1 class="aide">Champagne Lejeune Père &amp; Fils, vignerons à Villers-Marmery</h1>
   <!-- Mobile seulement : ouvre la légende, qui sert de menu -->
   <button class="menu-bouton" type="button" data-action="tiroir" aria-expanded="false" aria-controls="legende">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>Menu
@@ -74,7 +75,7 @@
   </div>
 </nav>
 
-<div class="zoom" role="group" aria-label="Zoom de la carte">
+<div class="zoom" role="region" aria-label="Zoom de la carte">
   <!-- Mode « à dévoiler » seulement : révéler toute la carte en couleur -->
   <button class="zoom-revele" type="button" data-zoom="revele" aria-pressed="false" aria-label="Révéler toute la carte en couleur" title="Révéler la carte en couleur"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8c2.9 3.6 4.9 6.3 4.9 8.9a4.9 4.9 0 0 1-9.8 0c0-2.6 2-5.3 4.9-8.9z"/><path d="M7.6 12.2a2.5 2.5 0 0 0 2 2.3"/></svg></button>
   <button type="button" data-zoom="in" aria-label="Zoomer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
@@ -100,12 +101,12 @@
   </button>
 </div>
 
-<div class="barre-mobile" role="group" aria-label="Raccourcis">
+<nav class="barre-mobile" aria-label="Raccourcis">
   <button type="button" data-action="ouvrir-carte">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5 7.5 3.5l5 2 5-2v11l-5 2-5-2-5 2z M7.5 3.5v11 M12.5 5.5v11"/></svg>Le domaine
   </button>
   <button type="button" class="barre-venir" data-go="venir">Venir</button>
-</div>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
