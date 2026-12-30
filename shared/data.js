@@ -5,6 +5,8 @@
 (() => {
   const S = 'shared/';
   const photo = (name) => S + 'photos/' + name + '.jpg';
+  // Versions allégées (outils/images-web.py) d'une photo, à partir de son nom ou de son adresse .jpg.
+  const photoSet = (p) => { const n = p.split('/').pop().replace('.jpg', ''); return [600, 900, 1200].map((w) => `${S}photos/web/${n}-${w}.webp ${w}w`).join(', '); };
 
   // `aConfirmer` : désaccord visible entre la fiche, l'étiquette et le site actuel ; à afficher discrètement
   // dans la fiche (le visiteur doit le voir), tant que la famille n'a pas tranché.
@@ -125,5 +127,5 @@
     langueNote: 'English version coming soon. La traduction est en préparation.'
   };
 
-  window.LEJEUNE = { CUVEES, RENE_LOUIS, enSaison, ACTUALITES, MAISON, CONTACT, photo, shared: S };
+  window.LEJEUNE = { CUVEES, RENE_LOUIS, enSaison, ACTUALITES, MAISON, CONTACT, photo, photoSet, shared: S };
 })();

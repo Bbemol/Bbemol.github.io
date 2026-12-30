@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,7 +36,7 @@
   <div class="carte" id="carte">
     <img class="carte-trait" id="carte-trait" alt="" draggable="false" decoding="async" loading="lazy"
       src="carte-a-trait-1600.webp"
-      srcset="carte-a-trait-1600.webp 1600w, carte-a-trait.webp 3200w"
+      srcset="carte-a-trait-1600.webp 1600w, carte-a-trait-2400.webp 2400w, carte-a-trait.webp 3200w"
       sizes="(max-width: 900px) 500px, 2400px">
     <!-- La carte en couleur : toujours visible (réglage « En couleur »), ou révélée une fois tous les lieux visités -->
     <img class="carte-couleur" id="carte-couleur" alt="" draggable="false" decoding="async" sizes="(max-width: 900px) 500px, 2400px">
@@ -93,7 +93,7 @@
 
 <div class="fenetre" id="fenetre" role="dialog" aria-modal="true" aria-labelledby="fenetre-titre" hidden>
   <figure class="fenetre-cadre">
-    <img src="shared/photos/paysage-fenetre-vue-vignes.jpg" alt="Par la fenêtre aux volets ouverts, les rangs de vigne descendent vers la plaine ; un chemin blanc les traverse." decoding="async" loading="lazy">
+    <img src="shared/photos/paysage-fenetre-vue-vignes.jpg" srcset="shared/photos/web/paysage-fenetre-vue-vignes-600.webp 600w, shared/photos/web/paysage-fenetre-vue-vignes-900.webp 900w, shared/photos/web/paysage-fenetre-vue-vignes-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 520px" alt="Par la fenêtre aux volets ouverts, les rangs de vigne descendent vers la plaine ; un chemin blanc les traverse." decoding="async" loading="lazy">
     <figcaption id="fenetre-titre">Les vignes, depuis la maison.</figcaption>
   </figure>
   <button class="fenetre-fermer" type="button" data-action="fermer-fenetre" aria-label="Refermer la fenêtre">

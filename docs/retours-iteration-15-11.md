@@ -283,6 +283,17 @@ Constats tirés du poids des fichiers et du code. Une mesure réelle (Lighthouse
 | **Polices chinoises et japonaises** : plusieurs mégaoctets chacune si elles sont chargées entières. | Les charger uniquement sur les versions concernées, en sous-ensembles (Google Fonts découpe déjà les polices CJK par blocs de caractères). |
 | **Anciens fichiers de carte** (`carte-trait*.webp`, 2,2 Mo) restés dans le dossier. | Ils ne sont pas chargés, mais à supprimer avant la mise en ligne. |
 
+### Fait le 30/12
+
+- Carte : couleur en WebP, trait et couleur en 1 600, 2 400 et 3 200 px selon l'écran. **Le trait reste chargé en mode « en couleur »** :
+  depuis le 16/11 il apparaît sur les bords, sous la couleur. Une image unique demanderait de fusionner les deux, une fois la carte choisie.
+- Photos des pages en WebP (600, 900, 1 200 px, `srcset`) ; dessins (pressoir, caisse, feuilles, grappes) de PNG en WebP, à la taille utile.
+- Playfair chargée dans l'en-tête, en graisse 700 seulement, et police par défaut du titre dans `style.css`.
+- Glissé de la carte : une seule mesure des repères par image affichée.
+- Brume : déjà limitée à moins de 5 s le 29/12.
+- Images refaites par `outils/images-web.py`, à relancer après l'ajout d'une photo.
+- Reste à faire : héberger les polices sur le site, polices chinoises et japonaises au moment des traductions.
+
 ### Nettoyage final, une fois les choix du client arrêtés
 
 Le bandeau de réglages et les variantes servent seulement à décider. Tout ce qui n'est pas retenu pèse sur le chargement et sur la maintenance. Quand le client aura tout tranché, il faudra donc **figer ses choix dans le code et supprimer le reste** :
@@ -306,7 +317,7 @@ Le bandeau de réglages et les variantes servent seulement à décider. Tout ce 
 - [ ] Valider les textes des trois labels (page « Les parcelles ») et les images choisies pour les actualités.
 - [ ] Compléter les pages légales (emplacements surlignés « à compléter »).
 - [x] Reprendre les corrections d'accessibilité (audit ci-dessus). → faites le 29/12.
-- [ ] Reprendre les optimisations de performances : non faites le 15/11.
+- [x] Reprendre les optimisations de performances. → faites le 30/12 (voir « Fait le 30/12 »).
 - [x] Trancher le sort des points de la carte quand une page est ouverte. → recouverts, option A (décidé le 29/12), réglage retiré.
 - [ ] Si le mode « à dévoiler » est gardé : choisir l'icône du bouton « révéler la carte » (proposition : un œil ou un petit soleil, au trait, comme le + et le −).
 - [x] Garder ou non le lien « Préparer votre venue » sur l'accueil mobile. → gardé (décidé le 29/12).

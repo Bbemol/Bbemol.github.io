@@ -43,6 +43,6 @@ Source entre crochets : [14/11] `retours-client.md`, [15/11] `retours-iteration-
 ## Technique
 
 - [x] Reprendre les corrections d'accessibilité (audit dans `retours-iteration-15-11.md`, « À corriger »). [15/11] → faites le 29/12.
-- [ ] Reprendre les optimisations de performances (même document, « Performances »). [15/11]
+- [x] Reprendre les optimisations de performances (même document, « Performances »). [15/11] → faites le 30/12, sauf ce qui dépend du choix de la carte (nettoyage final) et l'hébergement des polices.
 - [ ] Faire un test au lecteur d'écran et une mesure Lighthouse après les corrections. [15/11]
 - [ ] Une fois tous les choix arrêtés : retirer les réglages, supprimer l'illustration et les variantes non retenues, alléger polices et images (voir « Nettoyage final » dans `retours-iteration-15-11.md`). [15/11]

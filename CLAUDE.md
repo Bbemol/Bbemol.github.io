@@ -24,6 +24,8 @@ python3 serveur.py        # http://localhost:8001, sans cache navigateur
   `declinaison.js` (`html[data-declinaison]`, `?d=`), `photos/` (photos notées ≥ 6, réduites à 1800px),
   `bouteilles/` (détourages des 5 cuvées), `labels/` (logos HVE, VDC, Vignerons Indépendants ; voir `SOURCES.md`),
   `illustrations/` (dessins générés d'après les photos, avec `SOURCES.md`).
+- `outils/images-web.py` — versions WebP des photos (`shared/photos/web/`), de la carte et des dessins ; **à relancer après l'ajout
+  d'une photo** (`L.photoSet()` suppose que les trois tailles existent).
 - `docs/` — `retours-client.md` (14/11), `retours-iteration-15-11.md` (15/11, avec audit accessibilité /
   performances et « Points ouverts »), `retours-iteration-16-11.md` (16/11 : bords de la carte en couleur, favicon ; propositions de
   favicon dans `docs/favicon/`, à comparer avec `comparer.html`), `configuration.md` (configuration par défaut), `ETUDE-DE-CAS.md` (résumé du
@@ -35,7 +37,9 @@ python3 serveur.py        # http://localhost:8001, sans cache navigateur
 
 Lieux : maison, pressoir, `cuvees`, parcelles, venir, `actualites` (les anciennes adresses `#cave` et `#kiosque`
 sont redirigées). Les états sont adressables par le hash (lieu ouvert, fiche…). La page des cuvées et ses fiches
-s'ouvrent en grand (`body.is-large`) ; liste ↔ fiche par View Transitions (`view-transition-name` bouteille et teinte).
+s'ouvrent en grand (`body.is-large`) ; dans la fiche, la bouteille monte en fondu
+(`fiche-monte`), puis les dessins (`fiche-fond`), les textes restent fixes,
+sans View Transitions (retirées le 30/12, trop brusques).
 
 - `reglages.js` = bandeau de réglages d'essai (bouton « Réglages », masqué par défaut, ou `?reglages=ouvert` ;
   chaque réglage s'ajoute par `REGLAGES.option({ groupe, id, titre, choix, defaut, appliquer })`,
@@ -79,6 +83,5 @@ Instantané du travail préparatoire, structure d'origine conservée pour que le
 
 ## À faire
 
-- Optimisations de performances **pas encore faites** (accessibilité faite le 29/12 ; liste dans
-  `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
+- Performances faites le 30/12, accessibilité le 29/12 (détail et restes dans `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
 - Remplacer les contenus marqués `aConfirmer: true` dans `shared/data.js`.

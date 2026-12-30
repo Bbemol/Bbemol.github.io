@@ -150,16 +150,17 @@
     carte.style.width = MAP_W + 'px';
     carte.style.height = MAP_H + 'px';
     trait.alt = c.alt;
-    trait.srcset = `${c.trait}-1600.webp 1600w, ${c.trait}.webp 3200w`;
+    trait.srcset = `${c.trait}-1600.webp 1600w, ${c.trait}-2400.webp 2400w, ${c.trait}.webp 3200w`;
     trait.src = `${c.trait}-1600.webp`;
   }
 
-  // Le calque couleur suit la définition du calque trait (1600 sur mobile, 3200 sur bureau).
+  // Le calque couleur suit la définition du calque trait (1600, 2400 ou 3200 selon l'écran).
   function calquesSources() {
     const c = carteCourante();
-    const grand = !estMobile() && (trait.currentSrc || '').indexOf('1600') === -1;
-    carte.style.setProperty('--trait', `url(${c.trait}${grand ? '' : '-1600'}.webp)`);
-    carte.style.setProperty('--couleur', `url(${ILL}${c.couleur}${grand ? '' : '-1600'}.jpg)`);
+    const lu = (trait.currentSrc || '').match(/-(1600|2400)\.webp/);
+    const def = estMobile() ? 1600 : lu ? +lu[1] : trait.currentSrc || devicePixelRatio > 1 ? 3200 : 2400;
+    carte.style.setProperty('--trait', `url(${c.trait}${def === 3200 ? '' : '-' + def}.webp)`);
+    carte.style.setProperty('--couleur', `url(${ILL}${c.couleur}-${def}.webp)`);
   }
   trait.addEventListener('load', calquesSources);
   dessinCarte();
@@ -172,10 +173,10 @@
   function sourcesCouleur() {
     if (carteMode !== 'couleur' && !revelee) return;
     const c = carteCourante();
-    const ss = `${ILL}${c.couleur}-1600.jpg 1600w, ${ILL}${c.couleur}.jpg 3200w`;
+    const ss = [1600, 2400, 3200].map((w) => `${ILL}${c.couleur}-${w}.webp ${w}w`).join(', ');
     if (couleurImg.getAttribute('srcset') === ss) return;
     couleurImg.srcset = ss;
-    couleurImg.src = `${ILL}${c.couleur}-1600.jpg`;
+    couleurImg.src = `${ILL}${c.couleur}-1600.webp`;
   }
   sourcesCouleur();
 
@@ -397,23 +398,29 @@
     carte.classList.toggle('is-vol', vole);
     carte.style.transform = cible;
     carte.style.setProperty('--inv', inv);
-    if (!vole) eviter();
+    if (!vole) eviterBientot();
   }
 
+  // Pendant un glissé ou un zoom, une seule mesure par image affichée.
+  let eviterPrevu = 0;
+  function eviterBientot() {
+    if (!eviterPrevu) eviterPrevu = requestAnimationFrame(() => { eviterPrevu = 0; eviter(); });
+  }
   function eviter() {
     // La page et la légende se posent sur la carte : les points dessous sont recouverts, on ne les retire pas.
     // Seul un élément coupé par le bord de l'écran se retire : on ne lit pas une demi-affiche.
     const { w, h } = dims();
     const haut = estMobile() ? 60 : 0; // l'en-tête mobile
     const bordPage = state.page && !estMobile() ? w - 22 - largeurCarnet() : Infinity;
-    $$('#reperes > *').forEach((el) => {
-      if (el.hidden) return;
-      el.classList.remove('is-masque');
-      const r = el.getBoundingClientRect();
+    // Toutes les mesures d'abord, les changements ensuite : la mise en page n'est calculée qu'une fois.
+    // (`is-masque` ne change que la visibilité, pas la place.)
+    const mobile = estMobile();
+    const mesures = $$('#reperes > *').filter((el) => !el.hidden).map((el) => [el, el.getBoundingClientRect()]);
+    mesures.forEach(([el, r]) => {
       // Entièrement recouvert par la page ouverte : le clavier ne doit pas s'y arrêter sans qu'on le voie.
       el.inert = r.left >= bordPage;
-      if (el.classList.contains('is-actif')) return;
-      const coupee = (el.classList.contains('affichette') || estMobile()) && (r.left < 0 || r.top < haut || r.right > w || r.bottom > h);
+      if (el.classList.contains('is-actif')) { el.classList.remove('is-masque'); return; }
+      const coupee = (el.classList.contains('affichette') || mobile) && (r.left < 0 || r.top < haut || r.right > w || r.bottom > h);
       el.classList.toggle('is-masque', coupee);
     });
   }
@@ -546,8 +553,10 @@
 
   /* ---------- Pages ---------- */
   const evin = `<p class="evin">${esc(L.CONTACT.evin)}</p>`;
+  // `auto` : le navigateur prend la largeur affichée (images différées) ; les autres lisent la suite.
+  const TAILLES = 'auto, (max-width: 900px) 92vw, 560px';
   const photo = (nom, alt, legende, ratio = '4 / 5') =>
-    `<figure class="tirage" style="--ratio:${ratio}"><img src="${L.photo(nom)}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${legende}</figcaption></figure>`;
+    `<figure class="tirage" style="--ratio:${ratio}"><img src="${L.photo(nom)}" srcset="${L.photoSet(nom)}" sizes="${TAILLES}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${legende}</figcaption></figure>`;
   const entete = (l, titre) => `<header class="p-entete">${l.annexe ? '' : `<span class="leg-n">${l.n || ICONE_PUNAISE}</span>`}<h2 class="p-titre" tabindex="-1">${titre}</h2></header>`;
   // Message sanitaire, copyright et pages légales : en pied de chaque page et de la légende (logos des labels : page « Les parcelles » seulement).
   const legal = () => `© ${new Date().getFullYear()} SCEV Lejeune · ${esc(L.CONTACT.raison)}<span class="pied-liens">${
@@ -584,7 +593,7 @@
 
     pressoir: () => `${entete(lieu('pressoir'), 'Le pressoir')}
       <p class="p-chapo">Le raisin de nos vignes passe par le pressoir avant de descendre en cave.</p>
-      <figure class="dessin"><img src="${ILL}pressoir.png" alt="Dessin à l'encre et à l'aquarelle : le vieux pressoir en bois vu de dessus, des mains serrent la barre de fer qui fait tourner la vis.">
+      <figure class="dessin"><img src="${ILL}pressoir.webp" alt="Dessin à l'encre et à l'aquarelle : le vieux pressoir en bois vu de dessus, des mains serrent la barre de fer qui fait tourner la vis.">
         <figcaption>Le vieux pressoir, dessiné d'après nos photos.</figcaption></figure>
       <div class="p-bloc">
         ${photo('histoire-pressoir-lejeune-1927', 'Photographie ancienne, sépia : des hommes en tablier dans un pressoir, devant de grands paniers d\'osier remplis de raisin.', 'Le pressoir Lejeune en 1927, photographie d\'archive de la famille.', '733 / 474')}
@@ -594,7 +603,7 @@
         ${photo('pressoir-tri-raisins-noirs-equipe', 'L\'équipe trie des grappes de raisin noir sur une table, dans le pressoir.', 'Le tri du Pinot Noir, à l\'entrée du pressoir.', '3 / 4')}
       </div>
       <section class="p-bloc vendanges">
-        <img class="caisse" src="${ILL}caisse.png" alt="" loading="lazy" decoding="async">
+        <img class="caisse" src="${ILL}caisse.webp" alt="" loading="lazy" decoding="async">
         <h3 class="p-sous">Les vendanges</h3>
         <p class="p-texte">${esc(L.ACTUALITES.find((a) => a.id === 'recrutement').texte)}</p>
         <button class="lien" type="button" data-go="actualites/recrutement">${FLECHE}Lire l'annonce dans les actualités</button>
@@ -606,8 +615,8 @@
       <p class="p-chapo">Cinq champagnes de nos vignes, Premier Cru et Grand Cru, vieillis sur lattes de trois à six ans.</p>
       <ul class="etagere">
         ${L.CUVEES.map((c) => `<li style="--fond-teinte:${TEINTES[c.id].fond}">
-          <button class="etagere-cuvee" type="button" data-go="cuvees/${c.id}" style="view-transition-name:teinte-${c.id}">
-            <span class="etagere-scene"><img class="etagere-bouteille" src="${c.bouteille}" alt="" style="view-transition-name:bouteille-${c.id}"></span>
+          <button class="etagere-cuvee" type="button" data-go="cuvees/${c.id}">
+            <span class="etagere-scene"><img class="etagere-bouteille" src="${c.bouteille}" alt=""></span>
             <span class="etagere-texte"><span class="etagere-nom">${esc(c.name)}</span><span class="etagere-mots">${esc(c.mots)}</span><span class="etagere-cru">${esc(c.cru)}</span></span>
             ${c.distinction ? `<span class="aide">${esc(c.distinction)}</span><span class="etagere-medaille" aria-hidden="true"><b>Médaille d'Or</b>Paris 2026</span>` : ''}
           </button></li>`).join('')}
@@ -684,7 +693,7 @@
         ${L.ACTUALITES.map((a) => {
           const cuvee = L.CUVEES.find((c) => c.id === a.cuvee);
           const visuel = a.image
-            ? `<img class="actu-image" src="${a.image.src}" alt="${esc(a.image.alt)}" loading="lazy" decoding="async">`
+            ? `<img class="actu-image" src="${a.image.src}" srcset="${L.photoSet(a.image.src)}" sizes="200px" alt="${esc(a.image.alt)}" loading="lazy" decoding="async">`
             : cuvee ? `<span class="actu-image actu-bouteille" style="--fond-teinte:${TEINTES[cuvee.id].fond}"><img src="${cuvee.bouteille}" alt="" loading="lazy" decoding="async"></span>` : '';
           return `<li class="actu${visuel ? ' a-image' : ''}" id="news-${a.id}">
           <div class="actu-corps">
@@ -772,11 +781,11 @@
         <button class="fiche-suivante" type="button" data-go="cuvees/${suiv.id}"><span><small>Cuvée suivante</small>${esc(suiv.name)}</span>${FLECHE}</button>
       </nav>
       <article class="fiche" style="--teinte:${T.lavis};--fond-teinte:${T.fond}">
-        <div class="fiche-scene" style="view-transition-name:teinte-${c.id}">
+        <div class="fiche-scene">
           <span class="fiche-lavis"></span>
-          <img class="fiche-feuille" src="${ILL}feuille-${c.id}.png" alt="">
-          <img class="fiche-bouteille" src="${c.bouteille}" alt="Bouteille de ${esc(c.name)}" style="view-transition-name:bouteille-${c.id}">
-          <img class="fiche-grappe" src="${ILL}grappe-${c.id}.png" alt="">
+          <img class="fiche-feuille" src="${ILL}feuille-${c.id}.webp" alt="">
+          <img class="fiche-bouteille" src="${c.bouteille}" alt="Bouteille de ${esc(c.name)}">
+          <img class="fiche-grappe" src="${ILL}grappe-${c.id}.webp" alt="">
           ${c.tasting.map(([k, v], j) => `<p class="annot annot-${j + 1}"><b>${esc(k)}</b>${esc(v)}${fl}</p>`).join('')}
           ${NOTE_ETIQUETTE[c.id] ? `<p class="fiche-etiquette">${esc(NOTE_ETIQUETTE[c.id])}</p>` : ''}
         </div>
@@ -879,6 +888,15 @@
     if (cible) cible.focus({ preventScroll: true });
   }
 
+  // Au survol ou à l'appui sur une cuvée, ses dessins se chargent : ils sont là quand la fiche apparaît.
+  const dessinsPrets = new Map();
+  document.addEventListener('pointerover', (e) => {
+    const b = e.target.closest && e.target.closest('[data-go^="cuvees/"]');
+    const id = b && b.dataset.go.slice(7);
+    if (!id || dessinsPrets.has(id)) return;
+    dessinsPrets.set(id, ['feuille', 'grappe'].map((d) => { const i = new Image(); i.src = `${ILL}${d}-${id}.webp`; return i; }));
+  });
+
   /* ---------- Ouvrir / fermer ---------- */
   let cleRendue = null;
   let poseTimer = 0;
@@ -891,8 +909,6 @@
     const cle = id === 'cuvees' && estCuvee(sub) ? 'cuvees/' + sub : id;
     const changePage = state.page !== id || (id === 'cuvees' && state.sub !== sub);
     const premier = !state.page;
-    // Liste ↔ fiche, ou fiche → fiche : la bouteille passe d'un écran à l'autre (View Transitions).
-    const entreCuvees = !!cleRendue && cleRendue.split('/')[0] === 'cuvees' && id === 'cuvees' && cleRendue !== cle;
     state.page = id; state.sub = sub;
     const prefill = id === 'venir' && sub && (estCuvee(sub) || OBJETS[sub]);
     if (prefill) {
@@ -903,20 +919,12 @@
     // La page des cuvées s'ouvre en grand, jusqu'à la légende : les bouteilles ont la place.
     body.classList.toggle('is-large', id === 'cuvees' && !estMobile());
 
-    let rendu = Promise.resolve(); // tenue quand le contenu de la page est en place
     if (cleRendue !== cle || prefill) {
-      const rendre = () => {
-        page.innerHTML = cle.indexOf('cuvees/') === 0 ? fiche(sub) : PAGES[id]();
-        cleRendue = cle;
-        page.scrollTop = 0;
-        if (id === 'venir') rendreFormulaire();
-      };
-      if (entreCuvees && document.startViewTransition && !reduit.matches && !carnet.hidden) {
-        rendu = document.startViewTransition(rendre).updateCallbackDone;
-      } else {
-        rendre();
-        page.classList.remove('is-change'); void page.offsetWidth; page.classList.add('is-change');
-      }
+      page.innerHTML = cle.indexOf('cuvees/') === 0 ? fiche(sub) : PAGES[id]();
+      cleRendue = cle;
+      page.scrollTop = 0;
+      if (id === 'venir') rendreFormulaire();
+      page.classList.remove('is-change'); void page.offsetWidth; page.classList.add('is-change');
     }
     if (id === 'actualites' && sub) {
       const cible = $('#news-' + sub, page);
@@ -951,7 +959,7 @@
     const delai = (premier && !estMobile() && !reduit.matches) ? 380 : 0;
     poseTimer = setTimeout(() => {
       requestAnimationFrame(() => carnet.classList.add('is-pose'));
-      if (depuisClic) rendu.then(() => setTimeout(() => { if (state.page !== id) return; const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }, 60));
+      if (depuisClic) setTimeout(() => { if (state.page !== id) return; const h = $('.p-titre', page); if (h) h.focus({ preventScroll: true }); }, 60);
     }, delai);
     if (state.sub === 'fenetre' && id === 'maison') ouvrirFenetre(); else fermerFenetre(true);
     if (changePage && estMobile()) ouvrirTiroir(false);
@@ -1138,7 +1146,7 @@
     const px = borne((0.5 - x * taille / 100) / (1 - taille / 100) * 100);
     const ratioH = (MAP_H / MAP_W) * taille; // hauteur de l'image en % de la largeur du cadre (cadre carré)
     const py = borne((0.5 - y * ratioH / 100) / (1 - ratioH / 100) * 100);
-    return `background-image:url(${ILL}${carteCourante().couleur}-1600.jpg);background-size:${taille}% auto;background-position:${px}% ${py}%`;
+    return `background-image:url(${ILL}${carteCourante().couleur}-1600.webp);background-size:${taille}% auto;background-position:${px}% ${py}%`;
   }
   const chemin = (sens) => `<svg class="chemin" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path d="${sens ? 'M22 0C22 40 78 46 78 110' : 'M78 0C78 40 22 46 22 110'}"/></svg>`;
   const ETAPES = [

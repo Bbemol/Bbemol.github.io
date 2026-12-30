@@ -10,8 +10,8 @@
   const css = (k, v) => html.style.setProperty(k, v);
   const data = (k, v) => { html.dataset[k] = v; };
 
-  // Les polices d'essai ne se chargent qu'au moment où on les choisit.
-  const chargees = new Set(['Alegreya', 'Alegreya Sans']);
+  // Les polices d'essai ne se chargent qu'au moment où on les choisit (celles-ci sont déjà dans index.html).
+  const chargees = new Set(['Alegreya', 'Alegreya Sans', 'Playfair Display']);
   function police(famille, axes) {
     if (!famille || chargees.has(famille)) return;
     chargees.add(famille);
