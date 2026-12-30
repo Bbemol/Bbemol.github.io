@@ -214,7 +214,6 @@ html[data-carte-mode="couleur"] .tache:not(.tache-accent), html[data-carte-mode=
 }
 .repere-nom { font: italic 500 22px/1.1 var(--titre); white-space: nowrap; }
 .repere-sous { font: italic 400 16px/1.2 var(--titre); color: var(--encre-2); white-space: nowrap; }
-.repere-note { margin-top: 1px; max-width: 15em; font: italic 400 14px/1.25 var(--titre); color: var(--encre-2); }
 .repere:hover .repere-n, .repere:focus-visible .repere-n { background: #E6E9D2; }
 .repere.is-vu .repere-n { background: #DCE2C4; }
 .repere.is-actif .repere-n { background: var(--encre); border-color: var(--encre); color: var(--feuille); }
@@ -275,7 +274,7 @@ html[data-directions="masquees"] .direction { display: none; }
 
 /* L'affichette punaisée : une seule actualité sur la carte */
 .affichette {
-  position: absolute; width: 168px; padding: 16px 14px 13px; text-align: left;
+  position: absolute; width: max-content; max-width: 136px; padding: 13px 12px 9px; text-align: left;
   transform: translate(-50%, -50%) rotate(var(--rot, -3deg)) scale(var(--inv));
   background: #FFFCF4; color: var(--encre); box-shadow: var(--ombre-tirage);
   transition: transform .35s var(--ease-out), box-shadow .35s;
@@ -285,9 +284,8 @@ html[data-directions="masquees"] .direction { display: none; }
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'><path d='M8 11.2v7.3' stroke='%232E2620' stroke-width='1.3' stroke-linecap='round'/><circle cx='8' cy='6.4' r='5' fill='%23FAF6EC' stroke='%232E2620' stroke-width='1.3'/><circle cx='8' cy='6.4' r='2.1' fill='none' stroke='%232E2620' stroke-width='.9'/><path d='M4.6 4.2c.9-1.1 2.2-1.6 3.6-1.4' fill='none' stroke='%232E2620' stroke-width='.8' stroke-linecap='round'/></svg>") center / contain no-repeat;
 }
 .affichette:hover { transform: translate(-50%, -52%) rotate(calc(var(--rot, -3deg) * .4)) scale(calc(var(--inv) * 1.04)); }
-.affichette-tag { display: block; margin-top: 4px; font: italic 400 15px/1.25 var(--titre); color: var(--encre-2); }
-.affichette-titre { display: block; font: 500 18px/1.15 var(--titre); }
-.affichette-mot { display: none; }
+.affichette-tag { display: block; margin-top: 2px; font: italic 400 13.5px/1.2 var(--titre); color: var(--encre-2); }
+.affichette-titre { display: block; font: 500 16px/1.15 var(--titre); }
 
 /* ---------- Cartouche (légende) ---------- */
 .cartouche {
@@ -399,13 +397,6 @@ body.is-large .carnet { width: min(1180px, calc(100vw - var(--cartouche-l) - 66p
 .p-sous { font: 500 calc(24px * var(--k-titre)) / 1.15 var(--titre); margin-bottom: 12px; }
 .plume { font: italic 500 calc(clamp(76px, 7vw, 108px) * var(--k-titre)) / .9 var(--titre); color: var(--encre); letter-spacing: -.01em; }
 .plume-legende { font: italic 400 calc(19px * var(--k-texte)) / 1.35 var(--titre); color: var(--encre-2); margin-top: 6px; }
-.a-confirmer { margin-top: 18px; padding-top: 12px; border-top: 1px dashed rgba(46, 38, 32, .35); font: italic 400 calc(16px * var(--k-texte)) / 1.4 var(--titre); color: var(--encre-2); }
-.a-confirmer b { display: block; font: 500 13px/1.3 var(--texte); color: var(--encre-2); margin-bottom: 2px; }
-.a-recueillir {
-  margin-top: 18px; padding: 12px 14px; border: 1.25px dashed rgba(46, 38, 32, .45);
-  font: italic 400 calc(16px * var(--k-texte)) / 1.4 var(--titre); color: var(--encre-2);
-}
-.a-recueillir b { font-style: normal; font-weight: 500; color: var(--encre); }
 
 /* Photos : posées droites, sans cadre */
 .tirage { margin: 0; }
@@ -460,7 +451,6 @@ html[data-fond-liste="colore"] .etagere li + li .etagere-cuvee { box-shadow: ins
   .etagere-cuvee:hover .etagere-bouteille, .etagere-cuvee:focus-visible .etagere-bouteille { transform: translateY(-16px); }
   .etagere-cuvee:hover .etagere-nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 }
-.etagere + .confirmer { margin-top: 12px; }
 
 /* Rangée : les bouteilles alignées, sans filet */
 html[data-etagere="rangee"] .etagere-cuvee { padding-top: 24px; }
@@ -511,7 +501,6 @@ html[data-etagere="grille"] .etagere li:hover { flex-grow: 1; }
 .annot-2 svg { right: 62%; top: -34px; transform: scaleX(-1); }
 .annot-3 { left: 16px; bottom: 9%; }
 .annot-3 svg { left: 62%; top: -40px; transform: scaleY(-1); }
-.fiche-etiquette { position: absolute; left: 16px; right: 16px; bottom: 10px; text-align: center; font: italic 400 14px/1.3 var(--titre); color: var(--encre); }
 
 .fiche-texte { padding-top: 6px; }
 .fiche-nom { font-size: calc(clamp(40px, 3.6vw, 56px) * var(--k-titre)); line-height: 1; }
@@ -528,16 +517,10 @@ html[data-etagere="grille"] .etagere li:hover { flex-grow: 1; }
 .accords b { font-style: normal; font-weight: 500; font-family: var(--texte); font-size: 15px; color: var(--encre-2); display: block; margin-bottom: 2px; }
 .fiche-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 28px; }
 
-/* Parcelles : deux lavis de cépage */
+/* Parcelles */
 .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
 .chiffre b { display: block; font: italic 500 calc(64px * var(--k-titre)) / .95 var(--titre); }
 .chiffre span { font: italic 400 calc(17px * var(--k-texte)) / 1.25 var(--titre); color: var(--encre-2); }
-.cepages { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
-.cepage { position: relative; min-height: 132px; padding: 30px 18px 20px; }
-.cepage::before { content: ''; position: absolute; inset: 0; background: var(--lavis); opacity: .55; -webkit-mask: url(tache-1.png) center / 100% 100% no-repeat; mask: url(tache-1.png) center / 100% 100% no-repeat; }
-.cepage > * { position: relative; }
-.cepage h3 { font: 500 24px/1.1 var(--titre); }
-.cepage p { font: italic 400 16px/1.35 var(--titre); color: var(--encre); margin-top: 4px; }
 .communes { list-style: none; padding: 0; margin: 10px 0 0; }
 .communes li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); }
 .communes b { font: 500 21px/1.2 var(--titre); }
@@ -558,7 +541,6 @@ html[data-etagere="grille"] .etagere li:hover { flex-grow: 1; }
 .coord dt { font: 500 14px/1.6 var(--texte); color: var(--encre-2); }
 .coord dd { margin: 0; font-variant-numeric: tabular-nums; }
 .coord a { color: var(--encre); }
-.confirmer { margin-top: 10px; font: italic 400 14.5px/1.35 var(--titre); color: var(--encre-3); }
 .retraits { list-style: none; padding: 0; margin: 8px 0 0; }
 .retraits li { padding: 8px 0; border-bottom: 1px solid var(--filet); }
 .retraits b { font: 500 19px/1.2 var(--titre); margin-right: 8px; }
@@ -736,8 +718,8 @@ body.is-large .reglages-ouvrir { right: auto; left: 20px; top: 84px; transition:
   .reperes .repere:not(.attendus) .repere-t, .reperes .etiquette { display: none; }
   .reperes .affichette { width: auto; padding: 12px 10px 7px; }
   .reperes .attendus { flex-direction: column; gap: 4px; text-align: center; transform: translate(-50%, -22px) scale(var(--inv)); transform-origin: 50% 22px; }
-  .reperes .affichette .affichette-titre, .reperes .affichette .affichette-tag { display: none; }
-  .reperes .affichette-mot { display: block; font: italic 500 16px/1.1 var(--titre); white-space: nowrap; }
+  .reperes .affichette .affichette-tag { display: none; }
+  .reperes .affichette .affichette-titre { font: italic 500 16px/1.1 var(--titre); }
   body.is-carte .zoom { display: flex; z-index: 45; bottom: 86px; right: 12px; }
 
   .barre-mobile {
@@ -789,13 +771,11 @@ body.is-large .reglages-ouvrir { right: auto; left: 20px; top: 84px; transition:
   .fiche-grappe { top: 236px; width: 104px; }
   .annot { position: relative; inset: auto; width: auto; text-align: left; font-size: calc(17px * var(--k-texte)); padding-left: 12px; box-shadow: inset 1px 0 0 rgba(46, 38, 32, .45); }
   .annot svg { display: none; }
-  .fiche-etiquette { position: static; text-align: left; }
   .chiffre b { font-size: 48px; }
   .actu.a-image { grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; }
   .actu-image { width: 96px; height: 96px; }
   .actu-bouteille img { height: 84px; }
   .reperes .direction { display: none; }
-  .cepages { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

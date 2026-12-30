@@ -49,7 +49,7 @@ sans View Transitions (retirées le 30/12, trop brusques).
 - `essais.js` = réglages d'apparence (polices, tailles, titre, monogramme, bouteilles et fond de leur
   liste, indications Verzy / Ambonnay) posés en variables CSS / `data-*` sur `<html>`.
 - `app.js` garde ceux qui changent le comportement : la carte en deux illustrations (`CARTES.a` / `CARTES.b`,
-  positions de chaque lieu, directions, basculées en direct), l'unique actualité punaisée, le mode de la carte
+  positions de chaque lieu, directions, basculées en direct), l'unique actualité punaisée (titre court, emplacement fixe `affichette` ; sous WordPress, `L.PUNAISE`), le mode de la carte
   (`data-carte-mode` : `couleur` = calque couleur + lieu ouvert intensifié par `accentuer()`, `devoiler` = taches
   puis `reveler()`).
 - Choix fixés le 29/12, sans réglage : fond des pages Ivoire (`--fond-page`), encadrés blancs avec ombre, points recouverts
@@ -85,7 +85,7 @@ Instantané du travail préparatoire, structure d'origine conservée pour que le
 
 ## À faire
 
-- WordPress : étapes 1 (installation) et 2 (thème à l'identique) faites le 30/12. Suite : actualités et cuvées modifiables (ACF), pages et
-  coordonnées, langues (Polylang), formulaire, mise en ligne chez Ionos.
+- WordPress : étapes 1 (installation), 2 (thème à l'identique), 3 (actualités et cuvées, ACF) et 4 (pages et coordonnées) faites le 30/12.
+  Suite : langues (Polylang), formulaire, mise en ligne chez Ionos. Le pressoir attend l'avis de la famille.
 - Performances faites le 30/12, accessibilité le 29/12 (détail et restes dans `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
-- Remplacer les contenus marqués `aConfirmer: true` dans `shared/data.js`.
+- Contenus à vérifier avec la famille : liste dans `TODO.md` (plus aucune mention « à confirmer » sur le site ni dans l'administration, 30/12).

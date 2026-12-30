@@ -8,6 +8,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // En toutes lettres : la famille peut ajouter ou retirer des cuvées.
+  const nombre = (n) => ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'][n] || String(n);
   const BASE = L.base || ''; // adresse des fichiers du site : vide ici, dossier du thème sous WordPress
   const ILL = L.shared + 'illustrations/';
   const reduit = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,12 +22,15 @@
 
   const LIEUX = [
     { id: 'maison', n: 1, nom: 'La maison', sous: 'depuis 1684' },
-    { id: 'pressoir', n: 2, nom: 'Le pressoir', sous: '1927', note: 'emplacement indicatif, à confirmer' },
-    { id: 'cuvees', n: 3, nom: 'Les cuvées', sous: 'nos cinq champagnes', note: 'emplacement indicatif, à confirmer' },
+    { id: 'pressoir', n: 2, nom: 'Le pressoir', sous: '1927' },
+    { id: 'cuvees', n: 3, nom: 'Les cuvées', sous: `nos ${nombre(L.CUVEES.length)} champagnes` },
     { id: 'parcelles', n: 4, nom: 'Les parcelles', sous: 'Chardonnay, Pinot Noir' },
     { id: 'venir', n: 5, nom: 'Venir au domaine', sous: '67, avenue de Champagne', attendus: true },
     { id: 'actualites', n: 0, nom: 'Les actualités', sous: 'les nouvelles du domaine' }
   ];
+
+  // Sous WordPress, la famille peut changer ces noms.
+  LIEUX.forEach((l) => Object.assign(l, (L.LIEUX || {})[l.id]));
 
   /* Deux illustrations de la carte, chacune dessinée d'après une photo aérienne ; on passe de l'une à l'autre
      dans le bandeau de réglages. Tout ce qui est posé sur la carte (lieux, affichette, fenêtre, forêt, taches
@@ -49,7 +54,7 @@
       // La ligne de bois en haut du dessin est la forêt de la Montagne de Reims (confirmé par le client).
       foret: { x: .63, y: .085 },
       fenetre: { x: .585, y: .565 },
-      affichettes: { medaille: { x: .72, y: .785 }, recrutement: { x: .19, y: .6 }, 'rene-louis': { x: .3, y: .21 } },
+      affichette: { x: .72, y: .785 },
       decor: [{ x: .55, y: .07, r: .16, forme: 2 }, { x: .85, y: .08, r: .12, forme: 3 }, { x: .24, y: .1, r: .15, forme: 1 }],
       directions: [
         { nom: 'Ambonnay', x: .5, y: .2, a: -125, fleche: 'avant' },
@@ -72,7 +77,7 @@
       // Sur la façade, la forêt n'est pas dans le cadre : la mention se pose sur l'horizon.
       foret: { x: .4, y: .285 },
       fenetre: { x: .395, y: .575 },
-      affichettes: { medaille: { x: .46, y: .86 }, recrutement: { x: .12, y: .43 }, 'rene-louis': { x: .62, y: .86 } },
+      affichette: { x: .46, y: .86 },
       decor: [{ x: .3, y: .35, r: .17, forme: 2 }, { x: .68, y: .33, r: .15, forme: 3 }, { x: .93, y: .4, r: .09, forme: 1 }],
       directions: [
         { nom: 'Ambonnay', x: .86, y: .325, a: -60, fleche: 'apres' },
@@ -121,7 +126,7 @@
   const lienMaps = (texte, classe = '') => `<a class="lien-maps ${classe}" href="${MAPS}" target="_blank" rel="noopener">${texte}<span class="aide"> (ouvrir dans Google Maps, nouvel onglet)</span></a>`;
 
   /* ---------- État ---------- */
-  const state = { page: null, sub: null, objet: 'Commande', cuveeForm: L.CUVEES[0].id, envoye: false };
+  const state = { page: null, sub: null, objet: 'Commande', cuveeForm: (L.CUVEES[0] || {}).id, envoye: false };
   const vus = new Set();
   try { (JSON.parse(localStorage.getItem('lejeune-vue-cavaliere-vus')) || []).forEach((v) => vus.add(v)); } catch (e) { /* stockage indisponible */ }
   // Anciennes adresses (avant le 15/11) : la cave est devenue les cuvées, le kiosque les actualités.
@@ -178,21 +183,22 @@
     return `<button class="repere${l.attendus ? ' attendus' : ''}" type="button" data-go="${l.id}" data-cote="${l.cote}"
       style="left:${l.x * 100}%;top:${l.y * 100}%" aria-label="${esc((l.n ? l.n + '. ' : '') + l.nom)}">
       <span class="repere-n leg-n-carte">${n}</span>
-      <span class="repere-t"><span class="repere-nom">${esc(l.nom)}</span><span class="repere-sous">${esc(l.sous)}</span>${l.note ? `<span class="repere-note">${esc(l.note)}</span>` : ''}</span>
+      <span class="repere-t"><span class="repere-nom">${esc(l.nom)}</span><span class="repere-sous">${esc(l.sous)}</span></span>
     </button>`;
   }
 
-  // Une seule actualité est punaisée sur la carte ; laquelle se choisit dans le bandeau de réglages.
-  const AFFICHETTES = [
-    { news: 'medaille', court: "Médaille d'Or", rot: '3deg', titre: "Médaille d'Or pour la Grande Réserve", tag: 'Paris, mars 2026', mot: "Médaille d'Or", go: 'cuvees/grande-reserve' },
-    { news: 'recrutement', court: 'Vendangeurs', rot: '-4deg', titre: 'Vendangeurs, nous recrutons', tag: 'pour les vendanges 2026', mot: 'Vendangeurs', go: 'actualites/recrutement' }
+  // Une seule actualité est punaisée sur la carte, en titre court, toujours au même endroit. Sous WordPress, c'est celle que
+  // la famille a cochée (L.PUNAISE, ou null) ; sinon elle se choisit dans le bandeau de réglages.
+  const AFFICHETTES = 'PUNAISE' in L ? [L.PUNAISE].filter(Boolean) : [
+    { news: 'medaille', titre: "Médaille d'Or", tag: 'Mars 2026' },
+    { news: 'recrutement', titre: 'Vendangeurs', tag: 'Août 2026' },
+    ...(L.enSaison() ? [{ news: 'rene-louis', titre: 'René Louis', tag: 'Octobre à décembre' }] : [])
   ];
-  if (L.enSaison()) AFFICHETTES.push({ news: 'rene-louis', court: 'René Louis', rot: '-2deg', titre: 'La René Louis est de retour', tag: "d'octobre à décembre", mot: 'René Louis', go: 'actualites/rene-louis' });
   let actuId = 'medaille';
-  if (window.REGLAGES) {
+  if (window.REGLAGES && !('PUNAISE' in L)) {
     REGLAGES.option({
       groupe: 'Carte', id: 'actu', titre: 'Actualité punaisée sur la carte', defaut: 'medaille',
-      choix: AFFICHETTES.map((a) => ({ v: a.news, label: a.court })),
+      choix: AFFICHETTES.map((a) => ({ v: a.news, label: a.titre })),
       appliquer: (v, auDemarrage) => { actuId = v; if (!auDemarrage) { rendreReperes(); etatReperes(); eviter(); } }
     });
   }
@@ -201,11 +207,11 @@
   function rendreReperes() {
     const c = carteCourante();
     const a = AFFICHETTES.find((x) => x.news === actuId) || AFFICHETTES[0];
-    const p = c.affichettes[a.news];
+    const p = c.affichette;
     $('#reperes').innerHTML = [
       `<span class="etiquette etiquette-grande" style="left:${pc(c.foret.x)};top:${pc(c.foret.y)}">Forêt de la Montagne de Reims</span>`,
-      `<button class="affichette" type="button" data-go="${a.go}" style="left:${pc(p.x)};top:${pc(p.y)};--rot:${a.rot}">
-         <span class="affichette-titre">${esc(a.titre)}</span><span class="affichette-tag">${esc(a.tag)}</span><span class="affichette-mot" aria-hidden="true">${esc(a.mot)}</span></button>`,
+      a ? `<button class="affichette" type="button" data-go="actualites/${esc(a.news)}" style="left:${pc(p.x)};top:${pc(p.y)};--rot:3deg">
+         <span class="affichette-titre">${esc(a.titre)}</span><span class="affichette-tag">${esc(a.tag)}</span></button>` : '',
       ...(c.directions || []).map((d) => {
         const f = `<span class="direction-fleche" style="--a:${d.a}deg">${FLECHE_DIR}</span>`;
         return `<span class="direction" style="left:${pc(d.x)};top:${pc(d.y)}">${d.fleche === 'avant' ? f : ''}<span>vers ${esc(d.nom)}</span>${d.fleche === 'avant' ? '' : f}</span>`;
@@ -597,8 +603,8 @@
       <section class="p-bloc vendanges">
         <img class="caisse" src="${ILL}caisse.webp" alt="" loading="lazy" decoding="async">
         <h3 class="p-sous">Les vendanges</h3>
-        <p class="p-texte">${esc(L.ACTUALITES.find((a) => a.id === 'recrutement').texte)}</p>
-        <button class="lien" type="button" data-go="actualites/recrutement">${FLECHE}Lire l'annonce dans les actualités</button>
+        <p class="p-texte">Coupeurs, porteurs, cuisiniers : chaque année, nous constituons nos équipes pour la récolte de septembre.</p>
+        <button class="lien" type="button" data-go="venir/vendanges">${FLECHE}Proposer votre aide aux vendanges</button>
       </section>
       ${pied()}`,
 
@@ -613,7 +619,6 @@
             ${c.distinction ? `<span class="aide">${esc(c.distinction)}</span><span class="etagere-medaille" aria-hidden="true"><b>Médaille d'Or</b>Paris 2026</span>` : ''}
           </button></li>`).join('')}
       </ul>
-      <p class="confirmer">Millésime 2019 : la bouteille montrée porte l'étiquette 2016, visuel provisoire.</p>
       ${pied()}`,
 
     parcelles: () => {
@@ -625,11 +630,6 @@
         <p class="chiffre"><b>2</b><span>cépages</span></p>
         <p class="chiffre"><b>3</b><span>communes</span></p>
       </div>
-      <div class="cepages">
-        <div class="cepage" style="--lavis:#C9C46F"><h3>Chardonnay</h3><p>Lavis doré, pour le raisin blanc.</p></div>
-        <div class="cepage" style="--lavis:#8E5A78"><h3>Pinot Noir</h3><p>Lavis violine, pour le raisin noir.</p></div>
-      </div>
-      <p class="a-recueillir"><b>Plan des 35 parcelles à fournir par la famille.</b> Les vignes dessinées sur la carte sont un décor, pas un relevé : leurs emplacements réels y seront hachurés aux deux lavis.</p>
       <section class="p-bloc">
         <h3 class="p-sous">Trois communes</h3>
         <ul class="communes">${M.communes.map((c) => `<li><b>${esc(c.nom)}</b><i>${esc(c.caractere)}</i><span>${esc(c.cru)}</span></li>`).join('')}</ul>
@@ -660,11 +660,9 @@
         <dt>Courriel</dt><dd><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></dd>
         <dt>Instagram</dt><dd>${esc(C.instagram)}</dd>
       </dl>
-      <p class="confirmer">Coordonnées reprises du site actuel, à confirmer par la famille.</p>
       <section class="p-bloc">
         <h3 class="p-sous">Points de retrait</h3>
         <ul class="retraits">${C.retraits.map((r) => `<li><b>${esc(r.lieu)}</b>${esc(r.detail)}</li>`).join('')}</ul>
-        <p class="confirmer">D'après le site actuel, à confirmer.</p>
       </section>
       <section class="p-bloc" id="ecrire">
         <h3 class="p-sous">Nous écrire</h3>
@@ -684,7 +682,7 @@
             : cuvee ? `<span class="actu-image actu-bouteille" style="--fond-teinte:${cuvee.teinte.fond}"><img src="${cuvee.bouteille}" alt="" loading="lazy" decoding="async"></span>` : '';
           return `<li class="actu${visuel ? ' a-image' : ''}" id="news-${a.id}">
           <div class="actu-corps">
-            <p class="actu-date">${esc(a.date)} · ${esc(a.tag.toLowerCase())}${a.aConfirmer ? ' · à confirmer' : ''}</p>
+            <p class="actu-date">${esc(a.date)} · ${esc(a.tag.toLowerCase())}</p>
             <h3 class="actu-titre">${esc(a.titre)}</h3>
             <p class="p-texte">${esc(a.texte)}</p>
             ${a.suite ? `<button class="lien" type="button" data-go="${a.suite[0]}">${FLECHE}${a.suite[1]}</button>` : ''}
@@ -721,7 +719,6 @@
         <p class="p-texte">Les textes, photographies et illustrations de ce site appartiennent à la SCEV Lejeune. Toute reproduction demande son accord écrit.</p>
         <p class="p-texte">Photographies : famille Lejeune. Illustrations : dessinées d'après des photographies du domaine. ${aCompleter('Crédits à confirmer.')}</p>
       </section>
-      <p class="confirmer">Page à faire relire par un professionnel avant la mise en ligne.</p>
       ${pied()}`;
     },
 
@@ -740,7 +737,6 @@
         <h3 class="p-sous">Mesure d'audience</h3>
         <p class="p-texte">${aCompleter('Selon l\'outil retenu (Matomo ou Google Analytics) : à compléter.')}</p>
       </section>
-      <p class="confirmer">Page à faire relire par un professionnel avant la mise en ligne.</p>
       ${pied()}`,
 
     cookies: () => `${entete(ANNEXES.cookies, 'Cookies')}
@@ -770,7 +766,6 @@
           <img class="fiche-bouteille" src="${c.bouteille}" alt="Bouteille de ${esc(c.name)}">
           <img class="fiche-grappe" src="${ILL}grappe-${c.dessin}.webp" alt="">
           ${c.tasting.map(([k, v], j) => `<p class="annot annot-${j + 1}"><b>${esc(k)}</b>${esc(v)}${fl}</p>`).join('')}
-          ${c.noteEtiquette ? `<p class="fiche-etiquette">${esc(c.noteEtiquette)}</p>` : ''}
         </div>
         <div class="fiche-texte">
           <h2 class="p-titre fiche-nom" tabindex="-1"><span class="aide">Les cuvées : </span>${esc(c.name)}</h2>
@@ -779,7 +774,6 @@
           <p class="p-texte">${esc(c.desc)}</p>
           <dl class="faits">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><span class="points" aria-hidden="true"></span><dd>${esc(v)}</dd></div>`).join('')}</dl>
           <p class="accords"><b>Accords</b>${esc(c.accords)}</p>
-          ${c.aConfirmer ? `<p class="a-confirmer"><b>À confirmer par la famille</b>${esc(c.aConfirmer)}</p>` : ''}
           <div class="fiche-actions">
             <button class="bouton bouton-pinot" type="button" data-go="venir/${c.id}">Commander cette cuvée</button>
           </div>
@@ -1146,7 +1140,7 @@
   }
   const chemin = (sens) => `<svg class="chemin" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path d="${sens ? 'M22 0C22 40 78 46 78 110' : 'M78 0C78 40 22 46 22 110'}"/></svg>`;
   const ETAPES = [
-    { id: 'cuvees', texte: 'Nos cinq champagnes, Premier Cru et Grand Cru, vieillis sur lattes de trois à six ans.', lien: 'Voir les cuvées' },
+    { id: 'cuvees', texte: `Nos ${nombre(L.CUVEES.length)} champagnes, Premier Cru et Grand Cru, vieillis sur lattes de trois à six ans.`, lien: 'Voir les cuvées' },
     { id: 'pressoir', texte: 'Le vieux pressoir de bois, et la photographie du pressoir Lejeune en 1927.', z: .26 },
     { id: 'parcelles', texte: L.MAISON.textes.vignoble, z: .42 },
     { id: 'actualites', texte: 'Médaille d\'Or pour la Grande Réserve, vendanges, cuvée de saison : les nouvelles du domaine.', z: .26 },

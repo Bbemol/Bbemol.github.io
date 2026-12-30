@@ -45,8 +45,7 @@
           "Fraîche et ronde, finale saline"
         ]
       ],
-      "accords": "À l'apéritif, avec des gougères ou des huîtres.",
-      "aConfirmer": "Le site actuel indique 85 % Chardonnay, 15 % Pinot Noir et deux à trois ans en cave : à confirmer par la famille."
+      "accords": "À l'apéritif, avec des gougères ou des huîtres."
     },
     {
       "id": "demi-sec",
@@ -140,8 +139,7 @@
           "Croquante et fruitée, finale fraîche"
         ]
       ],
-      "accords": "Saumon gravlax, cuisine asiatique, tarte aux fraises.",
-      "aConfirmer": "Le site actuel indique 55 % Pinot Noir, 35 % Chardonnay et 10 % de vin rouge d'Ambonnay : assemblage à confirmer par la famille."
+      "accords": "Saumon gravlax, cuisine asiatique, tarte aux fraises."
     },
     {
       "id": "grande-reserve",
@@ -154,7 +152,6 @@
         "lavis": "#C2AA5E"
       },
       "dessin": "grande-reserve",
-      "noteEtiquette": "Étiquette de la bouteille : Blanc de Blancs · Premier Cru, à confirmer par la famille.",
       "short": "La profondeur et la noblesse du Grand Cru.",
       "desc": "Issue de nos parcelles Grand Cru de Verzy et d'Ambonnay, cette cuvée bénéficie d'une longue maturation qui lui donne complexité et vinosité.",
       "facts": [
@@ -190,8 +187,7 @@
         ]
       ],
       "accords": "Volaille de Bresse, homard, risotto aux morilles.",
-      "distinction": "Médaille d'Or, Concours Général Agricole de Paris 2026",
-      "aConfirmer": "L'étiquette de la bouteille indique « Blanc de Blancs · Premier Cru » et le site actuel 100 % Chardonnay, 4 ans en cave : cru, assemblage et durée à confirmer par la famille."
+      "distinction": "Médaille d'Or, Concours Général Agricole de Paris 2026"
     },
     {
       "id": "millesime",
@@ -204,7 +200,6 @@
         "lavis": "#A86F33"
       },
       "dessin": "millesime",
-      "noteEtiquette": "Étiquette 2016 : visuel provisoire, photo du 2019 à fournir.",
       "short": "L'expression d'une seule année d'exception.",
       "desc": "Une cuvée produite seulement les grandes années. 2019 a donné des raisins d'une maturité rare, que nous avons laissés vieillir longuement en cave.",
       "facts": [
@@ -239,8 +234,7 @@
           "Riche et racée, grande persistance"
         ]
       ],
-      "accords": "Plats truffés, Comté 24 mois, Saint-Jacques snackées.",
-      "aConfirmer": "La bouteille montrée porte l'étiquette du millésime 2016 : photo du 2019 à fournir."
+      "accords": "Plats truffés, Comté 24 mois, Saint-Jacques snackées."
     }
   ],
   "RENE_LOUIS": {
@@ -251,7 +245,6 @@
       11,
       12
     ],
-    "aConfirmer": true,
     "short": "Chardonnay et Pinot Noir à parts égales, en hommage à nos grands-pères René Lejeune et Louis Billiot.",
     "photo": "shared/photos/bouteilles-rene-louis-exterieur.jpg",
     "photoSalon": "shared/photos/degustation-rene-louis-salon.jpg"
@@ -307,7 +300,6 @@
       "date": "Octobre à décembre",
       "titre": "La René Louis est de retour",
       "cuvee": "rene-louis",
-      "aConfirmer": true,
       "texte": "Notre cuvée d'hommage aux grands-pères, Chardonnay et Pinot Noir à parts égales, n'est proposée qu'en fin d'année.",
       "image": {
         "src": "shared/photos/bouteilles-rene-louis-exterieur.jpg",
@@ -395,7 +387,6 @@
     "portable": "06 72 42 52 17",
     "email": "champagne.lejeunepf@orange.fr",
     "instagram": "@champagnelejeune",
-    "aConfirmer": true,
     "retraits": [
       {
         "lieu": "Reims",

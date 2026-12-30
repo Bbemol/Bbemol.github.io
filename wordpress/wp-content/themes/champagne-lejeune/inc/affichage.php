@@ -37,6 +37,33 @@ function lejeune_photo( string $nom, string $alt, string $legende, string $ratio
 	?><figure class="tirage" style="--ratio:<?php echo esc_attr( $ratio ); ?>"><img src="<?php echo esc_url( lejeune_photo_url( $nom ) ); ?>" srcset="<?php echo lejeune_photo_tailles( $nom ); // phpcs:ignore -- déjà protégé ?>" sizes="auto, (max-width: 900px) 92vw, 560px" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async"><figcaption><?php lejeune_e( $legende ); ?></figcaption></figure><?php
 }
 
+/** Une photo choisie dans l'administration, avec sa légende. Rien si elle a été retirée. */
+function lejeune_photo_media( string $id, string $legende, string $ratio ): void {
+	$image = wp_get_attachment_image( (int) $id, 'medium_large', false, array( 'sizes' => 'auto, (max-width: 900px) 92vw, 560px', 'loading' => 'lazy', 'decoding' => 'async', 'class' => '' ) );
+	if ( $image ) {
+		echo '<figure class="tirage" style="--ratio:' . esc_attr( $ratio ) . '">' . $image . ( $legende ? '<figcaption>' . esc_html( $legende ) . '</figcaption>' : '' ) . '</figure>'; // phpcs:ignore
+	}
+}
+
+/**
+ * Texte mis en forme des pages légales : chaque titre ouvre une rubrique, aux styles du site.
+ * Un passage surligné (<mark>) devient un emplacement « à compléter ».
+ */
+function lejeune_texte_riche( string $html ): void {
+	$html = wp_kses( wpautop( $html ), array( 'h3' => array(), 'p' => array(), 'br' => array(), 'strong' => array(), 'em' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'mark' => array(), 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) );
+	$html = strtr( $html, array( '<h3>' => '<h3 class="p-sous">', '<p>' => '<p class="p-texte">', '<mark>' => '<span class="a-completer">', '</mark>' => '</span>' ) );
+	foreach ( preg_split( '/(?=<h3 )/', $html, -1, PREG_SPLIT_NO_EMPTY ) as $rubrique ) {
+		if ( trim( $rubrique ) ) {
+			echo '<section class="p-bloc legal">' . $rubrique . '</section>'; // phpcs:ignore -- filtré ci-dessus
+		}
+	}
+}
+
+/** Une information légale, ou son emplacement surligné tant qu'elle manque. */
+function lejeune_ou_a_completer( string $texte, string $manque ): void {
+	$texte ? lejeune_e( $texte ) : lejeune_a_completer( $manque );
+}
+
 /** En-tête d'une page : numéro sur la carte (0 = punaise des actualités, null = page légale) et titre. */
 function lejeune_entete( ?int $numero, string $titre ): void {
 	?><header class="p-entete"><?php if ( null !== $numero ) : ?><span class="leg-n"><?php echo $numero ? $numero : LEJEUNE_PUNAISE; // phpcs:ignore ?></span><?php endif; ?><h2 class="p-titre" tabindex="-1"><?php lejeune_e( $titre ); ?></h2></header><?php

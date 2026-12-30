@@ -1,6 +1,6 @@
 'use strict';
 /* Contenu commun aux cinq concepts. Faits repris de js/app.js (fiches cuvées) et de PRODUCT.md.
-   Ce qui vient du site actuel (2019) et reste à confirmer porte `aConfirmer: true`.
+   Points à vérifier avec la famille : TODO.md.
    Chemins relatifs à la racine du site (index.html). */
 (() => {
   const S = 'shared/';
@@ -8,8 +8,6 @@
   // Versions allégées (outils/images-web.py) d'une photo, à partir de son nom ou de son adresse .jpg.
   const photoSet = (p) => { const n = p.split('/').pop().replace('.jpg', ''); return [600, 900, 1200].map((w) => `${S}photos/web/${n}-${w}.webp ${w}w`).join(', '); };
 
-  // `aConfirmer` : désaccord visible entre la fiche, l'étiquette et le site actuel ; à afficher discrètement
-  // dans la fiche (le visiteur doit le voir), tant que la famille n'a pas tranché.
   // `teinte` : `fond` = la colonne du nuancier (concept 4), `lavis` = l'aquarelle de la fiche ; `dessin` = feuille et grappe.
   const CUVEES = [
     { id: 'brut-reserve', name: 'Brut Réserve', cru: 'Premier Cru', mots: 'Vif & floral',
@@ -19,8 +17,7 @@
       desc: "Notre cuvée emblématique. Un assemblage équilibré de Chardonnay et de Pinot Noir issus de nos parcelles Premier Cru, patiemment élevé en cave pour révéler finesse et fraîcheur.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Brut'], ['Vieillissement', '3 ans sur lattes'], ['Service', '8 – 10 °C']],
       tasting: [['Œil', 'Or pâle, bulles fines et persistantes'], ['Nez', 'Fleurs blanches, agrumes, brioche légère'], ['Bouche', 'Fraîche et ronde, finale saline']],
-      accords: "À l'apéritif, avec des gougères ou des huîtres.",
-      aConfirmer: "Le site actuel indique 85 % Chardonnay, 15 % Pinot Noir et deux à trois ans en cave : à confirmer par la famille." },
+      accords: "À l'apéritif, avec des gougères ou des huîtres." },
     { id: 'demi-sec', name: 'Demi-Sec Réserve', cru: 'Premier Cru', mots: 'Rond & gourmand',
       bouteille: S + 'bouteilles/demi-sec.webp',
       teinte: { fond: '#EAC283', lavis: '#C99236' }, dessin: 'demi-sec',
@@ -36,35 +33,30 @@
       desc: "Un rosé d'assemblage délicat, où le Pinot Noir de nos coteaux apporte couleur et fruit. Toute l'élégance d'une fin d'après-midi d'été.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Brut'], ['Vieillissement', '3 ans sur lattes'], ['Service', '8 – 10 °C']],
       tasting: [['Œil', 'Rose saumoné, reflets cuivrés'], ['Nez', 'Fraise des bois, groseille, framboise'], ['Bouche', 'Croquante et fruitée, finale fraîche']],
-      accords: 'Saumon gravlax, cuisine asiatique, tarte aux fraises.',
-      aConfirmer: "Le site actuel indique 55 % Pinot Noir, 35 % Chardonnay et 10 % de vin rouge d'Ambonnay : assemblage à confirmer par la famille." },
+      accords: 'Saumon gravlax, cuisine asiatique, tarte aux fraises.' },
     { id: 'grande-reserve', name: 'Brut Grande Réserve', cru: 'Grand Cru', mots: 'Ample & ciselé',
       bouteille: S + 'bouteilles/grande-reserve.webp',
       teinte: { fond: '#EFE6C8', lavis: '#C2AA5E' }, dessin: 'grande-reserve',
-      noteEtiquette: 'Étiquette de la bouteille : Blanc de Blancs · Premier Cru, à confirmer par la famille.',
       // L'étiquette du détourage indique « Blanc de Blancs · Premier Cru » : à arbitrer avec la famille.
       short: 'La profondeur et la noblesse du Grand Cru.',
       desc: "Issue de nos parcelles Grand Cru de Verzy et d'Ambonnay, cette cuvée bénéficie d'une longue maturation qui lui donne complexité et vinosité.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Brut'], ['Vieillissement', '5 ans sur lattes'], ['Service', '10 – 12 °C']],
       tasting: [['Œil', 'Or lumineux, cordon fin'], ['Nez', 'Fruits secs, pain grillé, notes beurrées'], ['Bouche', 'Structurée et ample, longue finale']],
       accords: 'Volaille de Bresse, homard, risotto aux morilles.',
-      distinction: "Médaille d'Or, Concours Général Agricole de Paris 2026",
-      aConfirmer: "L'étiquette de la bouteille indique « Blanc de Blancs · Premier Cru » et le site actuel 100 % Chardonnay, 4 ans en cave : cru, assemblage et durée à confirmer par la famille." },
+      distinction: "Médaille d'Or, Concours Général Agricole de Paris 2026" },
     { id: 'millesime', name: 'Millésime 2019', cru: 'Grand Cru · Millésimé', mots: 'Riche & racé',
       bouteille: S + 'bouteilles/millesime.webp',
       teinte: { fond: '#D9B07A', lavis: '#A86F33' }, dessin: 'millesime',
-      noteEtiquette: 'Étiquette 2016 : visuel provisoire, photo du 2019 à fournir.', // étiquette 2016 sur le détourage : à remplacer
       short: "L'expression d'une seule année d'exception.",
       desc: "Une cuvée produite seulement les grandes années. 2019 a donné des raisins d'une maturité rare, que nous avons laissés vieillir longuement en cave.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Année', '2019'], ['Vieillissement', '6 ans sur lattes'], ['Service', '10 – 12 °C']],
       tasting: [['Œil', 'Or profond, bulles très fines'], ['Nez', 'Fruits jaunes, épices douces, moka'], ['Bouche', 'Riche et racée, grande persistance']],
-      accords: 'Plats truffés, Comté 24 mois, Saint-Jacques snackées.',
-      aConfirmer: "La bouteille montrée porte l'étiquette du millésime 2016 : photo du 2019 à fournir." }
+      accords: 'Plats truffés, Comté 24 mois, Saint-Jacques snackées.' }
   ];
 
   // Cuvée de saison, d'après le site actuel (à confirmer) : vendue d'octobre à décembre.
   const RENE_LOUIS = {
-    id: 'rene-louis', name: 'René Louis', saison: [10, 11, 12], aConfirmer: true,
+    id: 'rene-louis', name: 'René Louis', saison: [10, 11, 12],
     short: 'Chardonnay et Pinot Noir à parts égales, en hommage à nos grands-pères René Lejeune et Louis Billiot.',
     photo: photo('bouteilles-rene-louis-exterieur'),
     photoSalon: photo('degustation-rene-louis-salon')
@@ -83,7 +75,7 @@
       suite: ['parcelles', 'Voir les parcelles'],
       texte: 'Le raisin est à maturité : la récolte démarre sur nos trois communes.',
       image: { src: photo('vendanges-raisins-noirs-caisses'), alt: 'Des caisses remplies de raisins noirs, vues du dessus.' } },
-    { id: 'rene-louis', tag: 'De saison', date: 'Octobre à décembre', titre: 'La René Louis est de retour', cuvee: 'rene-louis', aConfirmer: true,
+    { id: 'rene-louis', tag: 'De saison', date: 'Octobre à décembre', titre: 'La René Louis est de retour', cuvee: 'rene-louis',
       texte: "Notre cuvée d'hommage aux grands-pères, Chardonnay et Pinot Noir à parts égales, n'est proposée qu'en fin d'année.",
       image: { src: photo('bouteilles-rene-louis-exterieur'), alt: 'Une bouteille de René Louis, dehors, sur un fond flou.' } }
   ];
@@ -121,7 +113,7 @@
     raison: 'Champagne Lejeune Père & Fils', mention: 'Propriétaires-Récoltants',
     adresse: ['67, avenue de Champagne', '51380 Villers-Marmery'],
     tel: '03 26 97 93 98', portable: '06 72 42 52 17', email: 'champagne.lejeunepf@orange.fr',
-    instagram: '@champagnelejeune', aConfirmer: true,
+    instagram: '@champagnelejeune',
     retraits: [
       { lieu: 'Reims', detail: 'retrait chez Arnaud Lejeune' },
       { lieu: 'Bretagne', detail: "dépôt dans le secteur d'Auray et Crach (56)" }

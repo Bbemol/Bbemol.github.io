@@ -6,6 +6,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require __DIR__ . '/inc/types.php';
+require __DIR__ . '/inc/champs.php';
+require __DIR__ . '/inc/champs-pages.php';
 require __DIR__ . '/inc/contenu.php';
 require __DIR__ . '/inc/affichage.php';
 

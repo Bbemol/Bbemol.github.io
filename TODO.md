@@ -19,7 +19,7 @@ Source entre crochets : [14/11] `retours-client.md`, [15/11] `retours-iteration-
 
 ## Corrections proposées par le contrôle impeccable (à trancher) [16/11]
 
-- [ ] Notes « à confirmer » visibles du public (pressoir, cuvées, « Venir », fiche Grande Réserve Grand Cru / Premier Cru) : les masquer derrière un réglage « Notes de travail ».
+- [x] Notes « à confirmer » visibles du public. → supprimées du site et de l'administration le 30/12 ; les points à vérifier sont listés ci-dessous.
 - [ ] Passer le favicon B par défaut (A en repli).
 - [ ] Numéroter le point rouge « Venir » sur la carte, ou le sortir de la liste numérotée de la légende.
 - [ ] Police du titre « Lejeune » : revenir à Alegreya, ou inscrire Playfair dans le contrat de direction.
@@ -30,6 +30,25 @@ Source entre crochets : [14/11] `retours-client.md`, [15/11] `retours-iteration-
 - [ ] Fournir les images des actualités (facultatives). [15/11]
 - [ ] Obtenir les logos HVE, Vignerons Indépendants et Viticulture Durable en Champagne en vectoriel, avec leurs chartes d'usage. [15/11]
 - [ ] Confirmer la liste des langues : français, anglais, chinois simplifié, japonais (chinois traditionnel probablement inutile). [15/11]
+
+### Rappels à la famille
+
+- [ ] Envoyer la photo de la bouteille du Millésime 2019 : celle du site porte l'étiquette 2016. [30/12]
+
+### Questions à poser à la famille
+
+- [ ] Garde-t-on la page « Le pressoir » ? Sinon, la photo de 1927 irait dans « La maison » et le bloc des vendanges dans une autre page. [30/12]
+- [ ] Si on la garde : que veut-on y raconter, et le pressoir de 1927 sert-il encore ? « 1927 », sous son nom dans la légende, est la date de la photo d'archive, pas celle du bâtiment : à remplacer. [30/12]
+- [ ] La René Louis devient-elle une vraie cuvée, affichée d'octobre à décembre ? En attendant, une actualité. [30/12]
+
+### Points à vérifier (ancienne mention « à confirmer » du site)
+
+- [ ] Brut Réserve : le site actuel indique 85 % Chardonnay, 15 % Pinot Noir et deux à trois ans en cave (fiche : 3 ans sur lattes).
+- [ ] Brut Rosé : le site actuel indique 55 % Pinot Noir, 35 % Chardonnay et 10 % de vin rouge d'Ambonnay.
+- [ ] Grande Réserve : l'étiquette indique « Blanc de Blancs · Premier Cru », le site actuel 100 % Chardonnay et 4 ans en cave (fiche : Grand Cru, Chardonnay et Pinot Noir, 5 ans).
+- [ ] René Louis : assemblage à parts égales et vente d'octobre à décembre.
+- [ ] Coordonnées, Instagram et points de retrait (Reims, Bretagne), repris du site actuel.
+- [ ] Emplacements du pressoir et des cuvées sur la carte.
 
 ## Légal et mesure d'audience
 
@@ -51,7 +70,7 @@ Source entre crochets : [14/11] `retours-client.md`, [15/11] `retours-iteration-
 
 - [x] 1. Installation locale (Docker, `make wp`).
 - [x] 2. Thème à l'identique du site statique, textes écrits par le serveur.
-- [ ] 3. Actualités puis cuvées modifiables (ajout et retrait, dessins au choix parmi les existants).
-- [ ] 4. Pages et coordonnées modifiables.
+- [x] 3. Actualités puis cuvées modifiables (ajout et retrait, dessins au choix parmi les existants).
+- [x] 4. Pages et coordonnées modifiables, pages légales comprises (sauf « Le pressoir », en attente de la famille).
 - [ ] 5. Langues : Polylang, traductions proposées puis relues par la famille ; actualités non traduites masquées.
 - [ ] 6. Formulaire de contact, puis mise en ligne chez Ionos (accès SFTP à retrouver).

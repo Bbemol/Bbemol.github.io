@@ -51,6 +51,9 @@ def taches():
     dessins.update({f'grappe-{c}': 400 for c in CUVEES})
     for nom, w in dessins.items():
         yield ILL / f'{nom}.png', ILL / f'{nom}.webp', w, 82, 32
+    # Dessins par défaut d'une nouvelle cuvée : la feuille et la grappe d'origine, dorées.
+    for nom, w in (('feuille', 640), ('grappe', 400)):
+        yield ILL / f'{nom}.png', ILL / f'{nom}-nature.webp', w, 82, 32
 
 
 if __name__ == '__main__':

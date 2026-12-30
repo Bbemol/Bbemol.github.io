@@ -24,6 +24,9 @@ if ! wp core is-installed 2>/dev/null; then
   wp rewrite structure '/%postname%/'
 fi
 wp theme is-active champagne-lejeune || wp theme activate champagne-lejeune
+wp plugin is-active advanced-custom-fields || wp plugin install advanced-custom-fields --activate
+# Première fois : reprend les cuvées et les actualités du site statique (ne modifie jamais un contenu existant).
+wp eval-file wp-content/themes/champagne-lejeune/donnees/importer.php
 SCRIPT
 
 echo "Site : http://localhost:8082  ·  Admin : http://localhost:8082/wp-admin (admin / admin)"
