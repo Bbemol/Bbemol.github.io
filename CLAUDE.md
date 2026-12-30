@@ -31,7 +31,9 @@ python3 serveur.py        # http://localhost:8001, sans cache navigateur
   favicon dans `docs/favicon/`, à comparer avec `comparer.html`), `configuration.md` (configuration par défaut), `ETUDE-DE-CAS.md` (résumé du
   processus de création : besoin, brief, inspirations, concepts, retours client).
 - `PRODUCT.md` — contexte produit. Contrats de direction (Impeccable) dans `.impeccable/surfaces/`.
-- `wordpress/` — reste de l'essai WordPress (appartient à root, non déplacé ; à supprimer avec `sudo`).
+- `wordpress/` — WordPress local (`make wp`, http://localhost:8082) et son thème sur mesure ; voir `wordpress/README.md`. La racine reste
+  la source du design : après un changement de CSS, JS ou données, `make theme`. Un changement de texte ou de structure dans
+  `index.html`, `PAGES` ou `fiche()` est à reporter dans `front-page.php` ou `pages/*.php`.
 
 ## Fonctionnement
 
@@ -83,5 +85,7 @@ Instantané du travail préparatoire, structure d'origine conservée pour que le
 
 ## À faire
 
+- WordPress : étapes 1 (installation) et 2 (thème à l'identique) faites le 30/12. Suite : actualités et cuvées modifiables (ACF), pages et
+  coordonnées, langues (Polylang), formulaire, mise en ligne chez Ionos.
 - Performances faites le 30/12, accessibilité le 29/12 (détail et restes dans `docs/retours-iteration-15-11.md`) ; points en suspens dans la section « Points ouverts » du même document.
 - Remplacer les contenus marqués `aConfirmer: true` dans `shared/data.js`.

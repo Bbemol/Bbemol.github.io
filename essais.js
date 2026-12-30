@@ -77,7 +77,7 @@
   R.option({
     groupe: 'Titre et logo', id: 'favicon', titre: 'Favicon', defaut: 'a',
     choix: [{ v: 'a', label: 'A. Le L seul' }, { v: 'b', label: 'B. Sur un lavis' }, { v: 'c', label: 'C. Sur rouge pinot' }],
-    appliquer: (v) => { const l = document.querySelector('link[rel="icon"]'); if (l && FAVICONS[v]) l.href = FAVICONS[v]; }
+    appliquer: (v) => { const l = document.querySelector('link[rel="icon"]'); if (l && FAVICONS[v]) l.href = ((window.LEJEUNE || {}).base || '') + FAVICONS[v]; }
   });
 
   /* ---------- Typographie ---------- */

@@ -10,9 +10,11 @@
 
   // `aConfirmer` : désaccord visible entre la fiche, l'étiquette et le site actuel ; à afficher discrètement
   // dans la fiche (le visiteur doit le voir), tant que la famille n'a pas tranché.
+  // `teinte` : `fond` = la colonne du nuancier (concept 4), `lavis` = l'aquarelle de la fiche ; `dessin` = feuille et grappe.
   const CUVEES = [
     { id: 'brut-reserve', name: 'Brut Réserve', cru: 'Premier Cru', mots: 'Vif & floral',
       bouteille: S + 'bouteilles/brut-reserve.webp',
+      teinte: { fond: '#E4D3A6', lavis: '#B8963F' }, dessin: 'brut-reserve',
       short: 'Vif et floral, la signature de la maison.',
       desc: "Notre cuvée emblématique. Un assemblage équilibré de Chardonnay et de Pinot Noir issus de nos parcelles Premier Cru, patiemment élevé en cave pour révéler finesse et fraîcheur.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Brut'], ['Vieillissement', '3 ans sur lattes'], ['Service', '8 – 10 °C']],
@@ -21,6 +23,7 @@
       aConfirmer: "Le site actuel indique 85 % Chardonnay, 15 % Pinot Noir et deux à trois ans en cave : à confirmer par la famille." },
     { id: 'demi-sec', name: 'Demi-Sec Réserve', cru: 'Premier Cru', mots: 'Rond & gourmand',
       bouteille: S + 'bouteilles/demi-sec.webp',
+      teinte: { fond: '#EAC283', lavis: '#C99236' }, dessin: 'demi-sec',
       short: 'Tout en rondeur et en gourmandise.',
       desc: "Une bulle douce et soyeuse, pensée pour les moments gourmands. Le même assemblage que notre Brut Réserve, avec un dosage plus généreux.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Demi-sec'], ['Vieillissement', '3 ans sur lattes'], ['Service', '6 – 8 °C']],
@@ -28,6 +31,7 @@
       accords: 'Foie gras, tarte aux fruits, desserts peu sucrés.' },
     { id: 'rose', name: 'Brut Rosé', cru: 'Premier Cru', mots: 'Croquant & fruité',
       bouteille: S + 'bouteilles/rose.webp',
+      teinte: { fond: '#F0CFC2', lavis: '#D4806E' }, dessin: 'rose',
       short: 'Fruits rouges et robe lumineuse.',
       desc: "Un rosé d'assemblage délicat, où le Pinot Noir de nos coteaux apporte couleur et fruit. Toute l'élégance d'une fin d'après-midi d'été.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Dosage', 'Brut'], ['Vieillissement', '3 ans sur lattes'], ['Service', '8 – 10 °C']],
@@ -36,6 +40,8 @@
       aConfirmer: "Le site actuel indique 55 % Pinot Noir, 35 % Chardonnay et 10 % de vin rouge d'Ambonnay : assemblage à confirmer par la famille." },
     { id: 'grande-reserve', name: 'Brut Grande Réserve', cru: 'Grand Cru', mots: 'Ample & ciselé',
       bouteille: S + 'bouteilles/grande-reserve.webp',
+      teinte: { fond: '#EFE6C8', lavis: '#C2AA5E' }, dessin: 'grande-reserve',
+      noteEtiquette: 'Étiquette de la bouteille : Blanc de Blancs · Premier Cru, à confirmer par la famille.',
       // L'étiquette du détourage indique « Blanc de Blancs · Premier Cru » : à arbitrer avec la famille.
       short: 'La profondeur et la noblesse du Grand Cru.',
       desc: "Issue de nos parcelles Grand Cru de Verzy et d'Ambonnay, cette cuvée bénéficie d'une longue maturation qui lui donne complexité et vinosité.",
@@ -45,7 +51,9 @@
       distinction: "Médaille d'Or, Concours Général Agricole de Paris 2026",
       aConfirmer: "L'étiquette de la bouteille indique « Blanc de Blancs · Premier Cru » et le site actuel 100 % Chardonnay, 4 ans en cave : cru, assemblage et durée à confirmer par la famille." },
     { id: 'millesime', name: 'Millésime 2019', cru: 'Grand Cru · Millésimé', mots: 'Riche & racé',
-      bouteille: S + 'bouteilles/millesime.webp', // étiquette 2016 sur le détourage : à remplacer
+      bouteille: S + 'bouteilles/millesime.webp',
+      teinte: { fond: '#D9B07A', lavis: '#A86F33' }, dessin: 'millesime',
+      noteEtiquette: 'Étiquette 2016 : visuel provisoire, photo du 2019 à fournir.', // étiquette 2016 sur le détourage : à remplacer
       short: "L'expression d'une seule année d'exception.",
       desc: "Une cuvée produite seulement les grandes années. 2019 a donné des raisins d'une maturité rare, que nous avons laissés vieillir longuement en cave.",
       facts: [['Assemblage', 'Chardonnay & Pinot Noir'], ['Année', '2019'], ['Vieillissement', '6 ans sur lattes'], ['Service', '10 – 12 °C']],
@@ -65,11 +73,14 @@
 
   const ACTUALITES = [
     { id: 'medaille', tag: 'Distinction', date: 'Mars 2026', titre: "Médaille d'Or à Paris", cuvee: 'grande-reserve',
+      suite: ['cuvees/grande-reserve', 'Voir la Grande Réserve'],
       texte: 'Notre Brut Grande Réserve a été distingué au Concours Général Agricole de Paris.' },
     { id: 'recrutement', tag: 'Recrutement', date: 'Août 2026', titre: 'Vendanges 2026\u00a0: nous recrutons', lieu: 'vendanges',
+      suite: ['venir/vendanges', 'Proposer votre aide aux vendanges'],
       texte: 'Coupeurs, porteurs, cuisiniers : nous constituons nos équipes pour la récolte de septembre.',
       image: { src: photo('equipe-vendangeurs-bras-leves'), alt: "L'équipe des vendangeurs, bras levés, dans la cour du domaine." } },
     { id: 'vendanges', tag: 'Au domaine', date: 'Sept. 2025', titre: 'Les vendanges ont commencé', lieu: 'vendanges',
+      suite: ['parcelles', 'Voir les parcelles'],
       texte: 'Le raisin est à maturité : la récolte démarre sur nos trois communes.',
       image: { src: photo('vendanges-raisins-noirs-caisses'), alt: 'Des caisses remplies de raisins noirs, vues du dessus.' } },
     { id: 'rene-louis', tag: 'De saison', date: 'Octobre à décembre', titre: 'La René Louis est de retour', cuvee: 'rene-louis', aConfirmer: true,

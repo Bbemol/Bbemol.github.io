@@ -8,6 +8,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const BASE = L.base || ''; // adresse des fichiers du site : vide ici, dossier du thème sous WordPress
   const ILL = L.shared + 'illustrations/';
   const reduit = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileQ = matchMedia('(max-width: 900px)');
@@ -111,15 +112,6 @@
   const lieu = (id) => LIEUX.find((l) => l.id === id);
   const ORDRE = ['maison', 'pressoir', 'cuvees', 'parcelles', 'venir', 'actualites'];
 
-  /* Teintes des cuvées : `fond` = la colonne du nuancier (concept 4), `lavis` = l'aquarelle de la fiche. */
-  const TEINTES = {
-    'brut-reserve': { fond: '#E4D3A6', lavis: '#B8963F' },
-    'demi-sec': { fond: '#EAC283', lavis: '#C99236' },
-    rose: { fond: '#F0CFC2', lavis: '#D4806E' },
-    'grande-reserve': { fond: '#EFE6C8', lavis: '#C2AA5E' },
-    millesime: { fond: '#D9B07A', lavis: '#A86F33' }
-  };
-
   const ICONE_PUNAISE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7.5" r="4.5"/><path d="M10 12v6"/></svg>';
   const FLECHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
   const FLECHE_G = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
@@ -150,8 +142,8 @@
     carte.style.width = MAP_W + 'px';
     carte.style.height = MAP_H + 'px';
     trait.alt = c.alt;
-    trait.srcset = `${c.trait}-1600.webp 1600w, ${c.trait}-2400.webp 2400w, ${c.trait}.webp 3200w`;
-    trait.src = `${c.trait}-1600.webp`;
+    trait.srcset = `${BASE}${c.trait}-1600.webp 1600w, ${BASE}${c.trait}-2400.webp 2400w, ${BASE}${c.trait}.webp 3200w`;
+    trait.src = `${BASE}${c.trait}-1600.webp`;
   }
 
   // Le calque couleur suit la définition du calque trait (1600, 2400 ou 3200 selon l'écran).
@@ -159,7 +151,7 @@
     const c = carteCourante();
     const lu = (trait.currentSrc || '').match(/-(1600|2400)\.webp/);
     const def = estMobile() ? 1600 : lu ? +lu[1] : trait.currentSrc || devicePixelRatio > 1 ? 3200 : 2400;
-    carte.style.setProperty('--trait', `url(${c.trait}${def === 3200 ? '' : '-' + def}.webp)`);
+    carte.style.setProperty('--trait', `url(${BASE}${c.trait}${def === 3200 ? '' : '-' + def}.webp)`);
     carte.style.setProperty('--couleur', `url(${ILL}${c.couleur}-${def}.webp)`);
   }
   trait.addEventListener('load', calquesSources);
@@ -263,7 +255,7 @@
     const left = t.x * MAP_W - R, top = t.y * MAP_H - R;
     const el = document.createElement('div');
     el.className = 'tache';
-    el.style.cssText = `left:${left}px;top:${top}px;width:${2 * R}px;height:${2 * R}px;--forme:url(tache-${t.forme}.png)`;
+    el.style.cssText = `left:${left}px;top:${top}px;width:${2 * R}px;height:${2 * R}px;--forme:url(${BASE}tache-${t.forme}.png)`;
     const pos = `background-size:${MAP_W}px ${MAP_H}px;background-position:${-left}px ${-top}px`;
     el.innerHTML = `<i class="tache-encre" style="${pos}"></i><i class="tache-couleur" style="${pos}"></i>`;
     lavis.appendChild(el);
@@ -614,7 +606,7 @@
     cuvees: () => `${entete(lieu('cuvees'), 'Les cuvées')}
       <p class="p-chapo">Cinq champagnes de nos vignes, Premier Cru et Grand Cru, vieillis sur lattes de trois à six ans.</p>
       <ul class="etagere">
-        ${L.CUVEES.map((c) => `<li style="--fond-teinte:${TEINTES[c.id].fond}">
+        ${L.CUVEES.map((c) => `<li style="--fond-teinte:${c.teinte.fond}">
           <button class="etagere-cuvee" type="button" data-go="cuvees/${c.id}">
             <span class="etagere-scene"><img class="etagere-bouteille" src="${c.bouteille}" alt=""></span>
             <span class="etagere-texte"><span class="etagere-nom">${esc(c.name)}</span><span class="etagere-mots">${esc(c.mots)}</span><span class="etagere-cru">${esc(c.cru)}</span></span>
@@ -682,11 +674,6 @@
     },
 
     actualites: () => {
-      const SUITE = {
-        medaille: ['cuvees/grande-reserve', 'Voir la Grande Réserve'],
-        recrutement: ['venir/vendanges', 'Proposer votre aide aux vendanges'],
-        vendanges: ['parcelles', 'Voir les parcelles']
-      };
       return `${entete(lieu('actualites'), 'Les actualités')}
       <p class="p-chapo">Les nouvelles du domaine : distinctions, vendanges, cuvée de saison.</p>
       <ol class="actus">
@@ -694,13 +681,13 @@
           const cuvee = L.CUVEES.find((c) => c.id === a.cuvee);
           const visuel = a.image
             ? `<img class="actu-image" src="${a.image.src}" srcset="${L.photoSet(a.image.src)}" sizes="200px" alt="${esc(a.image.alt)}" loading="lazy" decoding="async">`
-            : cuvee ? `<span class="actu-image actu-bouteille" style="--fond-teinte:${TEINTES[cuvee.id].fond}"><img src="${cuvee.bouteille}" alt="" loading="lazy" decoding="async"></span>` : '';
+            : cuvee ? `<span class="actu-image actu-bouteille" style="--fond-teinte:${cuvee.teinte.fond}"><img src="${cuvee.bouteille}" alt="" loading="lazy" decoding="async"></span>` : '';
           return `<li class="actu${visuel ? ' a-image' : ''}" id="news-${a.id}">
           <div class="actu-corps">
             <p class="actu-date">${esc(a.date)} · ${esc(a.tag.toLowerCase())}${a.aConfirmer ? ' · à confirmer' : ''}</p>
             <h3 class="actu-titre">${esc(a.titre)}</h3>
             <p class="p-texte">${esc(a.texte)}</p>
-            ${SUITE[a.id] ? `<button class="lien" type="button" data-go="${SUITE[a.id][0]}">${FLECHE}${SUITE[a.id][1]}</button>` : ''}
+            ${a.suite ? `<button class="lien" type="button" data-go="${a.suite[0]}">${FLECHE}${a.suite[1]}</button>` : ''}
           </div>
           ${visuel}
         </li>`;
@@ -766,15 +753,11 @@
   };
 
   // Fiche d'une cuvée : l'illustration, les couleurs et les annotations de dégustation autour de la bouteille.
-  const NOTE_ETIQUETTE = {
-    'grande-reserve': 'Étiquette de la bouteille : Blanc de Blancs · Premier Cru, à confirmer par la famille.',
-    millesime: 'Étiquette 2016 : visuel provisoire, photo du 2019 à fournir.'
-  };
   function fiche(id) {
     const i = L.CUVEES.findIndex((c) => c.id === id);
     const c = L.CUVEES[i];
     const suiv = L.CUVEES[(i + 1) % L.CUVEES.length];
-    const T = TEINTES[c.id];
+    const T = c.teinte;
     const fl = '<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M2 6C24 4 44 12 62 30M54 30.5l8 .5-1-8"/></svg>';
     return `<nav class="fiche-barre" aria-label="Les cuvées">
         <button class="bouton bouton-trait fiche-retour" type="button" data-go="cuvees">${FLECHE_G}Toutes les cuvées</button>
@@ -783,11 +766,11 @@
       <article class="fiche" style="--teinte:${T.lavis};--fond-teinte:${T.fond}">
         <div class="fiche-scene">
           <span class="fiche-lavis"></span>
-          <img class="fiche-feuille" src="${ILL}feuille-${c.id}.webp" alt="">
+          <img class="fiche-feuille" src="${ILL}feuille-${c.dessin}.webp" alt="">
           <img class="fiche-bouteille" src="${c.bouteille}" alt="Bouteille de ${esc(c.name)}">
-          <img class="fiche-grappe" src="${ILL}grappe-${c.id}.webp" alt="">
+          <img class="fiche-grappe" src="${ILL}grappe-${c.dessin}.webp" alt="">
           ${c.tasting.map(([k, v], j) => `<p class="annot annot-${j + 1}"><b>${esc(k)}</b>${esc(v)}${fl}</p>`).join('')}
-          ${NOTE_ETIQUETTE[c.id] ? `<p class="fiche-etiquette">${esc(NOTE_ETIQUETTE[c.id])}</p>` : ''}
+          ${c.noteEtiquette ? `<p class="fiche-etiquette">${esc(c.noteEtiquette)}</p>` : ''}
         </div>
         <div class="fiche-texte">
           <h2 class="p-titre fiche-nom" tabindex="-1"><span class="aide">Les cuvées : </span>${esc(c.name)}</h2>
@@ -893,12 +876,25 @@
   document.addEventListener('pointerover', (e) => {
     const b = e.target.closest && e.target.closest('[data-go^="cuvees/"]');
     const id = b && b.dataset.go.slice(7);
-    if (!id || dessinsPrets.has(id)) return;
-    dessinsPrets.set(id, ['feuille', 'grappe'].map((d) => { const i = new Image(); i.src = `${ILL}${d}-${id}.webp`; return i; }));
+    const c = id && L.CUVEES.find((x) => x.id === id);
+    if (!c || dessinsPrets.has(id)) return;
+    dessinsPrets.set(id, ['feuille', 'grappe'].map((d) => { const i = new Image(); i.src = `${ILL}${d}-${c.dessin}.webp`; return i; }));
   });
 
   /* ---------- Ouvrir / fermer ---------- */
   let cleRendue = null;
+  /* Sous WordPress, les pages sont écrites par le serveur dans #contenus (masqué) : on déplace leur contenu dans le
+     carnet, et on l'y range en changeant de page. Sans serveur, PAGES et fiche() les fabriquent ici. */
+  const contenus = $('#contenus');
+  let empruntee = null;
+  function poserPage(cle, id, sub) {
+    if (empruntee) empruntee.append(...page.childNodes);
+    empruntee = contenus && $(`[data-page="${cle}"]`, contenus);
+    if (!empruntee) { page.innerHTML = cle.indexOf('cuvees/') === 0 ? fiche(sub) : PAGES[id](); return; }
+    page.replaceChildren(...empruntee.childNodes);
+    // Tout est différé tant que la page est masquée ; une fois posée, ses images principales se chargent d'emblée.
+    $$('img[data-direct]', page).forEach((i) => { i.loading = 'eager'; });
+  }
   let poseTimer = 0;
   const OBJETS = { vendanges: 'Vendanges', visite: 'Visite & dégustation' };
   const estCuvee = (sub) => L.CUVEES.some((c) => c.id === sub);
@@ -920,7 +916,7 @@
     body.classList.toggle('is-large', id === 'cuvees' && !estMobile());
 
     if (cleRendue !== cle || prefill) {
-      page.innerHTML = cle.indexOf('cuvees/') === 0 ? fiche(sub) : PAGES[id]();
+      poserPage(cle, id, sub);
       cleRendue = cle;
       page.scrollTop = 0;
       if (id === 'venir') rendreFormulaire();
@@ -1160,7 +1156,7 @@
     const it = $('#itineraire');
     const m = lieu('maison');
     it.innerHTML = `<section class="it-intro">
-        <div class="it-vue" style="--forme:url(tache-1.png);${vignette(m.vue ? m.vue.x : m.x, m.y, .36)}" role="img" aria-label="La maison Lejeune, dessinée d'après une photo aérienne : longs toits de tuiles, lucarnes et cour fermée."></div>
+        <div class="it-vue" style="--forme:url(${BASE}tache-1.png);${vignette(m.vue ? m.vue.x : m.x, m.y, .36)}" role="img" aria-label="La maison Lejeune, dessinée d'après une photo aérienne : longs toits de tuiles, lucarnes et cour fermée."></div>
         <h2 class="p-titre">La maison, depuis 1684</h2>
         <p class="p-chapo">Champagne Lejeune Père &amp; Fils, ${esc(L.CONTACT.mention.toLowerCase())} au 67, avenue de Champagne, à Villers-Marmery. Onze générations de vignerons.</p>
         <div class="it-actions">
@@ -1171,8 +1167,8 @@
         const l = lieu(et.id);
         const num = `<span class="leg-n">${l.n || ICONE_PUNAISE}</span>`;
         const visuel = et.id === 'cuvees'
-          ? `<div class="etape-bouteilles">${L.CUVEES.map((c) => `<button type="button" data-go="cuvees/${c.id}" aria-label="${esc(c.name)}" style="--fond-teinte:${TEINTES[c.id].fond}"><img src="${c.bouteille}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`
-          : `<div class="etape-vue" style="--forme:url(tache-${l.forme || 1}.png);${vignette(l.x, l.y, et.z)}" role="img" aria-label="Détail de la carte dessinée : ${esc(l.nom)}"></div>`;
+          ? `<div class="etape-bouteilles">${L.CUVEES.map((c) => `<button type="button" data-go="cuvees/${c.id}" aria-label="${esc(c.name)}" style="--fond-teinte:${c.teinte.fond}"><img src="${c.bouteille}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`
+          : `<div class="etape-vue" style="--forme:url(${BASE}tache-${l.forme || 1}.png);${vignette(l.x, l.y, et.z)}" role="img" aria-label="Détail de la carte dessinée : ${esc(l.nom)}"></div>`;
         return `${chemin(i % 2 === 0)}<section class="etape${et.id === 'cuvees' ? ' etape-cuvees' : ''}">
           ${visuel}
           <div class="etape-tete">${num}<h2><button class="etape-titre" type="button" data-go="${l.id}">${esc(l.nom)}</button></h2></div>
